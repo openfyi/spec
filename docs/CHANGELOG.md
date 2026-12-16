@@ -154,6 +154,15 @@ Still v0.6 (unreleased). The steward agreed with the triage of an independent ex
 - **Incubating.** Ack and Proof, Relays, Aggregators and Observers, and Commerce moved from spec/profiles/ to incubating/. They are not part of v0.6 conformance and may change, graduate into a profile or be dropped. The launch set is Core, Signing and Trust, Delivery, Scoped Access, Usage and Account notices, and Receiver Safety. The Ack badge is removed from Core conformance and from IMPLEMENTATIONS.md and the site; conformance is now L0, L1, Push and Scoped. The combined spec and the export carry the incubating documents in a separate section marked as not part of v0.6 conformance. The validator still checks the incubating ack, relay and observer shapes.
 - **signing_discontinued.** After its effective_at, a receiver acts on it only after a person confirms it with the vendor through another channel. A receiver never unpins automatically.
 
+### Process sized for one steward (December 16, 2026)
+
+Still v0.6 (unreleased). One person looks after the project for now, so the process no longer promises more than one person can do. No change to the format.
+
+- **Registry review.** The 14 days, or 72 hours for a security-related addition, are minimums for comment, not deadlines for a decision. The steward gives a short reason when declining.
+- **Steward's own proposals.** The second reviewer is dropped. A proposal from the steward's own organization says so, and stays open for comment like any other.
+- **Draft changes.** Before 1.0 the steward may change the draft directly; changes of meaning are recorded in this changelog.
+- **Security reports.** The steward aims to acknowledge a report within 14 days, without a guarantee.
+
 ## v0.5 (December 14, 2026)
 
 v0.5 applies the operator review from the first implementation, which tested v0.4 against 22 real vendor events, plus 25 inconsistencies logged while building the reference repository. The schema now matches the extension rules (every extensible vocabulary accepts x- values), types its dates and expresses its conditional MUSTs; status and every field the spec uses are defined on this page; signing input, digests and relay embedding (the upstream field) are exact; and the feed document has a schema. Prepaid balances get a clean shape: low, exhausted and recovered are revisions of one usage_threshold notice, with auto-reload results, plus suspended and new reason codes on account_status. New vocabulary: audit_usage and pause_usage actions, rate_limited, setting, config_format and limit subjects, breaking-change surfaces, a registered limit list, audio and data-handling fields on releases, new resource kinds and creation-date segments, a superseded ack status and two new proof signals. The ack request on a notice is now ack_request. Also new: a Scope and coverage section, recommended timing by kind of notice, an implementation brief for coding agents, and examples for a public auth change, balance exhaustion and a relay. Spending actions stay out of core; add_funds is listed as an open question.

@@ -139,8 +139,8 @@ error_signal says how a condition shows on the wire, so a receiver can tell it f
 
 1. Experiment freely. Use x-DOMAIN/NAME values with a fallback at once. No review, no registration.
 2. Propose by pull request. A PR to the repository adds an entry to registry/{vocabulary}.json (value, definition, fallback, status provisional, added_in) plus one realistic example notice and a short rationale. A PR template lists these.
-3. Short review window. 14 days of public comment. A security-related addition can use a 72 hour fast path. Anyone can comment; the steward decides.
-4. Steward approves. Until there is governance, the steward (see Governance) merges or declines, and writes the reason on the PR. Declined proposals stay public so people can use an x- name instead.
+3. Short review window. At least 14 days of public comment, or 72 hours for a security-related addition. These are minimums, not deadlines for a decision. Anyone can comment; the steward decides.
+4. Steward approves. Until there is governance, the steward (see Governance) merges or declines, with a short reason when declining. Declined proposals stay public so people can use an x- name instead.
 5. Published. Merged entries appear at openfyi.org/registry as versioned JSON (for example /registry/v1/types.json, with a registry_version date and ETag), and in the spec repository.
 6. Promote or retire. A provisional value becomes active after two independent implementations use it; a value that is replaced becomes deprecated and stays listed so old notices still parse.
 

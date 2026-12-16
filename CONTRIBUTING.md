@@ -1,6 +1,6 @@
 # Contributing to FYI
 
-Thank you for reading the draft. FYI is a v0.6 draft and a request for comments, so the most valuable contribution right now is a careful read and an honest reaction.
+Thank you for reading the draft. FYI is a v0.6 draft and a request for comments, so the most valuable contribution right now is a careful read and an honest reaction. One person looks after the project for now, so a reply can take a while, and not every thread will get one.
 
 By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). By contributing you agree that your contribution is licensed under the license of the files it changes: [CC BY 4.0](LICENSE-CC-BY-4.0) for the spec and docs, [Apache-2.0](LICENSE) for code, schemas, examples and registry data.
 
@@ -28,8 +28,8 @@ Every vocabulary in FYI will grow: types, suggested actions, consequences, subje
    - includes a short rationale in the PR description: what real situation needs it, why no existing value covers it, and who already uses an `x-` version of it. The PR template lists these.
 
    The vocabulary proposal issue template is a good place to discuss it first.
-3. **Review window.** Proposals get **14 days** of public comment. A security-related addition can use a **72 hour** fast path, and should say why it needs one. Anyone can comment.
-4. **The steward decides.** Until the project has neutral governance, the steward (Sixteen Ventures LLC, see [GOVERNANCE.md](GOVERNANCE.md)) merges or declines, and writes the reason on the PR. Declined proposals stay public so people can keep using an `x-` name. The steward states any interest in a proposal, and a second reviewer looks at proposals from the steward's own organization.
+3. **Review window.** Proposals stay open for comment for at least **14 days**. A security-related addition can be decided after **72 hours**, and should say why it needs to be. These are minimums, not deadlines for a decision. Anyone can comment.
+4. **The steward decides.** Until the project has neutral governance, the steward (Sixteen Ventures LLC, see [GOVERNANCE.md](GOVERNANCE.md)) merges or declines, with a short reason when declining. Declined proposals stay public so people can keep using an `x-` name. The steward states any interest in a proposal. A proposal from the steward's own organization says so, and stays open for comment like any other.
 5. **Published.** Merged entries are published at openfyi.org as versioned JSON, with a `registry_version` date.
 6. **Promotion.** A `provisional` value becomes `active` after two independent implementations use it and a spec release includes it. A replaced value becomes `deprecated` and stays listed so old notices still parse.
 
@@ -39,7 +39,7 @@ Severity is the one closed list. It has no extensions, so it stays comparable ac
 
 ## Changing the spec text
 
-The spec is a core plus profiles: [spec/core.md](spec/core.md), [spec/profiles/](spec/profiles/) and [spec/vocabularies.md](spec/vocabularies.md), with the same text combined in [spec/fyi-v0.6.md](spec/fyi-v0.6.md). It is a snapshot of a working draft; earlier drafts are in [spec/archive/](spec/archive/). [spec/fyi-v0.6.md](spec/fyi-v0.6.md) is generated: edit the split files, then run `npm run build:spec` (the tests fail if the combined page is out of date). Governance is in [GOVERNANCE.md](GOVERNANCE.md). Changes that alter meaning are made by the steward in a new version after discussion in issues. If you send a pull request against the spec text, expect it to be discussed and possibly folded into the next draft rather than merged as is.
+The spec is a core plus profiles: [spec/core.md](spec/core.md), [spec/profiles/](spec/profiles/) and [spec/vocabularies.md](spec/vocabularies.md), with the same text combined in [spec/fyi-v0.6.md](spec/fyi-v0.6.md). It is a snapshot of a working draft; earlier drafts are in [spec/archive/](spec/archive/). [spec/fyi-v0.6.md](spec/fyi-v0.6.md) is generated: edit the split files, then run `npm run build:spec` (the tests fail if the combined page is out of date). Governance is in [GOVERNANCE.md](GOVERNANCE.md). Changes that alter meaning are made by the steward and recorded in the [changelog](docs/CHANGELOG.md). If you send a pull request against the spec text, expect it to be discussed and possibly folded into the next draft rather than merged as is.
 
 ## Working on the code
 

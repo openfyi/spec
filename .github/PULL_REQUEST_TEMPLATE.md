@@ -10,7 +10,7 @@
 - [ ] Rationale: what real situation needs this, and why no existing value covers it.
 - [ ] Security-related, asking for the 72 hour fast path (explain why): yes / no
 
-Review window: 14 days of public comment. The steward decides and writes the reason on this PR.
+Review window: at least 14 days of public comment (72 hours if security-related). The steward then decides; there is no deadline for a decision.
 
 ## Checks
 

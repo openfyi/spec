@@ -11,7 +11,7 @@ FYI is a draft specification, a JSON Schema set and two small tools. It does not
 
 Use GitHub's private vulnerability reporting: on the repository, open the **Security** tab and choose **Report a vulnerability**. Please do not open a public issue or discussion for these.
 
-You can expect an acknowledgement within 7 days. For a flaw in the spec's design, the fix is a new draft, so we will agree a disclosure date with you before publishing.
+One person looks after this project, so there is no guaranteed response time. The steward aims to acknowledge a report within 14 days. For a flaw in the spec's design, the fix is a new draft, and the steward will try to agree a disclosure date with you before publishing it.
 
 ## What is not a security report
 

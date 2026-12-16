@@ -1026,8 +1026,8 @@ error_signal says how a condition shows on the wire, so a receiver can tell it f
 
 1. Experiment freely. Use x-DOMAIN/NAME values with a fallback at once. No review, no registration.
 2. Propose by pull request. A PR to the repository adds an entry to registry/{vocabulary}.json (value, definition, fallback, status provisional, added_in) plus one realistic example notice and a short rationale. A PR template lists these.
-3. Short review window. 14 days of public comment. A security-related addition can use a 72 hour fast path. Anyone can comment; the steward decides.
-4. Steward approves. Until there is governance, the steward (see Governance) merges or declines, and writes the reason on the PR. Declined proposals stay public so people can use an x- name instead.
+3. Short review window. At least 14 days of public comment, or 72 hours for a security-related addition. These are minimums, not deadlines for a decision. Anyone can comment; the steward decides.
+4. Steward approves. Until there is governance, the steward (see Governance) merges or declines, with a short reason when declining. Declined proposals stay public so people can use an x- name instead.
 5. Published. Merged entries appear at openfyi.org/registry as versioned JSON (for example /registry/v1/types.json, with a registry_version date and ETag), and in the spec repository.
 6. Promote or retire. A provisional value becomes active after two independent implementations use it; a value that is replaced becomes deprecated and stays listed so old notices still parse.
 
@@ -1056,11 +1056,11 @@ Give a coding agent this page, Core and the profile it needs. Schemas are in sch
 
 *Status: Informative*
 
-FYI was initiated by Lincoln Murphy and is stewarded by Sixteen Ventures LLC (dba [Streta](https://streta.ai)), which holds openfyi.org and the spec repository.
+FYI was initiated by Lincoln Murphy and is stewarded by Sixteen Ventures LLC (dba [Streta](https://streta.ai)), which holds openfyi.org and the spec repository. For now the steward is one person, so replies and decisions can take a while.
 
-1. Changes happen in public. Spec changes and registry additions are proposed as pull requests or issues in the spec repository. Anyone can comment, and every decision is written on the pull request with its reason.
-2. Registry review. A registry proposal stays open for 14 days of public comment; a security-related addition can use a 72 hour fast path. Declined proposals stay public so people can use an x- name instead.
-3. Steward commitments. The steward states any interest in a proposal, asks a second reviewer when the proposal comes from the steward's own organization, keeps the registry and directory open to every implementer on equal terms, and gives no implementation, including its own, special treatment.
+1. Changes happen in public. Other people propose spec changes and registry additions as issues or pull requests in the spec repository, and anyone can comment. Before 1.0 the steward may also change the draft directly; changes of meaning are recorded in the [changelog](../docs/CHANGELOG.md).
+2. Registry review. A registry proposal stays open for comment for at least 14 days; a security-related addition can be decided after 72 hours. These are minimums, not deadlines for a decision. The steward gives a short reason when declining. Declined proposals stay public so people can use an x- name instead.
+3. Steward commitments. The steward states any interest in a proposal, says so when a proposal comes from the steward's own organization and leaves it open for comment like any other, keeps the registry and directory open to every implementer on equal terms, and gives no implementation, including its own, special treatment.
 4. Stability. Core and stable profiles change only additively within a minor version from 1.0; experimental profiles may change or be removed. The spec text is CC BY 4.0 and the code Apache-2.0, so anyone can fork it.
 5. Neutral home. If adoption warrants it (for example several independent publishers and receivers), the steward intends to move FYI, the repository and the registry to a neutral foundation or standards body, under the same open process.
 
@@ -4661,6 +4661,15 @@ Still v0.6 (unreleased). The steward agreed with the triage of an independent ex
 - **Agent Brief removed, deliberately.** spec/profiles/agent-brief.md and the agent_brief field are gone from the schema, examples, registry, validator, tests, Core, Receiver Safety, README and site. A vendor that wants to give steps links to them for a person instead; no notice text is written for an agent. A notice that still carries agent_brief is read as an unknown field and ignored.
 - **Incubating.** Ack and Proof, Relays, Aggregators and Observers, and Commerce moved from spec/profiles/ to incubating/. They are not part of v0.6 conformance and may change, graduate into a profile or be dropped. The launch set is Core, Signing and Trust, Delivery, Scoped Access, Usage and Account notices, and Receiver Safety. The Ack badge is removed from Core conformance and from IMPLEMENTATIONS.md and the site; conformance is now L0, L1, Push and Scoped. The combined spec and the export carry the incubating documents in a separate section marked as not part of v0.6 conformance. The validator still checks the incubating ack, relay and observer shapes.
 - **signing_discontinued.** After its effective_at, a receiver acts on it only after a person confirms it with the vendor through another channel. A receiver never unpins automatically.
+
+#### Process sized for one steward (December 16, 2026)
+
+Still v0.6 (unreleased). One person looks after the project for now, so the process no longer promises more than one person can do. No change to the format.
+
+- **Registry review.** The 14 days, or 72 hours for a security-related addition, are minimums for comment, not deadlines for a decision. The steward gives a short reason when declining.
+- **Steward's own proposals.** The second reviewer is dropped. A proposal from the steward's own organization says so, and stays open for comment like any other.
+- **Draft changes.** Before 1.0 the steward may change the draft directly; changes of meaning are recorded in this changelog.
+- **Security reports.** The steward aims to acknowledge a report within 14 days, without a guarantee.
 
 ### v0.5 (December 14, 2026)
 

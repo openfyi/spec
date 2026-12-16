@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        You can use an x-DOMAIN/NAME value right away with an inline fallback, no review needed. Propose a plain name here when you want a shared one. Process: 14 days of public comment (72 hours for security-related additions), the steward decides. See CONTRIBUTING.md.
+        You can use an x-DOMAIN/NAME value right away with an inline fallback, no review needed. Propose a plain name here when you want a shared one. Process: at least 14 days of public comment (72 hours for security-related additions), then the steward decides. See CONTRIBUTING.md.
   - type: dropdown
     id: vocabulary
     attributes:
