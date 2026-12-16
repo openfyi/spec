@@ -158,7 +158,14 @@ Report to Lincoln: the repository URL, the site URL, the run results, any links 
 
 ### A9. Optional, only when Lincoln asks
 
-- Open one issue per open question: the loop in [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md), step 5 (it needs `jq`).
+- Open one issue per open question (it needs `jq`, and the labels from A3):
+
+  ```bash
+  jq -c '.[]' docs/questions.json | while read -r q; do
+    gh issue create -R openfyi/spec --title "$(jq -r .title <<<"$q")" --body "$(jq -r .body <<<"$q")" $(jq -r '.labels[] | "--label " + .' <<<"$q" | tr '\n' ' ')
+  done
+  ```
+
 - Protect `main` and require the CI check: `gh api -X PUT repos/openfyi/spec/branches/main/protection` with a JSON body; ask Lincoln first, because it also blocks his own direct pushes unless he is an admin who bypasses it.
 - Tag the draft: `git tag -a v0.6.0-draft -m "FYI v0.6 draft" && git push origin v0.6.0-draft`.
 

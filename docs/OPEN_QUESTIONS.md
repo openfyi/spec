@@ -2,7 +2,7 @@
 
 Every question the v0.6 draft leaves open, from [docs/CHANGELOG.md](CHANGELOG.md) ("Open questions at v0.6"), written so each can become one GitHub issue. Items 1 to 12 carry over from v0.5; 13 and 14 are new with the core-plus-profiles split; 15 to 18 came with hosting on other domains, observers and scoped access changes. Decisions already made are in the CHANGELOG under each version.
 
-To create the issues after the repository is public, use the **Open question** issue template, or the commands in [docs/LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md). Suggested labels are listed per question; create them first. The same text is in [questions.json](questions.json).
+To create the issues after the repository is public, use the **Open question** issue template, or the commands in [CLAUDE.md](../CLAUDE.md), A9. Suggested labels are listed per question; create them first. The same text is in [questions.json](questions.json).
 
 ## 1. add_funds: a human-only action?
 

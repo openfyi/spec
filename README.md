@@ -118,7 +118,7 @@ The same text on one page: [spec/fyi-v0.6.md](spec/fyi-v0.6.md). Earlier drafts:
 | [tools/from-feed](tools/from-feed/) | `fyi-from-feed`: RSS or Atom changelog to an unsigned L0 feed marked for review; `fyi-to-rss` makes RSS or Atom copies of a feed |
 | [site/](site/) | The one-page site for openfyi.org (static, no build step), with its own FYI feed at [site/.well-known/openfyi](site/.well-known/openfyi) |
 | [tools/build-spec.mjs](tools/build-spec.mjs) | Builds [spec/fyi-v0.6.md](spec/fyi-v0.6.md) from the split files (`npm run build:spec`) |
-| [docs/](docs/) | [CHANGELOG](docs/CHANGELOG.md), [RATIONALE](docs/RATIONALE.md), [open questions](docs/OPEN_QUESTIONS.md), [notes from this build](docs/SPEC_NOTES_v0.6.md), [launch checklist](docs/LAUNCH_CHECKLIST.md) |
+| [docs/](docs/) | [CHANGELOG](docs/CHANGELOG.md), [RATIONALE](docs/RATIONALE.md), [open questions](docs/OPEN_QUESTIONS.md), [notes from this build](docs/SPEC_NOTES_v0.6.md) |
 | [CLAUDE.md](CLAUDE.md) | Exact steps for Claude Code to take the repository live and to push later updates |
 | [GOVERNANCE.md](GOVERNANCE.md) | Who decides, and how the registry and the spec change |
 | [IMPLEMENTATIONS.md](IMPLEMENTATIONS.md) | Who is building with FYI |

@@ -8,7 +8,7 @@ Preview locally:
 cd site && python3 -m http.server 8080    # then open http://localhost:8080
 ```
 
-## Pages setup (summary; full steps in docs/LAUNCH_CHECKLIST.md)
+## Pages setup (summary; full steps in CLAUDE.md, Part A)
 
 1. Repository Settings, Pages, **Source: GitHub Actions**. The workflow `.github/workflows/pages.yml` uploads this folder.
 2. Settings, Pages, **Custom domain: openfyi.org**, then **Enforce HTTPS** once the certificate is issued. (With an Actions deployment GitHub ignores the `CNAME` file here and uses this setting. The file is kept for anyone who deploys this folder from a branch.)
@@ -31,4 +31,4 @@ cd site && python3 -m http.server 8080    # then open http://localhost:8080
 
 Remove any default A, AAAA or CNAME records for @ and www that the registrar added, and do not add wildcard records.
 
-DNS is on Cloudflare: set the A, AAAA and CNAME records above to **DNS only** (gray cloud, proxy off). See [docs/LAUNCH_CHECKLIST.md](../docs/LAUNCH_CHECKLIST.md).
+DNS is on Cloudflare: set the A, AAAA and CNAME records above to **DNS only** (gray cloud, proxy off). See [CLAUDE.md](../CLAUDE.md), A6.
