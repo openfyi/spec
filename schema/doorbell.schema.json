@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfyi.org/schema/0.6/doorbell.json",
+  "title": "FYI doorbell (v0.6 draft)",
+  "description": "The optional webhook body. A closed object holding a notice id and the feed URL, and nothing else: a doorbell prompts the receiver to fetch the feed and never carries actionable content.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fyi",
+    "type",
+    "id",
+    "feed"
+  ],
+  "properties": {
+    "fyi": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "Spec version, MAJOR.MINOR. This schema describes 0.6."
+    },
+    "type": {
+      "const": "org.openfyi.doorbell"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$",
+      "description": "The id of the notice that was published or changed."
+    },
+    "feed": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "description": "The feed to fetch. Receivers fetch only the feed they already follow for this vendor and ignore this value if it differs."
+    }
+  }
+}

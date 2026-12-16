@@ -1,0 +1,61 @@
+{
+  "vocabulary": "Breaking-change surfaces",
+  "field": "payload.surface",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "read before and after without the label",
+  "accepts_extensions": true,
+  "source": "values from the Payload members by type table in spec/vocabularies.md; the spec gives no per-value definitions",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "request_parameter",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "read before and after without the label"
+    },
+    {
+      "value": "response_field",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "read before and after without the label"
+    },
+    {
+      "value": "error_response",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "read before and after without the label"
+    },
+    {
+      "value": "status_code",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "read before and after without the label"
+    },
+    {
+      "value": "default_value",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "read before and after without the label"
+    },
+    {
+      "value": "webhook_payload",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "read before and after without the label"
+    },
+    {
+      "value": "config_format",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "read before and after without the label"
+    }
+  ]
+}

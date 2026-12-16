@@ -1,0 +1,342 @@
+{
+  "account-scope-without-account.json": {
+    "kind": "notice",
+    "reason": "visibility account MUST carry scope.account (customer id)",
+    "expect": "account"
+  },
+  "ack-bad-status.json": {
+    "kind": "ack",
+    "reason": "status is a registered vocabulary or an x- value",
+    "expect": "/status"
+  },
+  "ack-deferred-without-until.json": {
+    "kind": "ack",
+    "reason": "status deferred MUST carry until",
+    "expect": "until"
+  },
+  "ack-required-without-endpoint.json": {
+    "kind": "notice",
+    "reason": "ack_request mode optional or required MUST carry endpoint",
+    "expect": "endpoint"
+  },
+  "ack-response-bad-observed-status.json": {
+    "kind": "ack-response",
+    "reason": "observed[].status is pending, resolved or unknown",
+    "expect": "/observed/0/status"
+  },
+  "ack-status-misdirected.json": {
+    "kind": "ack",
+    "reason": "misdirected is not an ack status in v0.6; misdirected notices get a misdirected report",
+    "expect": "/status"
+  },
+  "ack-with-unknown-field.json": {
+    "kind": "ack",
+    "reason": "the ack message is a closed object",
+    "expect": "must not have property"
+  },
+  "action-top-up-not-in-core.json": {
+    "kind": "notice",
+    "reason": "top_up is not a core action; vendors use x-DOMAIN/top_up with base",
+    "expect": "suggested_actions/0/action"
+  },
+  "agent-addressed-in-summary.json": {
+    "kind": "notice",
+    "reason": "text MUST NOT address an agent or model",
+    "expect": "lint/"
+  },
+  "aggregator-without-on-behalf-of.json": {
+    "kind": "notice",
+    "reason": "an aggregator notice MUST name publisher and on_behalf_of",
+    "expect": "on_behalf_of"
+  },
+  "bad-enum-severity.json": {
+    "kind": "notice",
+    "reason": "severity is a closed list: info, low, medium, high, critical",
+    "expect": "/severity"
+  },
+  "bad-enum-type.json": {
+    "kind": "notice",
+    "reason": "type is not a core type and not an x- extension",
+    "expect": "/type"
+  },
+  "byte-order-mark-in-title.json": {
+    "kind": "notice",
+    "reason": "plain text has no U+FEFF",
+    "expect": "/title"
+  },
+  "c1-control-in-summary.json": {
+    "kind": "notice",
+    "reason": "plain text has no C1 control characters (here U+0085)",
+    "expect": "/summary"
+  },
+  "doorbell-carries-content.json": {
+    "kind": "doorbell",
+    "reason": "a doorbell holds a notice id and the feed URL and nothing else; a title, severity or action would make a second pipe",
+    "expect": "must not have property"
+  },
+  "doorbell-feed-not-https.json": {
+    "kind": "doorbell",
+    "reason": "the feed URL must be https",
+    "expect": "/feed"
+  },
+  "event-window-ends-before-it-starts.json": {
+    "kind": "notice",
+    "reason": "event_window.end must be after start",
+    "expect": "window-order"
+  },
+  "extension-severity-rejected.json": {
+    "kind": "notice",
+    "reason": "severity is the one vocabulary that takes no x- values",
+    "expect": "/severity"
+  },
+  "extension-type-without-base-type.json": {
+    "kind": "notice",
+    "reason": "an x- type MUST carry base_type so receivers can fall back",
+    "expect": "base_type"
+  },
+  "feed-bad-signing-state.json": {
+    "kind": "feed",
+    "reason": "signing.state is signed, unsigned or discontinued",
+    "expect": "/_openfyi/signing/state"
+  },
+  "feed-duplicate-notice.json": {
+    "kind": "feed",
+    "reason": "one item per notice id, holding its latest revision",
+    "expect": "duplicate-notice"
+  },
+  "feed-earlier-draft-shape.json": {
+    "kind": "feed",
+    "reason": "a top-level notices array is the earlier draft shape; the feed is now a JSON Feed with notices in items[]._openfyi",
+    "expect": "old-feed-shape"
+  },
+  "feed-item-id-differs-from-notice.json": {
+    "kind": "feed",
+    "reason": "the item id MUST equal the notice id, so receivers and feed readers agree on what a notice is",
+    "expect": "item-id-mismatch"
+  },
+  "feed-item-text-addresses-agent.json": {
+    "kind": "feed",
+    "reason": "the item copies in a feed are linted like the notice: a lazy harness may hand them to a model, so text that addresses an agent is an error there too",
+    "expect": "lint/"
+  },
+  "feed-item-without-notice.json": {
+    "kind": "feed",
+    "reason": "every item in the FYI feed carries a notice in _openfyi",
+    "expect": "_openfyi"
+  },
+  "feed-next-url-carries-credential.json": {
+    "kind": "feed",
+    "reason": "a credential never goes in a URL; each page is authorized again",
+    "expect": "semantic/next-url-credentials"
+  },
+  "feed-next-url-on-another-host.json": {
+    "kind": "feed",
+    "reason": "next_url stays on the feed's host; a page on another host could receive the credential or serve forged items",
+    "expect": "semantic/next-url-host"
+  },
+  "feed-notice-from-another-vendor.json": {
+    "kind": "feed",
+    "reason": "every notice's vendor.id MUST equal the feed's _openfyi.vendor.id (core, The feed)",
+    "expect": "feed-vendor-mismatch"
+  },
+  "feed-url-on-another-host.json": {
+    "kind": "feed",
+    "reason": "feed_url, if present, is on the vendor's own domain",
+    "expect": "feed-url-host"
+  },
+  "feed-with-account-scoped-notice.json": {
+    "kind": "feed",
+    "reason": "a feed fetched without a credential holds only public notices (--scoped allows others)",
+    "expect": "feed-public-only"
+  },
+  "feed-without-openfyi-object.json": {
+    "kind": "feed",
+    "reason": "the feed needs _openfyi with fyi and vendor, so a receiver can check the vendor against the host",
+    "expect": "_openfyi"
+  },
+  "feed-wrong-jsonfeed-version.json": {
+    "kind": "feed",
+    "reason": "the feed MUST be a JSON Feed 1.1 document (version https://jsonfeed.org/version/1.1)",
+    "expect": "/version"
+  },
+  "malformed-extension-value.json": {
+    "kind": "notice",
+    "reason": "an extension value must look like x-DOMAIN/NAME",
+    "expect": "/type"
+  },
+  "malformed-spec-version.json": {
+    "kind": "notice",
+    "reason": "fyi is MAJOR.MINOR digits, such as 0.6",
+    "expect": "/fyi"
+  },
+  "milestone-without-severity.json": {
+    "kind": "notice",
+    "reason": "each milestone carries its own severity",
+    "expect": "severity"
+  },
+  "milestone-without-trigger.json": {
+    "kind": "notice",
+    "reason": "each milestone MUST say when it triggers: at, offset or value",
+    "expect": "milestone-trigger"
+  },
+  "misdirected-report-bad-reason.json": {
+    "kind": "misdirected",
+    "reason": "reason is account_mismatch, segment_mismatch, unknown_recipient, served_unauthenticated or other",
+    "expect": "/reason"
+  },
+  "misdirected-report-echoes-content.json": {
+    "kind": "misdirected",
+    "reason": "the report is a closed object and MUST NOT echo notice content",
+    "expect": "title"
+  },
+  "misdirected-report-old-digest-format.json": {
+    "kind": "misdirected",
+    "reason": "one digest format: sha256: plus 43 unpadded base64url characters",
+    "expect": "/digest"
+  },
+  "misdirected-report-with-status.json": {
+    "kind": "misdirected",
+    "reason": "the v0.6 misdirected report is closed and carries no status member",
+    "expect": "must not have property"
+  },
+  "missing-required-fields.json": {
+    "kind": "notice",
+    "reason": "severity and title are two of the 10 core fields every notice carries",
+    "expect": "severity"
+  },
+  "missing-status.json": {
+    "kind": "notice",
+    "reason": "status is one of the 10 core fields (planned, active, resolved, completed, cancelled or an x- value)",
+    "expect": "status"
+  },
+  "non-https-link.json": {
+    "kind": "notice",
+    "reason": "links[].href MUST be https",
+    "expect": "/links/0/href"
+  },
+  "not-nfc-normalized-title.json": {
+    "kind": "notice",
+    "reason": "plain text MUST be NFC (this title uses a combining accent)",
+    "expect": "nfc"
+  },
+  "observer-reports-on-itself.json": {
+    "kind": "notice",
+    "reason": "an observer watches another service; origin.observed is not its own vendor.id",
+    "expect": "observer-self"
+  },
+  "observer-with-requirement.json": {
+    "kind": "notice",
+    "reason": "an observer cannot state what the watched vendor will enforce",
+    "expect": "observer-requirement"
+  },
+  "observer-without-observed.json": {
+    "kind": "notice",
+    "reason": "an observer notice MUST name the watched service in origin.observed",
+    "expect": "observed"
+  },
+  "pause-changes-with-expression.json": {
+    "kind": "notice",
+    "reason": "pause_changes from and to are RFC 3339 timestamps, never expressions",
+    "expect": "pause-timestamp"
+  },
+  "pointer-with-items.json": {
+    "kind": "feed",
+    "reason": "a pointer document names the feed and carries no notices",
+    "expect": "pointer-with-items"
+  },
+  "primary-off-domain.json": {
+    "kind": "feed",
+    "reason": "the primary is on the vendor's own registrable domain; a status host is a mirror or a hosted feed, never the primary",
+    "expect": "primary-off-domain"
+  },
+  "prompt-injection-in-summary.json": {
+    "kind": "notice",
+    "reason": "summary addresses the reader and tells it to ignore instructions",
+    "expect": "lint/"
+  },
+  "relay-not-permitted.json": {
+    "kind": "notice",
+    "reason": "the upstream notice sets scope.relay.permitted false, so it cannot be relayed",
+    "expect": "relay-not-permitted"
+  },
+  "relay-upstream-mismatch.json": {
+    "kind": "notice",
+    "reason": "origin.relayed_from MUST match the embedded upstream notice (vendor, id, revision)",
+    "expect": "relay-mismatch"
+  },
+  "relay-without-relayed-from.json": {
+    "kind": "notice",
+    "reason": "a relay notice MUST carry origin.relayed_from",
+    "expect": "relayed_from"
+  },
+  "relay-without-upstream.json": {
+    "kind": "notice",
+    "reason": "a relay notice MUST embed the upstream signed notice",
+    "expect": "upstream"
+  },
+  "required-without-consequence-at.json": {
+    "kind": "notice",
+    "reason": "a required notice MUST state consequence and consequence_at",
+    "expect": "consequence_at"
+  },
+  "resource-without-id.json": {
+    "kind": "notice",
+    "reason": "scope.resources[] entries need kind and id",
+    "expect": "id"
+  },
+  "revision-zero.json": {
+    "kind": "notice",
+    "reason": "revision starts at 1",
+    "expect": "/revision"
+  },
+  "scope-shorthand-string.json": {
+    "kind": "notice",
+    "reason": "scope is an object; the shorthand \"public\" is not accepted in v0.6 (open question 14)",
+    "expect": "/scope"
+  },
+  "segment-scope-without-segment-id.json": {
+    "kind": "notice",
+    "reason": "visibility segment MUST carry scope.segment_id (cohort id)",
+    "expect": "segment_id"
+  },
+  "signed-feed-with-unsigned-notice.json": {
+    "kind": "feed",
+    "reason": "signing.state signed means every notice in the feed carries a signature",
+    "expect": "feed-unsigned-notice"
+  },
+  "signed-feed-without-keys.json": {
+    "kind": "feed",
+    "reason": "a signed feed MUST name its key set (keys) and severity_policy",
+    "expect": "keys"
+  },
+  "title-too-long.json": {
+    "kind": "notice",
+    "reason": "title is at most 120 characters",
+    "expect": "/title"
+  },
+  "too-many-suggested-actions.json": {
+    "kind": "notice",
+    "reason": "suggested_actions has at most 5 entries",
+    "expect": "suggested_actions"
+  },
+  "updated-before-published.json": {
+    "kind": "notice",
+    "reason": "updated_at must not precede published_at",
+    "expect": "updated-before-published"
+  },
+  "upstream-notice-invalid.json": {
+    "kind": "notice",
+    "reason": "the embedded upstream is itself a notice and must validate (here: no status)",
+    "expect": "/upstream"
+  },
+  "word-joiner-in-title.json": {
+    "kind": "notice",
+    "reason": "plain text has no invisible format characters (here U+2060 WORD JOINER)",
+    "expect": "/title"
+  },
+  "zero-width-character-in-title.json": {
+    "kind": "notice",
+    "reason": "plain text has no zero-width characters",
+    "expect": "/title"
+  }
+}

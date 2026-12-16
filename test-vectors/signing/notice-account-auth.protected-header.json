@@ -1,0 +1,9 @@
+{
+  "alg": "EdDSA",
+  "kid": "2026-12",
+  "typ": "openfyi-notice+jws",
+  "b64": false,
+  "crit": [
+    "b64"
+  ]
+}

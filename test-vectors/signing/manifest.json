@@ -1,0 +1,35 @@
+{
+  "files": {
+    "notice-account-auth.json": {
+      "verifies": true,
+      "kid": "2026-12",
+      "note": "Example 3 verbatim; re-signing with the test key reproduces it"
+    },
+    "notice-account-auth.tampered.json": {
+      "verifies": false,
+      "note": "title changed after signing"
+    },
+    "notice-relay.json": {
+      "verifies": true,
+      "kid": "hc-2026-12",
+      "note": "Example 7 verbatim; outer and embedded upstream both verify"
+    },
+    "notice-relay.upstream-altered.json": {
+      "verifies": false,
+      "note": "outer signature is valid but the embedded upstream was altered, so upstream fails"
+    },
+    "ack-response-receipt.json": {
+      "verifies": true,
+      "kid": "2026-12",
+      "field": "receipt",
+      "kind": "ack-response",
+      "note": "ack response example verbatim; the receipt verifies"
+    },
+    "ack-response-receipt.tampered.json": {
+      "verifies": false,
+      "field": "receipt",
+      "kind": "ack-response",
+      "note": "recorded_at changed after the receipt was signed"
+    }
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "vocabulary": "Types (kinds of change)",
+  "field": "type",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "announcement, or base_type when the notice gives one",
+  "accepts_extensions": true,
+  "source": "spec table",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "deprecation",
+      "definition": "Still works, is discouraged, and may be removed later. Starts the clock.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "deprecated",
+        "legacy",
+        "phase-out",
+        "marked for removal"
+      ],
+      "boundary": "If a removal date is known, publish a removal notice too."
+    },
+    {
+      "value": "end_of_support",
+      "definition": "Still works, but gets no more fixes, security updates or support.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "EOL (for SDKs and versions)",
+        "end of servicing",
+        "EOS",
+        "maintenance mode"
+      ],
+      "boundary": "It keeps working. If it stops working, that is removal."
+    },
+    {
+      "value": "removal",
+      "definition": "Stops working or disappears at a stated time. Requests fail or the thing is gone.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "sunset (RFC 8594)",
+        "retirement (models",
+        "services)",
+        "shutdown",
+        "discontinuation",
+        "decommission",
+        "end of availability",
+        "EOL (for products)"
+      ],
+      "boundary": "Models, endpoints, versions, plans and regions are all removal, with subject.kind saying which."
+    },
+    {
+      "value": "breaking_change",
+      "definition": "The thing still exists but behaves incompatibly: a default, schema, parameter, error, status code, webhook payload or configuration format change.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "backward-incompatible change",
+        "migration required",
+        "parameter removal"
+      ],
+      "boundary": "Not for removals of the whole thing."
+    },
+    {
+      "value": "security",
+      "definition": "A vulnerability, exposure, compromise or security fix that may concern receivers.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "advisory",
+        "security bulletin",
+        "CVE",
+        "security update",
+        "patch"
+      ],
+      "boundary": "Details live in CSAF or OSV, referenced from the payload."
+    },
+    {
+      "value": "incident",
+      "definition": "Unplanned degradation or outage, ongoing or recently resolved.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "outage",
+        "service disruption",
+        "degraded performance",
+        "unplanned downtime"
+      ],
+      "boundary": "A rate-limit bug is an incident; a rate-limit change is limit_change. May be account-scoped when the impact is specific to one account or resource, such as a certificate that failed to re-issue for one custom domain. Publish on start, on each material update and on resolve, as revisions of one notice."
+    },
+    {
+      "value": "maintenance",
+      "definition": "Planned work during which service may be degraded or unavailable.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "scheduled maintenance",
+        "planned outage",
+        "maintenance window",
+        "scheduled downtime",
+        "'scheduled incident' (Statuspage)"
+      ],
+      "boundary": "Has an event_window."
+    },
+    {
+      "value": "auth_change",
+      "definition": "A change to authentication or authorization: schemes, keys, scopes, certificates, IP allowlists.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "credential rotation",
+        "key migration",
+        "security requirement change"
+      ],
+      "boundary": "A leaked-key event is security, with rotation as a suggested action."
+    },
+    {
+      "value": "pricing_change",
+      "definition": "A change to what something costs: prices, rates, billing units, plan contents, fees.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "rate change",
+        "price increase",
+        "billing change",
+        "plan change"
+      ],
+      "boundary": "Telephony 'rates' are prices, so they go here."
+    },
+    {
+      "value": "limit_change",
+      "definition": "A change to quotas, rate limits, usage caps or sizes.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "rate limit change",
+        "quota change",
+        "throttling change"
+      ],
+      "boundary": "Separate from pricing because 'rate' means both."
+    },
+    {
+      "value": "expiration",
+      "definition": "Something the receiver holds expires at a known time: a credential, certificate, token, payment card, trial, contract, commitment or reserved resource.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "expiring key",
+        "certificate expiry",
+        "card expiring",
+        "trial ending",
+        "renewal notice"
+      ],
+      "boundary": "Time-driven. Reminders are new revisions of the same notice as the date nears."
+    },
+    {
+      "value": "usage_threshold",
+      "definition": "A measured quantity crossed a stated threshold: prepaid credits or balance low, spend cap near, quota percentage reached.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "low balance alert",
+        "credits running low",
+        "usage alert",
+        "budget alert",
+        "quota warning"
+      ],
+      "boundary": "Account-scoped. The payload carries the threshold, current value and projected exhaustion time. Exhaustion and a failed auto-reload are revisions of the same notice (see Prepaid balances)."
+    },
+    {
+      "value": "account_status",
+      "definition": "The receiver's account changed state or needs attention: payment failed, verification or registration required, compliance hold, suspension pending, suspended, or restored.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "billing issue",
+        "payment failure",
+        "KYC required",
+        "account on hold",
+        "dunning notice"
+      ],
+      "boundary": "Compromise is security; balances are usage_threshold."
+    },
+    {
+      "value": "terms_change",
+      "definition": "A change to terms, privacy policy, DPA, acceptable use or subprocessors.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "ToS update",
+        "policy update",
+        "subprocessor notice",
+        "legal notice"
+      ],
+      "boundary": "Accepting terms is never automated (see actions)."
+    },
+    {
+      "value": "release",
+      "definition": "Something new is available: a version, model, SDK, API version, feature, region or integration.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "new version",
+        "launch",
+        "GA",
+        "new model",
+        "model release",
+        "feature announcement"
+      ],
+      "boundary": "subject.kind says what was released. A new model is release with subject.kind model."
+    },
+    {
+      "value": "announcement",
+      "definition": "Anything else worth telling receivers: events, company news, roadmap notes.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "news",
+        "update",
+        "FYI"
+      ],
+      "boundary": "The catch-all. Receivers usually just digest it."
+    },
+    {
+      "value": "retraction",
+      "definition": "Withdraws an earlier notice that was wrong or should not have been published.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "announcement",
+      "also_called": [
+        "correction",
+        "withdrawn notice"
+      ],
+      "boundary": "A fix to a valid notice is a new revision, not a retraction."
+    }
+  ]
+}

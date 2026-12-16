@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfyi.org/schema/0.6/feed.json",
+  "title": "FYI feed (v0.6 draft): a JSON Feed 1.1 document with the notices in _openfyi",
+  "type": "object",
+  "required": [
+    "version",
+    "title",
+    "items",
+    "_openfyi"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "version": {
+      "const": "https://jsonfeed.org/version/1.1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "home_page_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "feed_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "next_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://",
+      "description": "URL of the next, older page. Absent on the last page."
+    },
+    "_openfyi": {
+      "$ref": "#/$defs/feedInfo"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "$defs": {
+    "feedInfo": {
+      "type": "object",
+      "required": [
+        "fyi",
+        "vendor"
+      ],
+      "description": "The FYI part of the feed: the value of the _openfyi key at the top of the JSON Feed. Unknown keys are allowed.",
+      "properties": {
+        "fyi": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+$",
+          "description": "Spec version, MAJOR.MINOR. This schema describes 0.6."
+        },
+        "fyi_versions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+$"
+          }
+        },
+        "registry_version": {
+          "type": "string",
+          "format": "date"
+        },
+        "vendor": {
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "hostname"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        },
+        "keys": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "signing": {
+          "type": "object",
+          "required": [
+            "state"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "signed",
+                "unsigned",
+                "discontinued"
+              ]
+            },
+            "since": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "default": {
+            "state": "unsigned"
+          }
+        },
+        "severity_policy": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "misdirected_report": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "scoped": {
+          "type": "object",
+          "description": "Says that the same URL returns more notices to an authenticated caller. No credential is needed to read the public notices.",
+          "required": [
+            "auth"
+          ],
+          "properties": {
+            "auth": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "api_key",
+                      "oauth2_client_credentials",
+                      "oauth2_authorization_code",
+                      "mtls"
+                    ]
+                  },
+                  {
+                    "$ref": "#/$defs/ext"
+                  }
+                ]
+              }
+            },
+            "oauth_scopes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "header": {
+              "type": "object",
+              "description": "The request header that carries the credential, as the vendor's API uses it. Default {name: Authorization, prefix: Bearer}.",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9-]{1,64}$"
+                },
+                "prefix": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._~+/-]{1,32}$"
+                }
+              }
+            }
+          }
+        },
+        "doorbell": {
+          "type": "object",
+          "description": "Optional. Where a receiver can register an HTTPS endpoint to be rung when a notice changes. A doorbell carries only a notice id and the feed URL.",
+          "required": [
+            "register"
+          ],
+          "properties": {
+            "register": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "rel",
+              "href"
+            ],
+            "properties": {
+              "rel": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            }
+          }
+        },
+        "primary": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Only in a pointer document at https://VENDOR-DOMAIN/.well-known/openfyi (case 1): the vendor's primary feed, on the vendor's own registrable domain, for example its API host. It serves public notices without a credential and a superset with one. A pointer has no items."
+        },
+        "mirror": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Only in a pointer document (case 1): a public-only mirror of the primary, on separate infrastructure such as a status platform, read only while the primary is failing. Never takes credentials."
+        },
+        "feed": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "Only in a pointer document (case 2): the vendor's feed, hosted elsewhere because the vendor runs no primary. Public notices only."
+        },
+        "role": {
+          "enum": [
+            "mirror",
+            "hosted"
+          ],
+          "description": "Set by a feed served off the vendor's well-known on another host: mirror (case 1, a public-only copy of the primary) or hosted (case 2, the vendor's feed where it runs no primary). Public notices only; receivers never send a credential to it."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "signing": {
+                "properties": {
+                  "state": {
+                    "const": "signed"
+                  }
+                }
+              }
+            },
+            "required": [
+              "signing"
+            ]
+          },
+          "then": {
+            "required": [
+              "keys",
+              "severity_policy"
+            ]
+          }
+        }
+      ]
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "_openfyi"
+      ],
+      "description": "One notice, as a JSON Feed item. id repeats the notice id. The notice is in _openfyi; every other key is for feed readers.",
+      "anyOf": [
+        {
+          "required": [
+            "content_text"
+          ]
+        },
+        {
+          "required": [
+            "content_html"
+          ]
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "title": {
+          "type": "string"
+        },
+        "content_text": {
+          "type": "string"
+        },
+        "content_html": {
+          "type": "string"
+        },
+        "date_published": {
+          "type": "string"
+        },
+        "date_modified": {
+          "type": "string"
+        },
+        "_openfyi": {
+          "$ref": "https://openfyi.org/schema/0.6/notice.json"
+        }
+      }
+    },
+    "ext": {
+      "type": "string",
+      "pattern": "^x-[a-z0-9.-]+/[a-z0-9_]+$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2}))?$",
+      "description": "RFC 3339 date-time with Z or an offset. A date alone (YYYY-MM-DD) is accepted and means 00:00:00Z on that day; validators warn on it."
+    }
+  },
+  "description": "The FYI feed served at https://VENDOR-DOMAIN/.well-known/openfyi is a JSON Feed 1.1 document (https://www.jsonfeed.org/version/1.1/). Required: version, title, items and _openfyi {fyi, vendor}. Each item needs id, content_text and _openfyi (the full notice). signing defaults to {state: unsigned}."
+}

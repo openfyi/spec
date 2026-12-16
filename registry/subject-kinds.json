@@ -1,0 +1,194 @@
+{
+  "vocabulary": "Subject kinds",
+  "field": "subject.kind",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "other",
+  "accepts_extensions": true,
+  "source": "values from the notice schema; the spec gives no per-value definitions",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "model",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "api",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "api_version",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "endpoint",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "sdk",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "feature",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "setting",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "config_format",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "product",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "plan",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "region",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "credential",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "certificate",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "token",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "payment_method",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "balance",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "quota",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "limit",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "trial",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "subscription",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "contract",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "phone_number",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "domain",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "document",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "other",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "service",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.6",
+      "fallback": "other"
+    }
+  ]
+}

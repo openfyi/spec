@@ -1,0 +1,93 @@
+{
+  "fyi": "0.6",
+  "id": "2026-12-14-auth-scoped-keys-url-title",
+  "revision": 1,
+  "vendor": {
+    "id": "telephony.example",
+    "name": "Example Telephony Co"
+  },
+  "origin": {
+    "kind": "vendor"
+  },
+  "type": "auth_change",
+  "subject": {
+    "kind": "credential",
+    "id": "basic-account-secret"
+  },
+  "severity": "high",
+  "status": "planned",
+  "scope": {
+    "visibility": "public",
+    "roles": [
+      "technical",
+      "security"
+    ]
+  },
+  "title": "Docs moved to docs.example.com/v2",
+  "summary": "Requests authenticated with the account-wide secret are rejected from the enforcement date. Scoped API keys replace it for the voice and messaging APIs.",
+  "lang": "en",
+  "affects": [
+    {
+      "product": "voice",
+      "api": "voice-api"
+    },
+    {
+      "product": "messaging",
+      "api": "messaging-api"
+    }
+  ],
+  "effective_at": "2027-06-14T00:00:00Z",
+  "action_window": {
+    "opens_at": "2026-12-14T17:30:00Z",
+    "closes_at": "2027-06-14T00:00:00Z",
+    "kind": "hard"
+  },
+  "requirement": {
+    "level": "required",
+    "consequence": "requests_rejected",
+    "consequence_at": "2027-06-14T00:00:00Z"
+  },
+  "suggested_actions": [
+    {
+      "action": "audit_usage",
+      "params": {
+        "subject": "basic-account-secret",
+        "signal": "auth_scheme"
+      }
+    },
+    {
+      "action": "rotate_credentials",
+      "params": {
+        "from": "basic-account-secret",
+        "to": "scoped-api-key"
+      }
+    }
+  ],
+  "ack_request": {
+    "mode": "none"
+  },
+  "published_at": "2026-12-14T17:30:00Z",
+  "updated_at": "2026-12-14T17:30:00Z",
+  "related": [
+    {
+      "rel": "same_source",
+      "id": "2026-12-14-voice-rates-us"
+    }
+  ],
+  "source": {
+    "system": "jira",
+    "ref": "AUTH-412"
+  },
+  "links": [
+    {
+      "rel": "migration",
+      "href": "https://telephony.example/docs/scoped-keys"
+    }
+  ],
+  "payload": {
+    "change": "scheme_replaced",
+    "old_scheme": "basic-account-secret",
+    "new_scheme": "scoped-api-key",
+    "credential_rotation_involved": true
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Example Telephony Co notices",
+  "home_page_url": "https://telephony.example/",
+  "feed_url": "https://telephony.example/.well-known/openfyi",
+  "_openfyi": {
+    "fyi": "0.6",
+    "vendor": {
+      "id": "telephony.example",
+      "name": "Example Telephony Co"
+    },
+    "signing": {
+      "state": "unsigned"
+    }
+  },
+  "items": [
+    {
+      "id": "2026-12-14-a-note-from-our-ceo-8ddf7b",
+      "url": "https://telephony.example/changelog/2026-11-30-ceo-note",
+      "title": "A note from our CEO",
+      "content_text": "A note from our CEO",
+      "date_published": "2026-12-14T20:00:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "2026-12-14-a-note-from-our-ceo-8ddf7b",
+        "revision": 1,
+        "vendor": {
+          "id": "telephony.example",
+          "name": "Example Telephony Co"
+        },
+        "origin": {
+          "kind": "consumer_extracted"
+        },
+        "type": "announcement",
+        "severity": "info",
+        "status": "active",
+        "title": "A note from our CEO",
+        "summary": "A note from our CEO",
+        "lang": "en-us",
+        "suggested_actions": [
+          {
+            "action": "review"
+          }
+        ],
+        "published_at": "2026-12-14T20:00:00Z",
+        "links": [
+          {
+            "rel": "changelog",
+            "href": "https://telephony.example/changelog/2026-11-30-ceo-note"
+          }
+        ],
+        "source": {
+          "system": "other",
+          "generator": "fyi-from-feed/0.2.0",
+          "needs_review": true,
+          "review_reasons": [
+            "type guessed from keywords",
+            "severity and status are placeholders",
+            "scope assumed public",
+            "unsigned",
+            "text reduced to plain text",
+            "sentences addressed to the reader (you, your) were dropped",
+            "entry has no date; the conversion time was used"
+          ],
+          "type_guess": {
+            "type": "announcement",
+            "basis": "no keyword matched (default)"
+          },
+          "origin_feed": "file:telephony-changelog.rss",
+          "entry_id": "tel-2026-11-30-ceo-note"
+        }
+      }
+    },
+    {
+      "id": "2026-12-14-outbound-us-voice-rates-increase-on-feb-1-2027-c1c17b",
+      "url": "https://telephony.example/changelog/2026-12-14-voice-rates",
+      "title": "Outbound US voice rates increase on Feb 1, 2027",
+      "content_text": "Per-minute rates for outbound calls to US numbers on the pay-as-you-go plan increase. Inbound rates and number rental are unchanged. See the pricing page for the full table.",
+      "date_published": "2026-12-14T17:30:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "2026-12-14-outbound-us-voice-rates-increase-on-feb-1-2027-c1c17b",
+        "revision": 1,
+        "vendor": {
+          "id": "telephony.example",
+          "name": "Example Telephony Co"
+        },
+        "origin": {
+          "kind": "consumer_extracted"
+        },
+        "type": "pricing_change",
+        "severity": "medium",
+        "status": "planned",
+        "title": "Outbound US voice rates increase on Feb 1, 2027",
+        "summary": "Per-minute rates for outbound calls to US numbers on the pay-as-you-go plan increase. Inbound rates and number rental are unchanged. See the pricing page for the full table.",
+        "lang": "en-us",
+        "suggested_actions": [
+          {
+            "action": "review"
+          }
+        ],
+        "published_at": "2026-12-14T17:30:00Z",
+        "links": [
+          {
+            "rel": "changelog",
+            "href": "https://telephony.example/changelog/2026-12-14-voice-rates"
+          }
+        ],
+        "source": {
+          "system": "other",
+          "generator": "fyi-from-feed/0.2.0",
+          "needs_review": true,
+          "review_reasons": [
+            "type guessed from keywords",
+            "severity and status are placeholders",
+            "scope assumed public",
+            "unsigned",
+            "text reduced to plain text"
+          ],
+          "type_guess": {
+            "type": "pricing_change",
+            "basis": "title or category matched \"rates\""
+          },
+          "origin_feed": "file:telephony-changelog.rss",
+          "entry_id": "tel-2026-12-14-voice-rates",
+          "categories": [
+            "Pricing"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-14-account-wide-secrets-retire-for-api-authenticati-2fd842",
+      "url": "https://telephony.example/changelog/2026-12-14-scoped-keys",
+      "title": "Account-wide secrets retire for API authentication on March 1, 2027",
+      "content_text": "Requests authenticated with the account-wide secret will be rejected after March 1, 2027. Create scoped API keys and move each integration to its own key.",
+      "date_published": "2026-12-14T17:30:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "2026-12-14-account-wide-secrets-retire-for-api-authenticati-2fd842",
+        "revision": 1,
+        "vendor": {
+          "id": "telephony.example",
+          "name": "Example Telephony Co"
+        },
+        "origin": {
+          "kind": "consumer_extracted"
+        },
+        "type": "auth_change",
+        "severity": "medium",
+        "status": "planned",
+        "title": "Account-wide secrets retire for API authentication on March 1, 2027",
+        "summary": "Requests authenticated with the account-wide secret will be rejected after March 1, 2027. Create scoped API keys and move each integration to its own key.",
+        "lang": "en-us",
+        "suggested_actions": [
+          {
+            "action": "review"
+          }
+        ],
+        "published_at": "2026-12-14T17:30:00Z",
+        "links": [
+          {
+            "rel": "changelog",
+            "href": "https://telephony.example/changelog/2026-12-14-scoped-keys"
+          }
+        ],
+        "source": {
+          "system": "other",
+          "generator": "fyi-from-feed/0.2.0",
+          "needs_review": true,
+          "review_reasons": [
+            "type guessed from keywords",
+            "severity and status are placeholders",
+            "scope assumed public",
+            "unsigned",
+            "text reduced to plain text"
+          ],
+          "type_guess": {
+            "type": "auth_change",
+            "basis": "title or category matched \"Account-wide secrets\""
+          },
+          "origin_feed": "file:telephony-changelog.rss",
+          "entry_id": "tel-2026-12-14-scoped-keys",
+          "categories": [
+            "Platform"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-11-scheduled-maintenance-for-the-eu-messaging-gatew-2d4c2f",
+      "url": "https://telephony.example/changelog/2026-12-11-eu-maintenance",
+      "title": "Scheduled maintenance for the EU messaging gateway on December 20",
+      "content_text": "Messages to EU numbers may be delayed by up to 15 minutes between 02:00 and 03:00 UTC. Voice is not affected.",
+      "date_published": "2026-12-11T09:00:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "2026-12-11-scheduled-maintenance-for-the-eu-messaging-gatew-2d4c2f",
+        "revision": 1,
+        "vendor": {
+          "id": "telephony.example",
+          "name": "Example Telephony Co"
+        },
+        "origin": {
+          "kind": "consumer_extracted"
+        },
+        "type": "maintenance",
+        "severity": "low",
+        "status": "active",
+        "title": "Scheduled maintenance for the EU messaging gateway on December 20",
+        "summary": "Messages to EU numbers may be delayed by up to 15 minutes between 02:00 and 03:00 UTC. Voice is not affected.",
+        "lang": "en-us",
+        "suggested_actions": [
+          {
+            "action": "review"
+          }
+        ],
+        "published_at": "2026-12-11T09:00:00Z",
+        "links": [
+          {
+            "rel": "changelog",
+            "href": "https://telephony.example/changelog/2026-12-11-eu-maintenance"
+          }
+        ],
+        "source": {
+          "system": "other",
+          "generator": "fyi-from-feed/0.2.0",
+          "needs_review": true,
+          "review_reasons": [
+            "type guessed from keywords",
+            "severity and status are placeholders",
+            "scope assumed public",
+            "unsigned",
+            "text reduced to plain text",
+            "maintenance without event_window: add the window (a v0.6 SHOULD; validators warn until it is there)"
+          ],
+          "type_guess": {
+            "type": "maintenance",
+            "basis": "title or category matched \"Scheduled maintenance\""
+          },
+          "origin_feed": "file:telephony-changelog.rss",
+          "entry_id": "tel-2026-12-11-eu-maintenance"
+        }
+      }
+    },
+    {
+      "id": "2026-12-08-messaging-api-v1-is-deprecated-dc11d7",
+      "url": "https://telephony.example/changelog/2026-12-08-messaging-v1",
+      "title": "Messaging API v1 is deprecated",
+      "content_text": "Messaging API v1 still works but is discouraged. New integrations should use v2.",
+      "date_published": "2026-12-08T16:00:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "2026-12-08-messaging-api-v1-is-deprecated-dc11d7",
+        "revision": 1,
+        "vendor": {
+          "id": "telephony.example",
+          "name": "Example Telephony Co"
+        },
+        "origin": {
+          "kind": "consumer_extracted"
+        },
+        "type": "deprecation",
+        "severity": "low",
+        "status": "planned",
+        "title": "Messaging API v1 is deprecated",
+        "summary": "Messaging API v1 still works but is discouraged. New integrations should use v2.",
+        "lang": "en-us",
+        "suggested_actions": [
+          {
+            "action": "review"
+          }
+        ],
+        "published_at": "2026-12-08T16:00:00Z",
+        "links": [
+          {
+            "rel": "changelog",
+            "href": "https://telephony.example/changelog/2026-12-08-messaging-v1"
+          }
+        ],
+        "source": {
+          "system": "other",
+          "generator": "fyi-from-feed/0.2.0",
+          "needs_review": true,
+          "review_reasons": [
+            "type guessed from keywords",
+            "severity and status are placeholders",
+            "scope assumed public",
+            "unsigned",
+            "text reduced to plain text"
+          ],
+          "type_guess": {
+            "type": "deprecation",
+            "basis": "title or category matched \"deprecated\""
+          },
+          "origin_feed": "file:telephony-changelog.rss",
+          "entry_id": "tel-2026-12-08-messaging-v1",
+          "categories": [
+            "Messaging"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-02-introducing-voice-insights-call-quality-scoring-9b12aa",
+      "url": "https://telephony.example/changelog/2026-12-02-voice-insights",
+      "title": "Introducing Voice Insights: call quality scoring",
+      "content_text": "Voice Insights adds a quality score to every call record. Available to all accounts.",
+      "date_published": "2026-12-02T15:00:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "2026-12-02-introducing-voice-insights-call-quality-scoring-9b12aa",
+        "revision": 1,
+        "vendor": {
+          "id": "telephony.example",
+          "name": "Example Telephony Co"
+        },
+        "origin": {
+          "kind": "consumer_extracted"
+        },
+        "type": "release",
+        "severity": "info",
+        "status": "active",
+        "title": "Introducing Voice Insights: call quality scoring",
+        "summary": "Voice Insights adds a quality score to every call record. Available to all accounts.",
+        "lang": "en-us",
+        "effective_at": "2026-12-02T15:00:00Z",
+        "suggested_actions": [
+          {
+            "action": "review"
+          }
+        ],
+        "published_at": "2026-12-02T15:00:00Z",
+        "links": [
+          {
+            "rel": "changelog",
+            "href": "https://telephony.example/changelog/2026-12-02-voice-insights"
+          }
+        ],
+        "source": {
+          "system": "other",
+          "generator": "fyi-from-feed/0.2.0",
+          "needs_review": true,
+          "review_reasons": [
+            "type guessed from keywords",
+            "severity and status are placeholders",
+            "scope assumed public",
+            "unsigned",
+            "text reduced to plain text"
+          ],
+          "type_guess": {
+            "type": "release",
+            "basis": "title or category matched \"Introducing\""
+          },
+          "origin_feed": "file:telephony-changelog.rss",
+          "entry_id": "tel-2026-12-02-voice-insights",
+          "categories": [
+            "Voice"
+          ]
+        }
+      }
+    }
+  ]
+}

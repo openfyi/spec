@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Example Telephony Co: product changelog</title>
+    <link>https://telephony.example/changelog</link>
+    <description>What changed in the Example Telephony Co platform.</description>
+    <language>en-us</language>
+    <item>
+      <title>Outbound US voice rates increase on Feb 1, 2027</title>
+      <link>https://telephony.example/changelog/2026-12-14-voice-rates</link>
+      <guid isPermaLink="false">tel-2026-12-14-voice-rates</guid>
+      <pubDate>Mon, 14 Dec 2026 17:30:00 +0000</pubDate>
+      <category>Pricing</category>
+      <description><![CDATA[<p>Per-minute rates for outbound calls to US numbers on the pay-as-you-go plan increase. Inbound rates and number rental are unchanged. See the <a href="https://telephony.example/pricing/voice">pricing page</a> for the full table.</p>]]></description>
+    </item>
+    <item>
+      <title>Account-wide secrets retire for API authentication on March 1, 2027</title>
+      <link>https://telephony.example/changelog/2026-12-14-scoped-keys</link>
+      <guid isPermaLink="false">tel-2026-12-14-scoped-keys</guid>
+      <pubDate>Mon, 14 Dec 2026 17:30:00 +0000</pubDate>
+      <category>Platform</category>
+      <description>Requests authenticated with the account-wide secret will be rejected after March 1, 2027. Create scoped API keys and move each integration to its own key.</description>
+    </item>
+    <item>
+      <title>Scheduled maintenance for the EU messaging gateway on December 20</title>
+      <link>https://telephony.example/changelog/2026-12-11-eu-maintenance</link>
+      <guid isPermaLink="false">tel-2026-12-11-eu-maintenance</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Messages to EU numbers may be delayed by up to 15 minutes between 02:00 and 03:00 UTC.&nbsp;Voice is not affected.</description>
+    </item>
+    <item>
+      <title>Messaging API v1 is deprecated</title>
+      <link>https://telephony.example/changelog/2026-12-08-messaging-v1</link>
+      <guid isPermaLink="false">tel-2026-12-08-messaging-v1</guid>
+      <pubDate>Tue, 08 Dec 2026 16:00:00 +0000</pubDate>
+      <category>Messaging</category>
+      <description>Messaging API v1 still works but is discouraged. New integrations should use v2.</description>
+    </item>
+    <item>
+      <title>Introducing Voice Insights: call quality scoring</title>
+      <link>https://telephony.example/changelog/2026-12-02-voice-insights</link>
+      <guid isPermaLink="false">tel-2026-12-02-voice-insights</guid>
+      <pubDate>Wed, 02 Dec 2026 15:00:00 +0000</pubDate>
+      <category>Voice</category>
+      <description>Voice Insights adds a quality score to every call record. Available to all accounts.</description>
+    </item>
+    <item>
+      <title>A note from our CEO</title>
+      <link>https://telephony.example/changelog/2026-11-30-ceo-note</link>
+      <guid isPermaLink="false">tel-2026-11-30-ceo-note</guid>
+      <description>Thank you to every customer who built with us this year.</description>
+    </item>
+  </channel>
+</rss>

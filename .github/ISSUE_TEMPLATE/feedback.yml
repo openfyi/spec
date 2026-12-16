@@ -1,0 +1,48 @@
+name: Feedback on the spec, schema or examples
+description: Something is unclear, wrong, missing or hard to implement.
+title: "Feedback: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        FYI is a v0.6 draft and a request for comments. One issue per topic, please. For open-ended questions use Discussions.
+  - type: input
+    id: where
+    attributes:
+      label: Where in the spec
+      description: File (core or a profile), section name, or field.
+      placeholder: "incubating/ack-and-proof.md, Proof methods"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of feedback
+      options:
+        - Unclear or ambiguous
+        - Contradiction or error
+        - Missing something I need
+        - Too hard to implement
+        - Security or trust concern
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you find
+      description: What you expected, what the spec says, and what you suggest instead. A real vendor or situation makes it much more useful.
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: You are mostly
+      options:
+        - A vendor who would publish notices
+        - A receiver (a team or agent that reads vendor notices)
+        - An aggregator or tool builder
+        - Reviewing it out of interest
+    validations:
+      required: false

@@ -1,0 +1,11 @@
+From: Example Telephony Co <notices@telephony.example>
+Subject: Changes to voice rates and API authentication
+
+Voice rates for US numbers change on February 1. Details:
+https://telephony.example/fyi/n/2026-12-14-voice-rates-us
+
+The account secret stops working for API authentication on June 14:
+https://telephony.example/fyi/n/2026-12-14-auth-scoped-keys
+
+All of our notices, for people and agents:
+https://telephony.example/.well-known/openfyi

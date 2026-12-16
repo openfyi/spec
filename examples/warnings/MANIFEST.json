@@ -1,0 +1,57 @@
+{
+  "url-in-summary.json": {
+    "kind": "notice",
+    "reason": "text SHOULD NOT carry URLs (links go in links[]); receivers never fetch them",
+    "expect": "warn/url-in-text"
+  },
+  "second-person-in-summary.json": {
+    "kind": "notice",
+    "reason": "text SHOULD be third person: no you or your",
+    "expect": "warn/second-person"
+  },
+  "maintenance-without-event-window.json": {
+    "kind": "notice",
+    "reason": "maintenance SHOULD carry event_window",
+    "expect": "warn/maintenance-without-window"
+  },
+  "ack-note-with-url.json": {
+    "kind": "ack",
+    "reason": "an ack note is untrusted plain text and SHOULD NOT carry URLs",
+    "expect": "warn/url-in-text"
+  },
+  "date-only-effective-at.json": {
+    "kind": "notice",
+    "reason": "a date alone is read as 00:00:00Z on that day; publishers SHOULD give a full timestamp",
+    "expect": "warn/date-only"
+  },
+  "url-in-title.json": {
+    "kind": "notice",
+    "reason": "a domain-like URL in the title is a warning, not an error",
+    "expect": "warn/url-in-text"
+  },
+  "newer-minor-version.json": {
+    "kind": "notice",
+    "reason": "fyi is MAJOR.MINOR; a newer minor version stays valid and this 0.6 validator says so",
+    "expect": "warn/fyi-version"
+  },
+  "feed-item-differs-from-notice.json": {
+    "kind": "feed",
+    "reason": "an item's copied title or text that differs from the notice misleads feed-reader users; the notice is the record",
+    "expect": "warn/item-differs"
+  },
+  "feed-content-html.json": {
+    "kind": "feed",
+    "reason": "receivers ignore content_html and a feed reader may render it; keep item text in content_text",
+    "expect": "warn/feed-content-html"
+  },
+  "scoped-id-contains-account.json": {
+    "kind": "notice",
+    "reason": "a scoped notice id SHOULD reveal nothing about the customer; this one contains scope.account",
+    "expect": "warn/scoped-id"
+  },
+  "bundled-release-notice.json": {
+    "kind": "notice",
+    "reason": "one notice per change: this release notice bundles nine",
+    "expect": "warn/bundle"
+  }
+}

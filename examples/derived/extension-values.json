@@ -1,0 +1,56 @@
+{
+  "fyi": "0.6",
+  "id": "2026-12-14-short-code-release",
+  "revision": 1,
+  "vendor": {
+    "id": "telephony.example",
+    "name": "Example Telephony Co"
+  },
+  "origin": {
+    "kind": "vendor"
+  },
+  "type": "x-telephony.example/short_code_release",
+  "base_type": "expiration",
+  "subject": {
+    "kind": "x-telephony.example/short_code",
+    "id": "sc-4411",
+    "base": "phone_number"
+  },
+  "severity": "medium",
+  "status": "planned",
+  "scope": {
+    "visibility": "account",
+    "account": "acct_7Q2X9",
+    "id_source": "billing",
+    "roles": [
+      "billing",
+      "x-telephony.example/messaging_admin"
+    ]
+  },
+  "title": "Short code 4411 on account acct_7Q2X9 is released on Mar 1, 2027 unless renewed",
+  "summary": "The lease on short code 4411 ends on the effective date. If it is not renewed, the code returns to the shared pool.",
+  "effective_at": "2027-03-01T00:00:00Z",
+  "requirement": {
+    "level": "required",
+    "consequence": "x-telephony.example/code_returned_to_pool",
+    "consequence_base": "resource_released",
+    "consequence_at": "2027-03-01T00:00:00Z"
+  },
+  "suggested_actions": [
+    {
+      "action": "x-telephony.example/renew_short_code",
+      "base": "renew",
+      "params": {
+        "id": "sc-4411"
+      }
+    }
+  ],
+  "ack_request": {
+    "mode": "none"
+  },
+  "published_at": "2026-12-14T17:30:00Z",
+  "updated_at": "2026-12-14T17:30:00Z",
+  "payload": {
+    "expires_at": "2027-03-01T00:00:00Z"
+  }
+}

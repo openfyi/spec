@@ -1,0 +1,15 @@
+{
+  "fyi": "0.6",
+  "notice_id": "2026-12-14-auth-scoped-keys-k3v9",
+  "revision": 1,
+  "status": "applied",
+  "at": "2027-01-08T19:02:11Z",
+  "proof": {
+    "method": "verification_call",
+    "reference": "vrf_51H2"
+  },
+  "agent": {
+    "name": "example-ops-agent",
+    "version": "1.4.0"
+  }
+}

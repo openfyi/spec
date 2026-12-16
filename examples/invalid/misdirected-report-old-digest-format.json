@@ -1,0 +1,10 @@
+{
+  "fyi": "0.6",
+  "notice_id": "2026-12-14-auth-scoped-keys-k3v9",
+  "revision": 1,
+  "digest": "sha256=Xq3fN0lq2b8m1sY5x0vO8xg7cXvS2u0H9nq4rQ1yW7c=",
+  "status": "misdirected",
+  "reason": "account_mismatch",
+  "received_via": "feed",
+  "at": "2027-01-08T19:02:11Z"
+}

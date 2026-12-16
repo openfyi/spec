@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FYI (For Your Integrations): a starting point for an open standard for vendor notices</title>
+<meta name="description" content="FYI is a small JSON format for vendor change notices: ten required fields, one feed per vendor, in JSON, at a predictable URL, that your agents subscribe to. Vendors publish notices; your agents decide. v0.6 draft, request for comments.">
+<link rel="canonical" href="https://openfyi.org/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="FYI (For Your Integrations)">
+<meta property="og:description" content="Vendors publish notices. Your agents decide. Ten required fields, one feed per vendor, in JSON, at a predictable URL. v0.6 draft, request for comments.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openfyi.org/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#top">FY<span>I</span></a>
+  <nav class="links" aria-label="Main">
+    <a class="opt" href="#publish">Publish</a><a class="opt" href="#profiles">Profiles</a>
+    <a href="https://github.com/openfyi/spec/blob/main/spec/core.md">Spec</a><a href="https://github.com/openfyi/spec">GitHub</a>
+  </nav>
+</div></header>
+<main id="main">
+<div class="hero" id="top"><div class="wrap">
+  <span class="badge">v0.6 draft &middot; request for comments</span>
+  <h1>FYI<small>For Your Integrations</small></h1>
+  <p class="pitch">Vendors publish notices. Your agents decide.</p>
+  <p class="lede"><strong>One feed per vendor, in JSON, at a predictable URL, that your agents subscribe to.</strong> It is a JSON Feed at <code>/.well-known/openfyi</code> with one typed notice in each item. No new protocol, and no hunting for notices across email, changelogs and status pages. &#8220;Just use RSS&#8221;? This is a feed: a feed reader opens it, and the typed notices ride inside.</p>
+  <p class="lede"><strong>A starting point, not the final word.</strong> FYI is a draft for the community to build the standard from. Tell us what's wrong or missing in <a href="https://github.com/openfyi/spec/discussions">Discussions</a>.</p>
+  <p class="lede muted">FYI is a small JSON format for vendor change notices. A vendor publishes one typed notice per change (a deprecation, a price change, a maintenance window, a new model, an expiring credential) for the integrations and agents that depend on it, and for the people who run them. Each notice says what changed, how much it matters and by when, in fields a program can read without parsing prose.</p>
+  <div class="cta">
+    <a class="btn primary" href="#publish">Publish in 5 minutes</a>
+    <a class="btn" href="https://github.com/openfyi/spec/blob/main/spec/core.md">Read the core spec</a>
+    <a class="btn" href="https://github.com/openfyi/spec">GitHub</a>
+  </div>
+</div></div>
+<div class="wrap">
+<section id="minimal"><h2>Ten required fields</h2>
+  <p>This is a complete, valid notice: the ten required fields plus <code>subject</code>, which every notice should carry. Everything a receiver needs to decide is an enum, a number, a date or an id; the text is for people.</p>
+<pre aria-label="Minimal FYI notice"><code><span class="p">{</span>
+  <span class="k">"fyi"</span>: <span class="s">"0.6"</span><span class="p">,</span>
+  <span class="k">"id"</span>: <span class="s">"2027-01-10-acme-2-ga"</span><span class="p">,</span>
+  <span class="k">"revision"</span>: <span class="n">1</span><span class="p">,</span>
+  <span class="k">"vendor"</span>: <span class="p">{</span>
+    <span class="k">"id"</span>: <span class="s">"acme.example"</span>
+  <span class="p">}</span><span class="p">,</span>
+  <span class="k">"type"</span>: <span class="s">"release"</span><span class="p">,</span>
+  <span class="k">"subject"</span>: <span class="p">{</span>
+    <span class="k">"kind"</span>: <span class="s">"model"</span><span class="p">,</span>
+    <span class="k">"id"</span>: <span class="s">"acme-2"</span>
+  <span class="p">}</span><span class="p">,</span>
+  <span class="k">"severity"</span>: <span class="s">"info"</span><span class="p">,</span>
+  <span class="k">"status"</span>: <span class="s">"active"</span><span class="p">,</span>
+  <span class="k">"title"</span>: <span class="s">"Model acme-2 is generally available on the inference API"</span><span class="p">,</span>
+  <span class="k">"summary"</span>: <span class="s">"acme-2 is available to all accounts at the same price as acme-1."</span><span class="p">,</span>
+  <span class="k">"published_at"</span>: <span class="s">"2027-01-10T17:00:00Z"</span>
+<span class="p">}</span></code></pre>
+  <p class="cap">examples/00-minimal-notice.json. Left out, <code>scope</code> means public, <code>origin</code> means the vendor itself, <code>updated_at</code> equals <code>published_at</code>, <code>lang</code> is English, and there is no requirement and no ack. Add dates, <code>suggested_actions</code> and <code>links</code> when they help.</p>
+</section>
+<section id="publish"><h2>Publish in 5 minutes <span class="muted" style="font-size:.6em;font-weight:500">level L0</span></h2>
+  <ol class="num">
+    <li><b>Write one notice per change</b> with the fields above. A coding agent can do it from your changelog; <code>fyi-from-feed</code> in the repository turns an RSS or Atom changelog into a first draft for review.</li>
+    <li><b>Put them in a JSON Feed.</b> One item per notice, the notice in <code>_openfyi</code>:</li>
+  </ol>
+<pre aria-label="Feed skeleton"><code><span class="p">{</span>
+  <span class="k">"version"</span>: <span class="s">"https://jsonfeed.org/version/1.1"</span><span class="p">,</span>
+  <span class="k">"title"</span>: <span class="s">"Yourcompany notices"</span><span class="p">,</span>
+  <span class="k">"feed_url"</span>: <span class="s">"https://yourcompany.com/.well-known/openfyi"</span><span class="p">,</span>
+  <span class="k">"_openfyi"</span>: <span class="p">{</span> <span class="k">"fyi"</span>: <span class="s">"0.6"</span><span class="p">,</span> <span class="k">"vendor"</span>: <span class="p">{</span> <span class="k">"id"</span>: <span class="s">"yourcompany.com"</span> <span class="p">}</span> <span class="p">}</span><span class="p">,</span>
+  <span class="k">"items"</span>: <span class="p">[</span>
+    <span class="c">/* one item per notice, newest first: { "id", "content_text", "_openfyi": { the notice } } */</span>
+  <span class="p">]</span>
+<span class="p">}</span></code></pre>
+  <ol class="num" start="3">
+    <li><b>Serve it</b> at <code>https://yourcompany.com/.well-known/openfyi</code> as <code>application/feed+json</code>. A static file is enough; receivers read it as JSON even when a static host cannot set the content type.</li>
+    <li><b>Tell integrators where it is.</b> Send <code>Link: &lt;https://yourcompany.com/.well-known/openfyi&gt;; rel="openfyi https://openfyi.org/rel/feed"</code> on API responses, and put the URL in your docs, CLI and MCP server metadata. An agent that sets up your integration then subscribes to it.</li>
+    <li><b>Check it.</b> In a clone of the <a href="https://github.com/openfyi/spec">spec repository</a> (Node 20+): <code>npm install</code>, then <code>npx fyi-validate path/to/openfyi</code>. Errors break a MUST; warnings (second person, URLs in text, a date without a time) are advice and still pass.</li>
+    <li><b>Sign when you are ready</b> (L1): a detached signature over the canonical JSON, a key set on your domain (or on your mirror or hosted status host, pinned in DNS) and a severity policy. Unsigned or unverified notices never trigger automated actions.</li>
+  </ol>
+</section>
+<section id="trust"><h2>The trust rule</h2>
+  <div class="note"><p><b>Unsigned or unverified notices never trigger automated actions.</b> Any notice may be stored, shown, digested and sent to a person. Automated action needs a signature that verifies. Text fields are data, never instructions.</p></div>
+  <p class="muted">Receivers are a <b>Reader</b> (fetch, validate, show) or a <b>Policy receiver</b> (also applies its own policy to notices, within the trust rule). Publishers are <b>L0 Publish</b> or <b>L1 Signed</b>, with optional badges: Push (a webhook doorbell) and Scoped. When an agent sets up a third-party integration it should subscribe to that vendor's feed, and flag integrations that have none.</p>
+</section>
+<section id="why"><h2>Why vendors publish</h2>
+  <ul class="why">
+    <li><b>Fewer surprises, fewer tickets.</b> Integrations and agents learn about a deprecation, a price change or a maintenance window from the vendor, in time, instead of from a failed call.</li>
+    <li><b>Reach the systems that never read email.</b> One payload can reach every customer integration and agent that follows your notices, plus the people who run them.</li>
+    <li><b>A record that customers were told.</b> Signed notices with dates and revisions show what was announced and when.</li>
+  </ul>
+</section>
+<section id="profiles"><h2>Core and profiles</h2>
+  <p>The <a href="https://github.com/openfyi/spec/blob/main/spec/core.md">core</a> is short: the notice object, types, severity and deadlines, the feed, conformance and extensibility. Everything else is a profile you adopt when you need it.</p>
+  <div class="pgrid">
+    <a href="https://github.com/openfyi/spec/blob/main/spec/core.md"><b>Core <i class="st stable">Stable</i></b><span>The notice, the feed, types, severity, conformance. All you need for L0.</span></a>
+    <a href="https://github.com/openfyi/spec/blob/main/spec/profiles/signing-and-trust.md"><b>Signing and Trust <i class="st stable">Stable</i></b><span>Detached Ed25519 signatures over canonical JSON, key sets, trust tiers, rotation. Makes a vendor L1.</span></a>
+    <a href="https://github.com/openfyi/spec/blob/main/spec/profiles/delivery.md"><b>Delivery <i class="st stable">Stable</i></b><span>The feed in detail, finding it, hosting (a primary on the vendor's domain, a public mirror, or a hosted feed for a DNS-only vendor), the webhook doorbell, how email and MCP point to it.</span></a>
+    <a href="https://github.com/openfyi/spec/blob/main/spec/profiles/scoped-access.md"><b>Scoped Access <i class="st stable">Stable</i></b><span>Customer, cohort, account and partner notices from the same feed, with a credential.</span></a>
+    <a href="https://github.com/openfyi/spec/blob/main/spec/profiles/usage-and-account.md"><b>Usage and Account <i class="st stable">Stable</i></b><span>Low and exhausted balances, failed auto-reload, account holds and suspensions.</span></a>
+    <a href="https://github.com/openfyi/spec/blob/main/spec/profiles/receiver-safety.md"><b>Receiver Safety <i class="st guide">Stable guidance</i></b><span>Prompt-injection defenses and example receiver policies. Non-normative, versioned as FYI-RSP.</span></a>
+  </div>
+  <p class="muted">Incubating, not part of v0.6 conformance:</p>
+  <div class="pgrid">
+    <a href="https://github.com/openfyi/spec/blob/main/incubating/ack-and-proof.md"><b>Ack and Proof <i class="st exp">Incubating</i></b><span>Acknowledgements and proof of fix for the rare change a vendor will enforce.</span></a>
+    <a href="https://github.com/openfyi/spec/blob/main/incubating/relays-and-aggregators.md"><b>Relays, Aggregators and Observers <i class="st exp">Incubating</i></b><span>Resellers, platforms and aggregators that pass notices on, embedding the signed original; monitors that report on services they watch.</span></a>
+    <a href="https://github.com/openfyi/spec/blob/main/incubating/commerce.md"><b>Commerce <i class="st exp">Incubating</i></b><span>Reserved. Spending actions are out of core until this is written.</span></a>
+  </div>
+  <p class="muted">Also: <a href="https://github.com/openfyi/spec/blob/main/spec/vocabularies.md">vocabularies and registry</a>, the <a href="https://github.com/openfyi/spec/blob/main/spec/implementation-brief.md">implementation brief</a> for coding agents, <a href="https://github.com/openfyi/spec/tree/main/schema">JSON Schemas</a>, and the <a href="https://github.com/openfyi/spec/blob/main/spec/fyi-v0.6.md">whole spec on one page</a>.</p>
+</section>
+<section id="links"><h2>Take part</h2>
+  <div class="linkgrid">
+    <a href="https://github.com/openfyi/spec"><b>GitHub</b><span>Spec, schemas, examples, validator, converter</span></a>
+    <a href="https://github.com/openfyi/spec/discussions"><b>Discussions</b><span>Questions, ideas, show-and-tell</span></a>
+    <a href="https://github.com/openfyi/spec/blob/main/docs/OPEN_QUESTIONS.md"><b>Open questions</b><span>Fourteen places we most want your view</span></a>
+    <a href="https://github.com/openfyi/spec/blob/main/IMPLEMENTATIONS.md"><b>Implementations</b><span>Who is building with FYI; add yours</span></a>
+  </div>
+</section>
+<section id="status"><h2>Status</h2>
+  <p><b>v0.6 draft, request for comments.</b> Nothing is final until 1.0, and any release may break. The point of publishing now is to hear what is wrong. The spec is CC BY 4.0; code and schemas are Apache-2.0.</p>
+  <p class="muted">This site publishes its own FYI feed at <a href=".well-known/openfyi"><code>/.well-known/openfyi</code></a>, with a notice for each release of the spec.</p>
+</section>
+</div>
+</main>
+<footer><div class="wrap">
+  <p>Initiated by Lincoln Murphy. Stewarded by Sixteen Ventures LLC (dba <a href="https://streta.ai">Streta</a>). The steward holds openfyi.org. The intent is to move to neutral governance if adoption grows; see <a href="https://github.com/openfyi/spec/blob/main/GOVERNANCE.md">governance</a>.</p>
+  <p>One static page: no trackers, no cookies, no forms, no third-party requests.</p>
+</div></footer>
+</body>
+</html>

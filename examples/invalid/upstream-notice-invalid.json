@@ -1,0 +1,112 @@
+{
+  "fyi": "0.6",
+  "id": "relay-mw-2027-02-03-p5t8",
+  "revision": 1,
+  "vendor": {
+    "id": "hostco.example",
+    "name": "HostCo"
+  },
+  "origin": {
+    "kind": "relay",
+    "subtype": "managed_platform",
+    "relayed_from": {
+      "vendor": "backupco.example",
+      "id": "mw-2027-02-03-eu-west",
+      "revision": 1
+    }
+  },
+  "type": "maintenance",
+  "subject": {
+    "kind": "product",
+    "id": "managed-backups"
+  },
+  "severity": "low",
+  "status": "planned",
+  "scope": {
+    "visibility": "account",
+    "account": "cust_881",
+    "id_source": "billing",
+    "resources": [
+      {
+        "kind": "project",
+        "id": "proj_22"
+      }
+    ]
+  },
+  "title": "Managed backup snapshots for project proj_22 skip one run on Feb 3, 2027",
+  "summary": "The storage provider behind managed backups pauses writes in eu-west from 02:00 to 04:00 UTC. The 03:00 UTC snapshot for proj_22 is skipped; the next runs on schedule.",
+  "lang": "en",
+  "event_window": {
+    "start": "2027-02-03T02:00:00Z",
+    "end": "2027-02-03T04:00:00Z"
+  },
+  "requirement": {
+    "level": "none"
+  },
+  "suggested_actions": [
+    {
+      "action": "review"
+    }
+  ],
+  "ack_request": {
+    "mode": "none"
+  },
+  "published_at": "2027-01-05T12:00:00Z",
+  "updated_at": "2027-01-05T12:00:00Z",
+  "upstream": {
+    "fyi": "0.6",
+    "id": "mw-2027-02-03-eu-west",
+    "revision": 1,
+    "vendor": {
+      "id": "backupco.example",
+      "name": "BackupCo"
+    },
+    "origin": {
+      "kind": "vendor"
+    },
+    "type": "maintenance",
+    "subject": {
+      "kind": "product",
+      "id": "object-storage"
+    },
+    "severity": "medium",
+    "scope": {
+      "visibility": "account",
+      "account": "hostco-main",
+      "id_source": "billing",
+      "relay": {
+        "to": "sub_accounts",
+        "permitted": true
+      }
+    },
+    "title": "Object storage writes in eu-west paused for up to 2 hours on Feb 3, 2027",
+    "summary": "Writes to buckets in eu-west are refused during the window. Reads are not affected.",
+    "lang": "en",
+    "event_window": {
+      "start": "2027-02-03T02:00:00Z",
+      "end": "2027-02-03T04:00:00Z"
+    },
+    "requirement": {
+      "level": "none"
+    },
+    "ack_request": {
+      "mode": "none"
+    },
+    "published_at": "2027-01-05T10:00:00Z",
+    "updated_at": "2027-01-05T10:00:00Z",
+    "payload": {
+      "impact": "degraded",
+      "expected_disruption_minutes": 120
+    },
+    "signature": {
+      "alg": "EdDSA",
+      "kid": "bk-2027-01",
+      "jws": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<backupco-signature>"
+    }
+  },
+  "signature": {
+    "alg": "EdDSA",
+    "kid": "hc-2026-12",
+    "jws": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<hostco-signature-over-all-of-the-above-including-upstream>"
+  }
+}

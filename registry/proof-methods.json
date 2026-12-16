@@ -1,0 +1,44 @@
+{
+  "vocabulary": "Proof methods",
+  "field": "ack_request.proof.methods[].method",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "Unsupported; use another listed method",
+  "accepts_extensions": true,
+  "source": "spec table",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "observed",
+      "definition": "The vendor watches its own traffic for a stated signal: auth scheme, SDK or API version header, TLS version, model id, endpoint. The notice states the condition, such as auth_scheme basic-account-secret absent for 7 days.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "strength": "Strongest. The receiver cannot fake it and does nothing extra. Recommended default."
+    },
+    {
+      "value": "verification_call",
+      "definition": "The receiver calls a vendor verification endpoint using the new configuration, such as the new scoped key. The vendor records success and returns a reference.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "strength": "Strong. Proves the new path works."
+    },
+    {
+      "value": "config_attestation",
+      "definition": "The receiver sends a SHA-256 hash of a canonical statement of the relevant setting, signed with a key it registered.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "strength": "Weak alone, since it is self-reported. Useful as an audit record."
+    },
+    {
+      "value": "signed_receipt",
+      "definition": "The vendor returns a signed receipt for each ack. Not a proof of fix, but proof the ack was recorded.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "strength": "Protects the receiver if access is cut off anyway."
+    }
+  ]
+}

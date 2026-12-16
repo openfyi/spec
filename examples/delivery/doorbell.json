@@ -1,0 +1,6 @@
+{
+  "fyi": "0.6",
+  "type": "org.openfyi.doorbell",
+  "id": "2026-12-14-voice-rates-us",
+  "feed": "https://telephony.example/.well-known/openfyi"
+}

@@ -1,0 +1,30 @@
+# Example receiver policy for an agent-operated SaaS company (illustrative; each receiver writes its own)
+trust:
+  act_on: [verified_vendor, verified_relay, verified_aggregator]   # unsigned or unverified -> digest only
+accounts:                                          # our own account ids, per vendor, for scope.account checks
+  telephony.example: [acct_7Q2X9]
+  voice.example: [acct_4KD1, acct_4KD2]            # lab and live accounts
+rules:
+  - name: new-model-in-our-class
+    match: { type: release, subject.kind: model, payload.modalities.input: { includes: text },
+             payload.context_window: { gte: 128000 }, payload.pricing.output_per_mtok: { lte: 15 } }
+    do: [ { task: eval-agent, run: eval-suite-50, budget_cap: internal }, { digest: daily } ]
+  - name: host-maintenance-stand-down
+    match: { type: maintenance, vendor: host.example, affects.components: { overlaps: [deploy-api] } }
+    do: [ { deploy_freeze: { from: event_window.start - 30m, to: event_window.end } }, { ack: standing_down } ]
+  - name: balance-exhausted
+    match: { type: usage_threshold, payload.state: exhausted }
+    do: [ { pause_usage: affects }, { fallback: next_provider }, { notify: owner, priority: high } ]   # reload is a person's call
+  - name: breaking-surface-audit
+    match: { type: [breaking_change, deprecation], payload.surface: [error_response, default_value, config_format, request_parameter] }
+    do: [ { audit_usage: search_code_and_logs }, { draft_branch: true, merge: never }, { notify: owner } ]
+  - name: telephony-pricing
+    match: { type: pricing_change, vendor: telephony.example }
+    do: [ { cost_model: draft_from_payload }, { notify: owner } ]
+  - name: telephony-auth
+    match: { type: auth_change, vendor: telephony.example }
+    do: [ { task: ops-agent, title: rotate credentials, due: action_window.closes_at - 14d },
+          { notify: owner, priority: high }, { ack: [acknowledged, applied] } ]
+  - name: default
+    match: { severity: [high, critical] }
+    do: [ { notify: owner } ]

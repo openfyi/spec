@@ -1,0 +1,96 @@
+{
+  "vocabulary": "Consequences",
+  "field": "requirement.consequence",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "other (receivers treat it as high risk)",
+  "accepts_extensions": true,
+  "source": "values from the notice schema; the spec gives no per-value definitions",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "none",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other (receivers treat it as high risk)"
+    },
+    {
+      "value": "requests_rejected",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other (receivers treat it as high risk)"
+    },
+    {
+      "value": "access_suspended",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other (receivers treat it as high risk)"
+    },
+    {
+      "value": "feature_unavailable",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other (receivers treat it as high risk)"
+    },
+    {
+      "value": "degraded_service",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other (receivers treat it as high risk)"
+    },
+    {
+      "value": "rate_limited",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other (receivers treat it as high risk)"
+    },
+    {
+      "value": "price_applies",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other (receivers treat it as high risk)"
+    },
+    {
+      "value": "data_deleted",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other (receivers treat it as high risk)"
+    },
+    {
+      "value": "service_paused",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other (receivers treat it as high risk)"
+    },
+    {
+      "value": "overage_charged",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other (receivers treat it as high risk)"
+    },
+    {
+      "value": "resource_released",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other (receivers treat it as high risk)"
+    },
+    {
+      "value": "other",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other (receivers treat it as high risk)"
+    }
+  ]
+}

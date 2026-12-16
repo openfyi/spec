@@ -1,0 +1,54 @@
+{
+  "vocabulary": "account_status status values",
+  "field": "payload.status",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "read as active",
+  "accepts_extensions": true,
+  "source": "values from the Payload members by type table in spec/vocabularies.md; the spec gives no per-value definitions",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "payment_failed",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "read as active"
+    },
+    {
+      "value": "verification_required",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "read as active"
+    },
+    {
+      "value": "on_hold",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "read as active"
+    },
+    {
+      "value": "suspension_pending",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "read as active"
+    },
+    {
+      "value": "suspended",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "read as active"
+    },
+    {
+      "value": "restored",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "read as active"
+    }
+  ]
+}

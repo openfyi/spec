@@ -1,0 +1,1207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfyi.org/schema/0.6/notice.json",
+  "title": "FYI notice (v0.6 draft)",
+  "type": "object",
+  "required": [
+    "fyi",
+    "id",
+    "revision",
+    "vendor",
+    "type",
+    "severity",
+    "status",
+    "title",
+    "summary",
+    "published_at"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "fyi": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "Spec version, MAJOR.MINOR. This schema describes 0.6."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "vendor": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "hostname"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 80
+        }
+      }
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "vendor",
+                "aggregator",
+                "relay",
+                "observer",
+                "consumer_extracted"
+              ]
+            },
+            {
+              "$ref": "#/$defs/ext"
+            }
+          ]
+        },
+        "subtype": {
+          "anyOf": [
+            {
+              "enum": [
+                "reseller",
+                "managed_platform",
+                "marketplace",
+                "msp"
+              ]
+            },
+            {
+              "$ref": "#/$defs/ext"
+            }
+          ]
+        },
+        "base": {
+          "type": "string"
+        },
+        "relayed_from": {
+          "type": "object",
+          "required": [
+            "vendor",
+            "id",
+            "revision"
+          ],
+          "properties": {
+            "vendor": {
+              "type": "string",
+              "format": "hostname"
+            },
+            "id": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "publisher": {
+          "type": "string",
+          "format": "hostname"
+        },
+        "on_behalf_of": {
+          "type": "string",
+          "format": "hostname"
+        },
+        "derived_from": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "observed": {
+          "type": "string",
+          "format": "hostname",
+          "description": "Observers only: the domain (vendor.id) of the service the observer watched. The observer's own domain is vendor.id."
+        }
+      },
+      "default": {
+        "kind": "vendor"
+      }
+    },
+    "type": {
+      "anyOf": [
+        {
+          "enum": [
+            "security",
+            "incident",
+            "maintenance",
+            "deprecation",
+            "end_of_support",
+            "removal",
+            "breaking_change",
+            "auth_change",
+            "pricing_change",
+            "limit_change",
+            "terms_change",
+            "expiration",
+            "usage_threshold",
+            "account_status",
+            "release",
+            "announcement",
+            "retraction"
+          ]
+        },
+        {
+          "$ref": "#/$defs/ext"
+        }
+      ]
+    },
+    "base_type": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "model",
+                "api",
+                "api_version",
+                "endpoint",
+                "sdk",
+                "feature",
+                "setting",
+                "config_format",
+                "product",
+                "service",
+                "plan",
+                "region",
+                "credential",
+                "certificate",
+                "token",
+                "payment_method",
+                "balance",
+                "quota",
+                "limit",
+                "trial",
+                "subscription",
+                "contract",
+                "phone_number",
+                "domain",
+                "document",
+                "other"
+              ]
+            },
+            {
+              "$ref": "#/$defs/ext"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "base": {
+          "type": "string"
+        }
+      }
+    },
+    "severity": {
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "status": {
+      "anyOf": [
+        {
+          "enum": [
+            "planned",
+            "active",
+            "resolved",
+            "completed",
+            "cancelled"
+          ]
+        },
+        {
+          "$ref": "#/$defs/ext"
+        }
+      ]
+    },
+    "scope": {
+      "$ref": "#/$defs/scope",
+      "default": {
+        "visibility": "public"
+      }
+    },
+    "title": {
+      "$ref": "#/$defs/plain_text",
+      "maxLength": 120
+    },
+    "summary": {
+      "$ref": "#/$defs/plain_text",
+      "maxLength": 1000
+    },
+    "suggested_consideration": {
+      "$ref": "#/$defs/plain_text",
+      "maxLength": 280
+    },
+    "lang": {
+      "type": "string",
+      "default": "en",
+      "description": "BCP 47 language tag of title and summary. Default en."
+    },
+    "localized": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/$defs/plain_text",
+            "maxLength": 120
+          },
+          "summary": {
+            "$ref": "#/$defs/plain_text",
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "affects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/affects"
+      }
+    },
+    "effective_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "event_window": {
+      "$ref": "#/$defs/window"
+    },
+    "action_window": {
+      "type": "object",
+      "required": [
+        "closes_at",
+        "kind"
+      ],
+      "properties": {
+        "opens_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "closes_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "kind": {
+          "enum": [
+            "hard",
+            "soft"
+          ]
+        }
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "required": [
+        "level"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "none",
+            "recommended",
+            "required"
+          ]
+        },
+        "consequence": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "requests_rejected",
+                "access_suspended",
+                "feature_unavailable",
+                "degraded_service",
+                "rate_limited",
+                "price_applies",
+                "data_deleted",
+                "service_paused",
+                "overage_charged",
+                "resource_released",
+                "other"
+              ]
+            },
+            {
+              "$ref": "#/$defs/ext"
+            }
+          ]
+        },
+        "consequence_base": {
+          "type": "string"
+        },
+        "consequence_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "exception": {
+          "enum": [
+            "security"
+          ]
+        }
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/milestone"
+      }
+    },
+    "suggested_actions": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "anyOf": [
+              {
+                "enum": [
+                  "review",
+                  "evaluate",
+                  "audit_usage",
+                  "update_cost_model",
+                  "rotate_credentials",
+                  "migrate",
+                  "upgrade_dependency",
+                  "update_configuration",
+                  "pause_changes",
+                  "pause_usage",
+                  "notify_end_users",
+                  "renew",
+                  "update_payment_method",
+                  "complete_verification",
+                  "accept_terms",
+                  "contact_vendor",
+                  "none"
+                ]
+              },
+              {
+                "$ref": "#/$defs/ext"
+              }
+            ]
+          },
+          "base": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "ack_request": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "none",
+            "optional",
+            "required"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "due_by": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "statuses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ack_status"
+          }
+        },
+        "proof": {
+          "$ref": "#/$defs/proof_request"
+        }
+      }
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rel",
+          "id"
+        ],
+        "properties": {
+          "rel": {
+            "anyOf": [
+              {
+                "enum": [
+                  "same_source",
+                  "refines",
+                  "follows",
+                  "caused_by",
+                  "see_also"
+                ]
+              },
+              {
+                "$ref": "#/$defs/ext"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "vendor": {
+            "type": "string",
+            "format": "hostname"
+          }
+        }
+      }
+    },
+    "supersedes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "system": {
+          "anyOf": [
+            {
+              "enum": [
+                "jira",
+                "linear",
+                "github",
+                "statuspage",
+                "billing",
+                "manual",
+                "other"
+              ]
+            },
+            {
+              "$ref": "#/$defs/ext"
+            }
+          ]
+        },
+        "ref": {
+          "type": "string"
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rel",
+          "href"
+        ],
+        "properties": {
+          "rel": {
+            "anyOf": [
+              {
+                "enum": [
+                  "docs",
+                  "migration",
+                  "pricing",
+                  "billing",
+                  "usage",
+                  "status",
+                  "calendar",
+                  "changelog",
+                  "advisory",
+                  "terms",
+                  "export",
+                  "see_also"
+                ]
+              },
+              {
+                "$ref": "#/$defs/ext"
+              }
+            ]
+          },
+          "href": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "title": {
+            "$ref": "#/$defs/plain_text",
+            "maxLength": 120
+          }
+        }
+      }
+    },
+    "published_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "updated_at": {
+      "$ref": "#/$defs/timestamp",
+      "description": "Defaults to published_at."
+    },
+    "expires_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "upstream": {
+      "$ref": "#",
+      "description": "The upstream signed notice, embedded unchanged by a relay or aggregator"
+    },
+    "signature": {
+      "type": "object",
+      "required": [
+        "alg",
+        "kid",
+        "jws"
+      ],
+      "properties": {
+        "alg": {
+          "const": "EdDSA"
+        },
+        "kid": {
+          "type": "string"
+        },
+        "jws": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "scope"
+        ],
+        "properties": {
+          "scope": {
+            "required": [
+              "visibility"
+            ],
+            "properties": {
+              "visibility": {
+                "const": "segment"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scope": {
+            "required": [
+              "segment_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "scope"
+        ],
+        "properties": {
+          "scope": {
+            "required": [
+              "visibility"
+            ],
+            "properties": {
+              "visibility": {
+                "const": "account"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scope": {
+            "required": [
+              "account"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "requirement"
+        ],
+        "properties": {
+          "requirement": {
+            "required": [
+              "level"
+            ],
+            "properties": {
+              "level": {
+                "const": "required"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "requirement": {
+            "required": [
+              "consequence",
+              "consequence_at"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "ack_request"
+        ],
+        "properties": {
+          "ack_request": {
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "enum": [
+                  "optional",
+                  "required"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ack_request": {
+            "required": [
+              "endpoint"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "pattern": "^x-"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "base_type"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "origin"
+        ],
+        "properties": {
+          "origin": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "relay"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "upstream"
+        ],
+        "properties": {
+          "origin": {
+            "required": [
+              "subtype",
+              "relayed_from"
+            ]
+          },
+          "upstream": {
+            "required": [
+              "scope"
+            ],
+            "properties": {
+              "scope": {
+                "required": [
+                  "relay"
+                ],
+                "properties": {
+                  "relay": {
+                    "required": [
+                      "permitted"
+                    ],
+                    "properties": {
+                      "permitted": {
+                        "const": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "origin"
+        ],
+        "properties": {
+          "origin": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "aggregator"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "origin": {
+            "required": [
+              "publisher",
+              "on_behalf_of"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "origin"
+        ],
+        "properties": {
+          "origin": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "observer"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "origin": {
+            "required": [
+              "observed"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "ext": {
+      "type": "string",
+      "pattern": "^x-[a-z0-9.-]+/[a-z0-9_]+$"
+    },
+    "plain_text": {
+      "type": "string",
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u2064\\u2066-\\u2069\\uFEFF]*$",
+      "description": "Plain text. The pattern excludes C0 and C1 control characters, DEL, U+200B to U+200F, U+202A to U+202E, U+2060 to U+2064, U+2066 to U+2069, U+FEFF. Angle brackets (< and >) are allowed, for example '<100' or 'List<String>'; text is plain, and displays encode it. Two rules are checked in code, not by this pattern: text MUST be NFC (an error), and URLs SHOULD NOT appear (a warning)."
+    },
+    "window": {
+      "type": "object",
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "end": {
+          "$ref": "#/$defs/timestamp"
+        }
+      }
+    },
+    "affects": {
+      "type": "object",
+      "properties": {
+        "product": {
+          "type": "string"
+        },
+        "api": {
+          "type": "string"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "plans": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "milestone": {
+      "type": "object",
+      "required": [
+        "id",
+        "severity"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "offset": {
+          "type": "string",
+          "description": "ISO 8601 duration before effective_at, payload.expires_at or projected exhaustion"
+        },
+        "value": {
+          "type": "string",
+          "description": "Decimal threshold in the payload unit"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "reached": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ack_status": {
+      "anyOf": [
+        {
+          "enum": [
+            "received",
+            "acknowledged",
+            "standing_down",
+            "in_progress",
+            "applied",
+            "deferred",
+            "superseded",
+            "not_applicable",
+            "declined",
+            "needs_help"
+          ]
+        },
+        {
+          "$ref": "#/$defs/ext"
+        }
+      ]
+    },
+    "proof_request": {
+      "type": "object",
+      "required": [
+        "methods"
+      ],
+      "properties": {
+        "methods": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "method"
+            ],
+            "properties": {
+              "method": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "observed",
+                      "verification_call",
+                      "config_attestation",
+                      "signed_receipt"
+                    ]
+                  },
+                  {
+                    "$ref": "#/$defs/ext"
+                  }
+                ]
+              },
+              "signal": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "api_version",
+                      "sdk_version",
+                      "auth_scheme",
+                      "credential_id",
+                      "tls_version",
+                      "model_id",
+                      "endpoint",
+                      "webhook_version",
+                      "source_ip",
+                      "oauth_redirect_uri"
+                    ]
+                  },
+                  {
+                    "$ref": "#/$defs/ext"
+                  }
+                ]
+              },
+              "condition": {
+                "enum": [
+                  "absent",
+                  "present",
+                  "at_least",
+                  "at_most",
+                  "equals"
+                ]
+              },
+              "value": {
+                "type": "string"
+              },
+              "lookback": {
+                "type": "string"
+              },
+              "endpoint": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            }
+          }
+        },
+        "observation_lag": {
+          "type": "string",
+          "description": "ISO 8601 duration; default PT72H, PT24H for tls_version and credential_id"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "visibility"
+      ],
+      "properties": {
+        "visibility": {
+          "anyOf": [
+            {
+              "enum": [
+                "public",
+                "customers",
+                "segment",
+                "account",
+                "partner"
+              ]
+            },
+            {
+              "$ref": "#/$defs/ext"
+            }
+          ]
+        },
+        "segment_id": {
+          "type": "string"
+        },
+        "id_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "crm",
+                "billing",
+                "identity",
+                "other"
+              ]
+            },
+            {
+              "$ref": "#/$defs/ext"
+            }
+          ]
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "dimension",
+              "value"
+            ],
+            "properties": {
+              "dimension": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "plan",
+                      "region",
+                      "data_residency",
+                      "product",
+                      "api_version",
+                      "sdk_version",
+                      "usage_tier",
+                      "contract",
+                      "feature_flag",
+                      "created_after",
+                      "created_before"
+                    ]
+                  },
+                  {
+                    "$ref": "#/$defs/ext"
+                  }
+                ]
+              },
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "account": {
+          "type": "string"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "id"
+            ],
+            "properties": {
+              "kind": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "api_key",
+                      "credential",
+                      "project",
+                      "environment",
+                      "phone_number",
+                      "deployment",
+                      "model_endpoint",
+                      "domain",
+                      "certificate",
+                      "oauth_client",
+                      "repository"
+                    ]
+                  },
+                  {
+                    "$ref": "#/$defs/ext"
+                  }
+                ]
+              },
+              "id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "enum": [
+                  "technical",
+                  "billing",
+                  "security",
+                  "legal",
+                  "admin"
+                ]
+              },
+              {
+                "$ref": "#/$defs/ext"
+              }
+            ]
+          }
+        },
+        "relay": {
+          "type": "object",
+          "required": [
+            "to",
+            "permitted"
+          ],
+          "properties": {
+            "to": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "sub_accounts",
+                    "end_users"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/ext"
+                }
+              ]
+            },
+            "permitted": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2}))?$",
+      "description": "RFC 3339 date-time with Z or an offset. A date alone (YYYY-MM-DD) is accepted and means 00:00:00Z on that day; validators warn on it."
+    }
+  },
+  "description": "Ten fields are required. origin defaults to {kind: vendor}, scope to {visibility: public}, updated_at to published_at. Rules a schema cannot express (NFC, URL and voice warnings, revision order, signature validity, a public feed holding only public notices) are checked in code."
+}

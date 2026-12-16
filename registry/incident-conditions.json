@@ -1,0 +1,47 @@
+{
+  "vocabulary": "Incident conditions",
+  "field": "payload.condition",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "degraded_performance",
+  "accepts_extensions": true,
+  "source": "values from the Payload members by type table in spec/vocabularies.md (the Statuspage component statuses); the spec gives no per-value definitions",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "operational",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.6",
+      "fallback": "degraded_performance"
+    },
+    {
+      "value": "degraded_performance",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.6",
+      "fallback": "degraded_performance"
+    },
+    {
+      "value": "partial_outage",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.6",
+      "fallback": "degraded_performance"
+    },
+    {
+      "value": "major_outage",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.6",
+      "fallback": "degraded_performance"
+    },
+    {
+      "value": "under_maintenance",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.6",
+      "fallback": "degraded_performance"
+    }
+  ]
+}

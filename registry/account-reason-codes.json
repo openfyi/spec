@@ -1,0 +1,54 @@
+{
+  "vocabulary": "account_status reason codes",
+  "field": "payload.reason_code",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "other",
+  "accepts_extensions": true,
+  "source": "values from the Payload members by type table in spec/vocabularies.md; the spec gives no per-value definitions",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "balance_exhausted",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "reload_failed",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "payment_declined",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "verification_overdue",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "policy_violation",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    },
+    {
+      "value": "other",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "other"
+    }
+  ]
+}

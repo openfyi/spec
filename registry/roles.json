@@ -1,0 +1,47 @@
+{
+  "vocabulary": "Roles",
+  "field": "scope.roles[]",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "ignore the value",
+  "accepts_extensions": true,
+  "source": "values from the notice schema; the spec gives no per-value definitions",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "technical",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "ignore the value"
+    },
+    {
+      "value": "billing",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "ignore the value"
+    },
+    {
+      "value": "security",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "ignore the value"
+    },
+    {
+      "value": "legal",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "ignore the value"
+    },
+    {
+      "value": "admin",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "ignore the value"
+    }
+  ]
+}

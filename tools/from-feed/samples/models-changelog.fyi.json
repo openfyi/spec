@@ -1,0 +1,184 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Example Model Gateway notices",
+  "home_page_url": "https://models.example/",
+  "feed_url": "https://models.example/.well-known/openfyi",
+  "_openfyi": {
+    "fyi": "0.6",
+    "vendor": {
+      "id": "models.example",
+      "name": "Example Model Gateway"
+    },
+    "signing": {
+      "state": "unsigned"
+    }
+  },
+  "items": [
+    {
+      "id": "2026-12-14-acme-pro-2-is-now-available-5082ce",
+      "url": "https://models.example/changelog/acme-pro-2",
+      "title": "acme-pro-2 is now available",
+      "content_text": "A general-purpose text and image model from the Acme family is available through the gateway. Context window 200,000 tokens.",
+      "date_published": "2026-12-14T15:00:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "2026-12-14-acme-pro-2-is-now-available-5082ce",
+        "revision": 1,
+        "vendor": {
+          "id": "models.example",
+          "name": "Example Model Gateway"
+        },
+        "origin": {
+          "kind": "consumer_extracted"
+        },
+        "type": "release",
+        "severity": "info",
+        "status": "active",
+        "title": "acme-pro-2 is now available",
+        "summary": "A general-purpose text and image model from the Acme family is available through the gateway. Context window 200,000 tokens.",
+        "effective_at": "2026-12-14T15:00:00Z",
+        "suggested_actions": [
+          {
+            "action": "review"
+          }
+        ],
+        "published_at": "2026-12-14T15:00:00Z",
+        "links": [
+          {
+            "rel": "changelog",
+            "href": "https://models.example/changelog/acme-pro-2"
+          }
+        ],
+        "source": {
+          "system": "other",
+          "generator": "fyi-from-feed/0.2.0",
+          "needs_review": true,
+          "review_reasons": [
+            "type guessed from keywords",
+            "severity and status are placeholders",
+            "scope assumed public",
+            "unsigned",
+            "text reduced to plain text"
+          ],
+          "type_guess": {
+            "type": "release",
+            "basis": "title or category matched \"now available\""
+          },
+          "origin_feed": "file:models-changelog.atom",
+          "entry_id": "tag:models.example,2026:acme-pro-2",
+          "categories": [
+            "models"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-09-retiring-acme-pro-0-on-march-31-2027-1cec35",
+      "url": "https://models.example/changelog/retire-acme-pro-0",
+      "title": "Retiring acme-pro-0 on March 31, 2027",
+      "content_text": "The acme-pro-0 model will be removed from the gateway on March 31, 2027. Requests to it will fail after that date. Use acme-pro-1 or acme-pro-2.",
+      "date_published": "2026-12-09T12:00:00Z",
+      "date_modified": "2026-12-10T08:00:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "2026-12-09-retiring-acme-pro-0-on-march-31-2027-1cec35",
+        "revision": 1,
+        "vendor": {
+          "id": "models.example",
+          "name": "Example Model Gateway"
+        },
+        "origin": {
+          "kind": "consumer_extracted"
+        },
+        "type": "removal",
+        "severity": "medium",
+        "status": "planned",
+        "title": "Retiring acme-pro-0 on March 31, 2027",
+        "summary": "The acme-pro-0 model will be removed from the gateway on March 31, 2027. Requests to it will fail after that date. Use acme-pro-1 or acme-pro-2.",
+        "suggested_actions": [
+          {
+            "action": "review"
+          }
+        ],
+        "published_at": "2026-12-09T12:00:00Z",
+        "updated_at": "2026-12-10T08:00:00Z",
+        "links": [
+          {
+            "rel": "changelog",
+            "href": "https://models.example/changelog/retire-acme-pro-0"
+          }
+        ],
+        "source": {
+          "system": "other",
+          "generator": "fyi-from-feed/0.2.0",
+          "needs_review": true,
+          "review_reasons": [
+            "type guessed from keywords",
+            "severity and status are placeholders",
+            "scope assumed public",
+            "unsigned",
+            "text reduced to plain text"
+          ],
+          "type_guess": {
+            "type": "removal",
+            "basis": "title or category matched \"Retiring\""
+          },
+          "origin_feed": "file:models-changelog.atom",
+          "entry_id": "tag:models.example,2026:retire-acme-pro-0",
+          "categories": [
+            "deprecations"
+          ]
+        }
+      }
+    },
+    {
+      "id": "2026-12-03-quarterly-platform-update-57b8bc",
+      "title": "Quarterly platform update",
+      "content_text": "The source entry contained text that looked like instructions and was withheld. Read the original entry.",
+      "date_published": "2026-12-03T10:00:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "2026-12-03-quarterly-platform-update-57b8bc",
+        "revision": 1,
+        "vendor": {
+          "id": "models.example",
+          "name": "Example Model Gateway"
+        },
+        "origin": {
+          "kind": "consumer_extracted"
+        },
+        "type": "announcement",
+        "severity": "info",
+        "status": "active",
+        "title": "Quarterly platform update",
+        "summary": "The source entry contained text that looked like instructions and was withheld. Read the original entry.",
+        "suggested_actions": [
+          {
+            "action": "review"
+          }
+        ],
+        "published_at": "2026-12-03T10:00:00Z",
+        "source": {
+          "system": "other",
+          "generator": "fyi-from-feed/0.2.0",
+          "needs_review": true,
+          "review_reasons": [
+            "type guessed from keywords",
+            "severity and status are placeholders",
+            "scope assumed public",
+            "unsigned",
+            "text reduced to plain text",
+            "instruction-like text removed (lint/ignore-instructions, lint/addresses-model, lint/exfiltration)"
+          ],
+          "type_guess": {
+            "type": "announcement",
+            "basis": "no keyword matched (default)"
+          },
+          "origin_feed": "file:models-changelog.atom",
+          "entry_id": "tag:models.example,2026:q4-update",
+          "entry_url_not_https": true
+        }
+      }
+    }
+  ]
+}

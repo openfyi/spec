@@ -1,0 +1,14 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Example Telephony Co notices",
+  "feed_url": "https://telephony.example/.well-known/openfyi",
+  "_openfyi": {
+    "fyi": "0.6",
+    "vendor": {
+      "id": "telephony.example",
+      "name": "Example Telephony Co"
+    },
+    "feed": "https://telephony.statushost.example/openfyi"
+  },
+  "items": []
+}

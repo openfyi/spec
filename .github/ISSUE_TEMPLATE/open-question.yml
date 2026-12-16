@@ -1,0 +1,19 @@
+name: Open question
+description: Discuss one of the questions the spec leaves open (see docs/OPEN_QUESTIONS.md).
+title: "Open question: "
+labels: ["open-question"]
+body:
+  - type: input
+    id: which
+    attributes:
+      label: Which open question
+      description: The number or title from docs/OPEN_QUESTIONS.md.
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: Your answer
+      description: A position and a reason. A real example from a vendor you run or depend on is the most useful thing you can add.
+    validations:
+      required: true

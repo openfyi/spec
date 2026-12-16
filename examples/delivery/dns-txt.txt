@@ -1,0 +1,5 @@
+; Example Telephony Co runs its primary feed on its API host and a public mirror on its status platform,
+; and pins its signing key. Receivers read this record to find the mirror when the vendor's well-known
+; cannot be fetched, and to corroborate the pointer. keys is a comma-separated list of RFC 7638 SHA-256
+; JWK thumbprints.
+_openfyi.telephony.example. 3600 IN TXT "v=openfyi1; mirror=https://telephony.statushost.example/openfyi; keys=LAYVe8Vjt6CGqsmvAW5pm7BGQP8xPDJIZOgkNjyhCEk"

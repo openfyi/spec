@@ -1,0 +1,44 @@
+{
+  "vocabulary": "Relay subtypes",
+  "field": "origin.subtype",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "the relay rules",
+  "accepts_extensions": true,
+  "source": "spec table",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "reseller",
+      "definition": "Sells the upstream vendor's service under its own account and billing.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example": "A telephony reseller passing on a carrier's rate change."
+    },
+    {
+      "value": "managed_platform",
+      "definition": "Runs a managed service for the receiver on top of another vendor.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example": "A hosting platform whose managed backups are stored at a storage vendor."
+    },
+    {
+      "value": "marketplace",
+      "definition": "Lists and bills third-party products.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example": "A cloud marketplace passing on a listed product's deprecation."
+    },
+    {
+      "value": "msp",
+      "definition": "A managed service provider operating the receiver's systems.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example": "An MSP forwarding a firewall vendor's end-of-support notice for the customer's devices."
+    }
+  ]
+}

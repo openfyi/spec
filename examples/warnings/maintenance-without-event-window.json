@@ -1,0 +1,86 @@
+{
+  "fyi": "0.6",
+  "id": "mw-2027-01-12-us-east",
+  "revision": 2,
+  "vendor": {
+    "id": "host.example",
+    "name": "Example Hosting"
+  },
+  "origin": {
+    "kind": "vendor"
+  },
+  "type": "maintenance",
+  "subject": {
+    "kind": "api",
+    "id": "deploy-api"
+  },
+  "severity": "medium",
+  "status": "planned",
+  "scope": {
+    "visibility": "segment",
+    "segment_id": "region-us-east",
+    "id_source": "other",
+    "segments": [
+      {
+        "dimension": "region",
+        "value": "us-east"
+      }
+    ]
+  },
+  "title": "Deploy API maintenance in us-east on Jan 12, 2027",
+  "summary": "Deploys in us-east may fail for up to 20 minutes during the window. Running services are not affected.",
+  "lang": "en",
+  "affects": [
+    {
+      "product": "hosting",
+      "components": [
+        "deploy-api"
+      ],
+      "regions": [
+        "us-east"
+      ]
+    }
+  ],
+  "requirement": {
+    "level": "recommended"
+  },
+  "suggested_actions": [
+    {
+      "action": "pause_changes",
+      "params": {
+        "components": [
+          "deploy-api"
+        ],
+        "from": "2027-01-12T09:00:00Z",
+        "to": "2027-01-12T11:00:00Z"
+      }
+    }
+  ],
+  "ack_request": {
+    "mode": "optional",
+    "endpoint": "https://api.host.example/fyi/v0/acks",
+    "statuses": [
+      "standing_down",
+      "not_applicable"
+    ]
+  },
+  "published_at": "2026-12-14T20:00:00Z",
+  "updated_at": "2026-12-15T02:00:00Z",
+  "expires_at": "2027-01-19T00:00:00Z",
+  "links": [
+    {
+      "rel": "calendar",
+      "href": "https://status.host.example/maintenance/mw-2027-01-12-us-east.ics"
+    }
+  ],
+  "payload": {
+    "impact": "degraded",
+    "expected_disruption_minutes": 20,
+    "ics_uid": "mw-2027-01-12-us-east"
+  },
+  "signature": {
+    "alg": "EdDSA",
+    "kid": "2026-10",
+    "jws": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<detached-signature>"
+  }
+}

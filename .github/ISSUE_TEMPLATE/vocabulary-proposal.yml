@@ -1,0 +1,71 @@
+name: Vocabulary proposal
+description: Propose a new type, suggested action, consequence, subject kind, signal or other vocabulary value.
+title: "Vocabulary: "
+labels: ["vocabulary"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can use an x-DOMAIN/NAME value right away with an inline fallback, no review needed. Propose a plain name here when you want a shared one. Process: 14 days of public comment (72 hours for security-related additions), the steward decides. See CONTRIBUTING.md.
+  - type: dropdown
+    id: vocabulary
+    attributes:
+      label: Which vocabulary
+      options:
+        - types
+        - actions
+        - consequences
+        - subject kinds
+        - segment dimensions
+        - resource kinds
+        - roles
+        - ack statuses
+        - proof methods
+        - observed signals
+        - relay subtypes
+        - link relations
+        - other
+    validations:
+      required: true
+  - type: input
+    id: value
+    attributes:
+      label: Proposed value
+      placeholder: number_porting
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Definition
+      description: One or two sentences, and the boundary with the closest existing value.
+    validations:
+      required: true
+  - type: input
+    id: fallback
+    attributes:
+      label: Fallback
+      description: What a receiver that does not know it should treat it as (for a type, a base_type such as account_status).
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: A realistic example notice
+      description: Paste a notice that uses it. It should pass npx fyi-validate.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why existing values do not cover it
+      description: The real situation, and who already uses an x- version of it if anyone does.
+    validations:
+      required: true
+  - type: checkboxes
+    id: security
+    attributes:
+      label: Fast path
+      options:
+        - label: This is security-related and I am asking for the 72 hour fast path. I explain why in the text above.

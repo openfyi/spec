@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfyi.org/schema/0.6/ack-response.json",
+  "title": "FYI ack response (v0.6 draft)",
+  "description": "Returned by the vendor for each ack. Fields: ack_id, notice_id, revision and recorded_at (required); proof_state; observed (one entry per resource); receipt (a signature over the response without receipt). Open object: unknown fields are ignored.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "ack_id",
+    "notice_id",
+    "revision",
+    "recorded_at"
+  ],
+  "properties": {
+    "ack_id": {
+      "type": "string"
+    },
+    "notice_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "recorded_at": {
+      "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/timestamp"
+    },
+    "proof_state": {
+      "anyOf": [
+        {
+          "enum": [
+            "not_requested",
+            "pending",
+            "verified",
+            "failed"
+          ]
+        },
+        {
+          "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/ext"
+        }
+      ],
+      "description": "not_requested: the ack carried no proof. pending: the vendor is still checking. verified or failed: the outcome."
+    },
+    "observed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "resource",
+          "signal",
+          "status"
+        ],
+        "properties": {
+          "resource": {
+            "type": "object",
+            "required": [
+              "kind",
+              "id"
+            ],
+            "properties": {
+              "kind": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "api_key",
+                      "credential",
+                      "project",
+                      "environment",
+                      "phone_number",
+                      "deployment",
+                      "model_endpoint",
+                      "domain",
+                      "certificate",
+                      "oauth_client",
+                      "repository"
+                    ]
+                  },
+                  {
+                    "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/ext"
+                  }
+                ]
+              },
+              "id": {
+                "type": "string"
+              }
+            }
+          },
+          "signal": {
+            "anyOf": [
+              {
+                "enum": [
+                  "api_version",
+                  "sdk_version",
+                  "auth_scheme",
+                  "credential_id",
+                  "tls_version",
+                  "model_id",
+                  "endpoint",
+                  "webhook_version",
+                  "source_ip",
+                  "oauth_redirect_uri"
+                ]
+              },
+              {
+                "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/ext"
+              }
+            ]
+          },
+          "value": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "resolved",
+              "unknown"
+            ]
+          },
+          "last_seen": {
+            "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/timestamp"
+          }
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "required": [
+        "alg",
+        "kid",
+        "jws"
+      ],
+      "properties": {
+        "alg": {
+          "const": "EdDSA"
+        },
+        "kid": {
+          "type": "string"
+        },
+        "jws": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

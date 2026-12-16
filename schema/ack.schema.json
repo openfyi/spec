@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfyi.org/schema/0.6/ack.json",
+  "title": "FYI ack message (v0.6 draft)",
+  "description": "A closed object sent by a receiver to ack_request.endpoint. misdirected is not an ack status; misdirected notices are reported with misdirected-report.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fyi",
+    "notice_id",
+    "revision",
+    "status",
+    "at"
+  ],
+  "properties": {
+    "fyi": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "Spec version, MAJOR.MINOR. This schema describes 0.6."
+    },
+    "notice_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/ack_status"
+    },
+    "at": {
+      "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/timestamp"
+    },
+    "until": {
+      "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/timestamp",
+      "description": "Carried by status deferred."
+    },
+    "proof": {
+      "type": "object",
+      "required": [
+        "method"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "anyOf": [
+            {
+              "enum": [
+                "observed",
+                "verification_call",
+                "config_attestation",
+                "signed_receipt"
+              ]
+            },
+            {
+              "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/ext"
+            }
+          ]
+        },
+        "reference": {
+          "type": "string"
+        }
+      }
+    },
+    "note": {
+      "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/plain_text",
+      "maxLength": 280
+    },
+    "agent": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "const": "deferred"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "until"
+        ]
+      }
+    }
+  ]
+}

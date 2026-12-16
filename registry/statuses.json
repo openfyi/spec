@@ -1,0 +1,47 @@
+{
+  "vocabulary": "Status",
+  "field": "status",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "active",
+  "accepts_extensions": true,
+  "source": "spec table",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "planned",
+      "definition": "Announced; not started (before effective_at or event_window.start).",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "active"
+    },
+    {
+      "value": "active",
+      "definition": "In effect or happening now.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "active"
+    },
+    {
+      "value": "resolved",
+      "definition": "An unplanned condition ended (incident fixed, balance restored).",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "active"
+    },
+    {
+      "value": "completed",
+      "definition": "A planned change finished (maintenance over, removal done).",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "active"
+    },
+    {
+      "value": "cancelled",
+      "definition": "A planned change will not happen. A notice that was wrong is withdrawn with a retraction instead.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "active"
+    }
+  ]
+}

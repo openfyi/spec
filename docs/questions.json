@@ -1,0 +1,172 @@
+[
+  {
+    "n": 1,
+    "title": "Open question: add_funds: a human-only action?",
+    "labels": [
+      "open-question",
+      "vocabulary",
+      "commerce"
+    ],
+    "body": "**The question.** add_funds: the review proposes a human-only add_funds action so a low-balance notice can name the step. v0.4 decided that core carries no spending actions, and add_funds names a spend even if a person performs it, so v0.5 and v0.6 do not add it. Options: add it as human-only like update_payment_method, or leave it to the Commerce extension and use review plus a billing link. Steward decision needed.\n\n**Where it lives.** Commerce (incubating, stub); Suggested actions in spec/vocabularies.md.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 1. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 2,
+    "title": "Open question: Exhaustion as a revision or a type",
+    "labels": [
+      "open-question",
+      "vocabulary",
+      "usage-threshold"
+    ],
+    "body": "**The question.** Exhaustion as a revision or a type: since v0.5, exhaustion is a usage_threshold revision with payload.state exhausted, which keeps the type list stable. A dedicated type would be easier to route. Keep the revision?\n\n**Where it lives.** Usage and Account profile.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 2. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 3,
+    "title": "Open question: data_handling: core on releases, or only in terms_change?",
+    "labels": [
+      "open-question",
+      "payload"
+    ],
+    "body": "**The question.** data_handling: since v0.5, training and retention facts sit on release payloads and terms_change. Should it be core on releases or only in terms_change?\n\n**Where it lives.** Payload members by type in spec/vocabularies.md.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 3. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 4,
+    "title": "Open question: Recommended timing: guidance or conformance?",
+    "labels": [
+      "open-question",
+      "conformance"
+    ],
+    "body": "**The question.** Recommended timing: should the new timing table stay SHOULD guidance, or become conformance criteria for a future level?\n\n**Where it lives.** Severity and deadlines (core); Conformance (core).\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 4. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 5,
+    "title": "Open question: error_signal: one signal, or a list?",
+    "labels": [
+      "open-question",
+      "payload",
+      "usage-threshold"
+    ],
+    "body": "**The question.** error_signal: v0.6 adds protocol and protocol_status for pauses that do not show as HTTP. Is one signal per notice enough, or do receivers need a list (for example several codes across APIs)?\n\n**Where it lives.** Usage and Account profile.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 5. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 6,
+    "title": "Open question: Directory continuity",
+    "labels": [
+      "open-question",
+      "directory"
+    ],
+    "body": "**The question.** Directory continuity: who runs it, how it is mirrored, and what happens if openfyi.org ever lapses. Is the 7 day delay on pin changes right?\n\n**Where it lives.** Signing and Trust profile, Vendor directory (experimental).\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 6. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 7,
+    "title": "Open question: Trust warning wording",
+    "labels": [
+      "open-question",
+      "trust-model"
+    ],
+    "body": "**The question.** Trust warning wording: should the spec define fixed labels and levels so every service shows the same thing, or leave them to each service?\n\n**Where it lives.** Signing and Trust profile, Trust tiers.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 7. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 8,
+    "title": "Open question: Key lapse recovery",
+    "labels": [
+      "open-question",
+      "signing"
+    ],
+    "body": "**The question.** Key lapse recovery: is waiting 7 days for a re-pin, plus human approval, workable, and should the directory be allowed to corroborate it?\n\n**Where it lives.** Signing and Trust profile, Signed-once, always-signed, rotation and compromise.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 8. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 9,
+    "title": "Open question: Relay depth cap and subtypes",
+    "labels": [
+      "open-question",
+      "relay"
+    ],
+    "body": "**The question.** Relay: is a default depth cap of 3 right, and are the four subtypes enough (for example distributor or white-label)?\n\n**Where it lives.** Relays, Aggregators and Observers (incubating).\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 9. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 10,
+    "title": "Open question: Misdirected reports from non-customers",
+    "labels": [
+      "open-question",
+      "misdirected"
+    ],
+    "body": "**The question.** Misdirected reports from non-customers: is an unauthenticated, rate-limited address acceptable, and what regulatory duties does a report trigger for the vendor?\n\n**Where it lives.** Ack and Proof (incubating), Misdirected notices.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 10. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 11,
+    "title": "Open question: Registry process",
+    "labels": [
+      "open-question",
+      "registry",
+      "governance"
+    ],
+    "body": "**The question.** Registry process: is 14 days the right review window, and what is the trigger for moving from steward approval to neutral governance?\n\n**Where it lives.** Registry process in spec/vocabularies.md; GOVERNANCE.md.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 11. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 12,
+    "title": "Open question: Commerce profile: who writes it, and when?",
+    "labels": [
+      "open-question",
+      "commerce"
+    ],
+    "body": "**The question.** Commerce extension: who writes it, and when?\n\n**Where it lives.** Commerce (incubating, stub).\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 12. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 13,
+    "title": "Open question: Should Usage and Account, and Scoped Access, stay stable before a vendor publishes them?",
+    "labels": [
+      "open-question",
+      "profile-status"
+    ],
+    "body": "**The question.** Usage and Account notices are labeled stable and Scoped Access stable; should either be experimental until a vendor publishes them?\n\n**Where it lives.** Usage and Account profile; Scoped Access profile; profile status labels.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 13. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 14,
+    "title": "Open question: Accept the shorthand \"scope\": \"public\"?",
+    "labels": [
+      "open-question",
+      "schema"
+    ],
+    "body": "**The question.** Should the shorthand \"scope\": \"public\" be accepted, or stay invalid as in v0.6?\n\n**Where it lives.** The notice object (core); Scoped Access profile.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 14. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 15,
+    "title": "Open question: The _openfyi DNS TXT record format",
+    "labels": [
+      "open-question",
+      "trust-model",
+      "registry"
+    ],
+    "body": "**The question.** The _openfyi TXT record: are the tag names (v, feed, keys) and the \"more than one record means none\" rule right, and should keys stay in the same record as the feed?\n\n**Where it lives.** Delivery profile, Hosting the feed elsewhere; docs/RATIONALE.md, Registrations plan.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 15. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 16,
+    "title": "Open question: Status platforms as delegated hosts",
+    "labels": [
+      "open-question",
+      "origin",
+      "signing"
+    ],
+    "body": "**The question.** Status platforms: delegation only helps once platforms serve per-customer feeds. Which platform goes first, and should the spec say more about platforms signing for customers?\n\n**Where it lives.** Delivery profile, Hosting the feed elsewhere and Status pages.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 16. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 17,
+    "title": "Open question: Observers: alert-only, or opt-in pauses?",
+    "labels": [
+      "open-question",
+      "origin",
+      "trust-model"
+    ],
+    "body": "**The question.** Observers: should a receiver ever let a monitor trigger pauses, or should observer notices stay alert-only with no opt-in?\n\n**Where it lives.** Relays, Aggregators and Observers profile, Observers; Signing and Trust profile, Trust tiers.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 17. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  },
+  {
+    "n": 18,
+    "title": "Open question: List the caller's accounts in the credentialed view?",
+    "labels": [
+      "open-question",
+      "privacy",
+      "schema"
+    ],
+    "body": "**The question.** _openfyi.accounts: should the credentialed view list the caller's own account ids, so receivers need not configure them?\n\n**Where it lives.** Scoped Access profile, Privacy and audience binding.\n\nSource: docs/CHANGELOG.md, \"Open questions at v0.6\", item 18. Answers with a real example (a vendor you run or depend on, or a receiver you operate) are the most useful."
+  }
+]

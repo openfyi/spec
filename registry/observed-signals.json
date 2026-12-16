@@ -1,0 +1,92 @@
+{
+  "vocabulary": "Observed signals",
+  "field": "ack_request.proof.methods[].signal",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "Unsupported; use another listed method",
+  "accepts_extensions": true,
+  "source": "spec table",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "api_version",
+      "definition": "Observed from: Version header or account default.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example_condition": "No requests on 2024-06-20 for 7 days"
+    },
+    {
+      "value": "sdk_version",
+      "definition": "Observed from: SDK header or User-Agent.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example_condition": "sdk_version at least 5.2.0"
+    },
+    {
+      "value": "auth_scheme",
+      "definition": "Observed from: How requests authenticate.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example_condition": "basic-account-secret absent for 7 days"
+    },
+    {
+      "value": "credential_id",
+      "definition": "Observed from: Which key or token was used, and when last.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example_condition": "key_ab12 not used since rotation"
+    },
+    {
+      "value": "tls_version",
+      "definition": "Observed from: Connection handshake.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example_condition": "Nothing below TLS 1.2"
+    },
+    {
+      "value": "model_id",
+      "definition": "Observed from: Requested model.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example_condition": "No calls to acme/acme-pro-1"
+    },
+    {
+      "value": "endpoint",
+      "definition": "Observed from: Method and path called.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example_condition": "No calls to GET /v1/legacy"
+    },
+    {
+      "value": "webhook_version",
+      "definition": "Observed from: Version of webhook payloads the account receives.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example_condition": "Endpoint upgraded to v2"
+    },
+    {
+      "value": "source_ip",
+      "definition": "Observed from: Client address of requests (for IP allowlist changes).",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example_condition": "No requests from outside the new allowlist for 7 days"
+    },
+    {
+      "value": "oauth_redirect_uri",
+      "definition": "Observed from: Redirect URIs used in authorization requests.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": null,
+      "example_condition": "No authorizations with the retired callback for 7 days"
+    }
+  ]
+}

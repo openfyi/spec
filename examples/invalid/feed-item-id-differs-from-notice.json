@@ -1,0 +1,38 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Acme notices",
+  "home_page_url": "https://acme.example/",
+  "feed_url": "https://acme.example/.well-known/openfyi",
+  "_openfyi": {
+    "fyi": "0.6",
+    "vendor": {
+      "id": "acme.example"
+    }
+  },
+  "items": [
+    {
+      "id": "some-other-id",
+      "title": "Model acme-2 is generally available on the inference API",
+      "content_text": "acme-2 is available to all accounts at the same price as acme-1.",
+      "date_published": "2027-01-10T17:00:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "2027-01-10-acme-2-ga",
+        "revision": 1,
+        "vendor": {
+          "id": "acme.example"
+        },
+        "type": "release",
+        "subject": {
+          "kind": "model",
+          "id": "acme-2"
+        },
+        "severity": "info",
+        "status": "active",
+        "title": "Model acme-2 is generally available on the inference API",
+        "summary": "acme-2 is available to all accounts at the same price as acme-1.",
+        "published_at": "2027-01-10T17:00:00Z"
+      }
+    }
+  ]
+}

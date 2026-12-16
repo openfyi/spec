@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfyi.org/schema/0.6/misdirected-report.json",
+  "title": "FYI misdirected report (v0.6 draft)",
+  "description": "The one shape for reporting a misdirected notice, sent to the misdirected_report URL in the feed's _openfyi object. A closed object: no notice content, no other customer's identifier, no quote. Not an ack status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "fyi",
+    "notice_id",
+    "revision",
+    "digest",
+    "reason",
+    "received_via",
+    "at"
+  ],
+  "properties": {
+    "fyi": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "Spec version, MAJOR.MINOR. This schema describes 0.6."
+    },
+    "notice_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[A-Za-z0-9_-]{43}$",
+      "description": "sha256: followed by the unpadded base64url SHA-256 of the notice signing input (see Integrity)"
+    },
+    "reason": {
+      "enum": [
+        "account_mismatch",
+        "segment_mismatch",
+        "unknown_recipient",
+        "served_unauthenticated",
+        "other"
+      ]
+    },
+    "received_via": {
+      "enum": [
+        "feed",
+        "aggregator",
+        "other"
+      ]
+    },
+    "at": {
+      "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/timestamp"
+    }
+  }
+}

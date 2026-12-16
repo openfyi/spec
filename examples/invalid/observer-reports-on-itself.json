@@ -1,0 +1,63 @@
+{
+  "fyi": "0.6",
+  "id": "obs-2026-12-15-telephony-api-503",
+  "revision": 2,
+  "vendor": {
+    "id": "monitorco.example",
+    "name": "MonitorCo"
+  },
+  "origin": {
+    "kind": "observer",
+    "observed": "monitorco.example"
+  },
+  "type": "incident",
+  "subject": {
+    "kind": "service",
+    "id": "api.telephony.example"
+  },
+  "severity": "high",
+  "status": "active",
+  "title": "MonitorCo checks find the Example Telephony Co REST API failing from 3 of 3 regions",
+  "summary": "HTTPS checks against the Example Telephony Co REST API have returned 503 from all three MonitorCo check regions since 18:02 UTC. This is a MonitorCo measurement, not a statement by Example Telephony Co.",
+  "published_at": "2026-12-15T18:06:00Z",
+  "updated_at": "2026-12-15T18:21:00Z",
+  "affects": [
+    {
+      "api": "rest",
+      "regions": [
+        "us-east",
+        "us-west",
+        "eu-west"
+      ]
+    }
+  ],
+  "payload": {
+    "condition": "major_outage",
+    "started_at": "2026-12-15T18:02:00Z",
+    "observation": {
+      "method": "https_check",
+      "target": "api.telephony.example",
+      "locations": [
+        "us-east",
+        "us-west",
+        "eu-west"
+      ],
+      "interval_seconds": 60,
+      "first_failed_at": "2026-12-15T18:02:00Z",
+      "last_checked_at": "2026-12-15T18:21:00Z",
+      "checks_failed": 57,
+      "checks_total": 57,
+      "error_signal": {
+        "protocol": "http",
+        "http_status": 503
+      }
+    }
+  },
+  "links": [
+    {
+      "rel": "status",
+      "href": "https://monitorco.example/public/telephony-example",
+      "title": "MonitorCo public check page"
+    }
+  ]
+}

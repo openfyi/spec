@@ -1,0 +1,79 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Example Telephony Co status notices (public mirror)",
+  "home_page_url": "https://telephony.statushost.example/",
+  "feed_url": "https://telephony.statushost.example/openfyi",
+  "_openfyi": {
+    "fyi": "0.6",
+    "vendor": {
+      "id": "telephony.example",
+      "name": "Example Telephony Co"
+    },
+    "keys": "https://telephony.example/.well-known/openfyi-keys",
+    "signing": {
+      "state": "signed",
+      "since": "2026-12-01"
+    },
+    "severity_policy": "https://telephony.example/fyi/severity",
+    "role": "mirror"
+  },
+  "items": [
+    {
+      "id": "inc-2026-12-15-sms-delays",
+      "url": "https://telephony.statushost.example/incidents/sms-delays",
+      "title": "Outbound SMS to US carriers delayed by up to 10 minutes",
+      "content_text": "Outbound SMS to US mobile carriers are queued and delivered up to 10 minutes late. Voice calls and inbound SMS are not affected. The cause is identified and a fix is being deployed.",
+      "date_published": "2026-12-15T18:04:00Z",
+      "date_modified": "2026-12-15T18:31:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "inc-2026-12-15-sms-delays",
+        "revision": 2,
+        "vendor": {
+          "id": "telephony.example",
+          "name": "Example Telephony Co"
+        },
+        "type": "incident",
+        "subject": {
+          "kind": "service",
+          "id": "outbound-sms"
+        },
+        "severity": "medium",
+        "status": "active",
+        "title": "Outbound SMS to US carriers delayed by up to 10 minutes",
+        "summary": "Outbound SMS to US mobile carriers are queued and delivered up to 10 minutes late. Voice calls and inbound SMS are not affected. The cause is identified and a fix is being deployed.",
+        "published_at": "2026-12-15T18:04:00Z",
+        "updated_at": "2026-12-15T18:31:00Z",
+        "affects": [
+          {
+            "product": "sms",
+            "components": [
+              "outbound-sms"
+            ],
+            "regions": [
+              "us"
+            ]
+          }
+        ],
+        "payload": {
+          "condition": "degraded_performance",
+          "impact": "minor",
+          "started_at": "2026-12-15T17:52:00Z",
+          "statuspage_status": "identified"
+        },
+        "links": [
+          {
+            "rel": "status",
+            "href": "https://telephony.statushost.example/incidents/sms-delays",
+            "title": "Status page entry"
+          }
+        ],
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "2026-12",
+          "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTIiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..m6WLMVHZzbtC8mKwKfFSxyNmczIkl5vJifC4bzGsnG6tlXpK17hTbR_0AxzCoHoDidjEcrrnUWiGFi3YL5b0Bg"
+        }
+      }
+    }
+  ]
+}

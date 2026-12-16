@@ -1,0 +1,47 @@
+{
+  "vocabulary": "Origin kinds",
+  "field": "origin.kind",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "unverified",
+  "accepts_extensions": true,
+  "source": "values from the notice schema; the spec gives no per-value definitions",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "vendor",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "unverified"
+    },
+    {
+      "value": "aggregator",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "unverified"
+    },
+    {
+      "value": "relay",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "unverified"
+    },
+    {
+      "value": "consumer_extracted",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "unverified"
+    },
+    {
+      "value": "observer",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.6",
+      "fallback": "unverified"
+    }
+  ]
+}

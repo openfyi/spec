@@ -1,0 +1,7 @@
+criticality:
+  host.example:       { level: core, fallback: none }
+  payments.example:   { level: core, fallback: none }
+  telephony.example:  { level: core, fallback: none }
+  models.example:     { level: core, fallback: direct-provider }
+  backup.example:     { level: auxiliary, fallback: other-storage }
+# local_priority = matrix[severity][level]; raise one step if scope is account and a resource matches

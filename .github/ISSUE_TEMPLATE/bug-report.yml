@@ -1,0 +1,28 @@
+name: Bug report (validator, converter or schema)
+description: The tools or schemas do something wrong.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which part
+      options:
+        - fyi-validate
+        - fyi-from-feed
+        - A JSON Schema
+        - An example file
+        - The website
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: What you ran and what happened
+      description: The command, the input (a small file that fails), the output, and what you expected. Do not paste real secrets or customer data.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Node version and commit

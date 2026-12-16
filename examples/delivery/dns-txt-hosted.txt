@@ -1,0 +1,3 @@
+; A DNS-only vendor: its marketing site cannot serve /.well-known, so its status platform hosts its feed
+; (case 2, public notices only). keys pins the signing key, so the key set may be hosted there too.
+_openfyi.telephony.example. 3600 IN TXT "v=openfyi1; feed=https://telephony.statushost.example/openfyi; keys=LAYVe8Vjt6CGqsmvAW5pm7BGQP8xPDJIZOgkNjyhCEk"

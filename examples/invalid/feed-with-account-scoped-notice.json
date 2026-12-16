@@ -1,0 +1,292 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Example Telephony Co notices",
+  "home_page_url": "https://telephony.example/",
+  "feed_url": "https://telephony.example/.well-known/openfyi",
+  "next_url": "https://telephony.example/.well-known/openfyi?before=2026-12-14-auth-scoped-keys",
+  "_openfyi": {
+    "fyi": "0.6",
+    "fyi_versions": [
+      "0.6"
+    ],
+    "registry_version": "2026-12-14",
+    "vendor": {
+      "id": "telephony.example",
+      "name": "Example Telephony Co"
+    },
+    "keys": "https://telephony.example/.well-known/openfyi-keys",
+    "signing": {
+      "state": "signed",
+      "since": "2026-12-01"
+    },
+    "severity_policy": "https://openfyi.org/v/telephony.example/severity",
+    "misdirected_report": "https://telephony.example/fyi/v0/misdirected",
+    "scoped": {
+      "auth": [
+        "api_key",
+        "oauth2_client_credentials"
+      ],
+      "oauth_scopes": [
+        "fyi:read",
+        "fyi:ack"
+      ]
+    },
+    "doorbell": {
+      "register": "https://telephony.example/docs/fyi-webhooks"
+    },
+    "links": [
+      {
+        "rel": "usage",
+        "href": "https://api.telephony.example/v1/usage"
+      },
+      {
+        "rel": "calendar",
+        "href": "https://status.telephony.example/maintenance.ics",
+        "type": "text/calendar"
+      },
+      {
+        "rel": "alternate",
+        "href": "https://telephony.example/.well-known/openfyi.atom",
+        "type": "application/atom+xml"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "2026-12-14-auth-scoped-keys",
+      "url": "https://telephony.example/docs/scoped-keys",
+      "title": "Account-wide secrets stop authenticating API requests on Jun 14, 2027",
+      "content_text": "Requests authenticated with the account-wide secret are rejected from the enforcement date. Scoped API keys replace it for the voice and messaging APIs.",
+      "date_published": "2026-12-14T17:30:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "2026-12-14-auth-scoped-keys",
+        "revision": 1,
+        "vendor": {
+          "id": "telephony.example",
+          "name": "Example Telephony Co"
+        },
+        "origin": {
+          "kind": "vendor"
+        },
+        "type": "auth_change",
+        "subject": {
+          "kind": "credential",
+          "id": "basic-account-secret"
+        },
+        "severity": "high",
+        "status": "planned",
+        "scope": {
+          "visibility": "public",
+          "roles": [
+            "technical",
+            "security"
+          ]
+        },
+        "title": "Account-wide secrets stop authenticating API requests on Jun 14, 2027",
+        "summary": "Requests authenticated with the account-wide secret are rejected from the enforcement date. Scoped API keys replace it for the voice and messaging APIs.",
+        "lang": "en",
+        "affects": [
+          {
+            "product": "voice",
+            "api": "voice-api"
+          },
+          {
+            "product": "messaging",
+            "api": "messaging-api"
+          }
+        ],
+        "effective_at": "2027-06-14T00:00:00Z",
+        "action_window": {
+          "opens_at": "2026-12-14T17:30:00Z",
+          "closes_at": "2027-06-14T00:00:00Z",
+          "kind": "hard"
+        },
+        "requirement": {
+          "level": "required",
+          "consequence": "requests_rejected",
+          "consequence_at": "2027-06-14T00:00:00Z"
+        },
+        "suggested_actions": [
+          {
+            "action": "audit_usage",
+            "params": {
+              "subject": "basic-account-secret",
+              "signal": "auth_scheme"
+            }
+          },
+          {
+            "action": "rotate_credentials",
+            "params": {
+              "from": "basic-account-secret",
+              "to": "scoped-api-key"
+            }
+          }
+        ],
+        "ack_request": {
+          "mode": "none"
+        },
+        "published_at": "2026-12-14T17:30:00Z",
+        "updated_at": "2026-12-14T17:30:00Z",
+        "related": [
+          {
+            "rel": "same_source",
+            "id": "2026-12-14-voice-rates-us"
+          }
+        ],
+        "source": {
+          "system": "jira",
+          "ref": "AUTH-412"
+        },
+        "links": [
+          {
+            "rel": "migration",
+            "href": "https://telephony.example/docs/scoped-keys"
+          }
+        ],
+        "payload": {
+          "change": "scheme_replaced",
+          "old_scheme": "basic-account-secret",
+          "new_scheme": "scoped-api-key",
+          "credential_rotation_involved": true
+        },
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "2026-12",
+          "jws": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<detached-signature>"
+        }
+      }
+    },
+    {
+      "id": "2026-12-14-auth-scoped-keys-k3v9",
+      "title": "Two API keys on account acct_7Q2X9 still use the account-wide secret, which stops working Jun 14, 2027",
+      "content_text": "Requests authenticated with the account-wide secret are rejected from the enforcement date. In the last 7 days, keys key_ab12 and key_cd34 on this account sent such requests.",
+      "date_published": "2026-12-14T17:30:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "2026-12-14-auth-scoped-keys-k3v9",
+        "revision": 1,
+        "vendor": {
+          "id": "telephony.example",
+          "name": "Example Telephony Co"
+        },
+        "origin": {
+          "kind": "vendor"
+        },
+        "type": "auth_change",
+        "subject": {
+          "kind": "credential",
+          "id": "basic-account-secret"
+        },
+        "severity": "high",
+        "status": "planned",
+        "scope": {
+          "visibility": "account",
+          "account": "acct_7Q2X9",
+          "id_source": "billing",
+          "resources": [
+            {
+              "kind": "api_key",
+              "id": "key_ab12"
+            },
+            {
+              "kind": "api_key",
+              "id": "key_cd34"
+            }
+          ],
+          "roles": [
+            "technical",
+            "security"
+          ]
+        },
+        "title": "Two API keys on account acct_7Q2X9 still use the account-wide secret, which stops working Jun 14, 2027",
+        "summary": "Requests authenticated with the account-wide secret are rejected from the enforcement date. In the last 7 days, keys key_ab12 and key_cd34 on this account sent such requests.",
+        "lang": "en",
+        "affects": [
+          {
+            "product": "voice",
+            "api": "voice-api"
+          },
+          {
+            "product": "messaging",
+            "api": "messaging-api"
+          }
+        ],
+        "effective_at": "2027-06-14T00:00:00Z",
+        "action_window": {
+          "opens_at": "2026-12-14T17:30:00Z",
+          "closes_at": "2027-06-14T00:00:00Z",
+          "kind": "hard"
+        },
+        "requirement": {
+          "level": "required",
+          "consequence": "requests_rejected",
+          "consequence_at": "2027-06-14T00:00:00Z"
+        },
+        "suggested_actions": [
+          {
+            "action": "rotate_credentials",
+            "params": {
+              "from": "basic-account-secret",
+              "to": "scoped-api-key"
+            }
+          }
+        ],
+        "ack_request": {
+          "mode": "required",
+          "endpoint": "https://api.telephony.example/fyi/v0/acks",
+          "due_by": "2027-05-31T00:00:00Z",
+          "statuses": [
+            "received",
+            "acknowledged",
+            "in_progress",
+            "applied",
+            "deferred",
+            "needs_help"
+          ],
+          "proof": {
+            "methods": [
+              {
+                "method": "observed",
+                "signal": "auth_scheme",
+                "condition": "absent",
+                "value": "basic-account-secret",
+                "lookback": "P7D"
+              },
+              {
+                "method": "verification_call",
+                "endpoint": "https://api.telephony.example/fyi/v0/verify"
+              }
+            ],
+            "observation_lag": "PT72H"
+          }
+        },
+        "published_at": "2026-12-14T17:30:00Z",
+        "updated_at": "2026-12-14T17:30:00Z",
+        "related": [
+          {
+            "rel": "refines",
+            "id": "2026-12-14-auth-scoped-keys"
+          }
+        ],
+        "links": [
+          {
+            "rel": "migration",
+            "href": "https://telephony.example/docs/scoped-keys"
+          }
+        ],
+        "payload": {
+          "change": "scheme_replaced",
+          "old_scheme": "basic-account-secret",
+          "new_scheme": "scoped-api-key",
+          "credential_rotation_involved": true
+        },
+        "signature": {
+          "alg": "EdDSA",
+          "kid": "2026-12",
+          "jws": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<detached-signature>"
+        }
+      }
+    }
+  ]
+}

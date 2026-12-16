@@ -1,0 +1,123 @@
+{
+  "fyi": "0.6",
+  "id": "balance-prepaid-m7q4zt",
+  "revision": 6,
+  "vendor": {
+    "id": "voice.example",
+    "name": "Example Voice API"
+  },
+  "origin": {
+    "kind": "vendor"
+  },
+  "type": "usage_threshold",
+  "subject": {
+    "kind": "balance",
+    "id": "prepaid-credits"
+  },
+  "severity": "critical",
+  "status": "active",
+  "scope": {
+    "visibility": "account",
+    "account": "acct_4KD1",
+    "id_source": "billing",
+    "roles": [
+      "billing",
+      "technical"
+    ]
+  },
+  "title": "Prepaid balance on account acct_4KD1 is exhausted and an automatic reload failed",
+  "summary": "The prepaid balance reached zero at 03:10 UTC on Dec 2 and new sessions are refused with HTTP 402. An automatic reload of 50.00 USD was attempted at the same time and was declined.",
+  "lang": "en",
+  "affects": [
+    {
+      "product": "realtime-voice",
+      "api": "voice-api"
+    }
+  ],
+  "effective_at": "2026-12-02T03:10:00Z",
+  "requirement": {
+    "level": "required",
+    "consequence": "service_paused",
+    "consequence_at": "2026-12-02T03:10:00Z"
+  },
+  "milestones": [
+    {
+      "id": "below-25",
+      "value": "25.00",
+      "reached": true
+    },
+    {
+      "id": "projected-48h",
+      "offset": "PT48H",
+      "severity": "high",
+      "reached": true
+    },
+    {
+      "id": "below-5",
+      "value": "5.00",
+      "severity": "high",
+      "reached": true
+    },
+    {
+      "id": "exhausted",
+      "value": "0.00",
+      "severity": "critical",
+      "reached": true
+    }
+  ],
+  "suggested_actions": [
+    {
+      "action": "pause_usage",
+      "params": {
+        "components": [
+          "realtime-voice"
+        ]
+      }
+    },
+    {
+      "action": "review"
+    }
+  ],
+  "ack_request": {
+    "mode": "none"
+  },
+  "published_at": "2026-11-19T09:00:00Z",
+  "updated_at": "2026-12-02T03:11:00Z",
+  "links": [
+    {
+      "rel": "billing",
+      "href": "https://voice.example/account/billing"
+    },
+    {
+      "rel": "usage",
+      "href": "https://api.voice.example/v1/usage"
+    }
+  ],
+  "payload": {
+    "state": "exhausted",
+    "metric": "prepaid_balance",
+    "unit": "USD",
+    "direction": "below",
+    "threshold": "0.00",
+    "current": "0.00",
+    "exhausted_at": "2026-12-02T03:10:00Z",
+    "estimate": false,
+    "error_signal": {
+      "http_status": 402,
+      "error_code": "insufficient_balance"
+    },
+    "auto_reload": {
+      "enabled": true,
+      "threshold": "5.00",
+      "amount": "50.00",
+      "last_result": "failed",
+      "last_attempt_at": "2026-12-02T03:10:00Z",
+      "failure_reason": "payment_declined"
+    }
+  },
+  "signature": {
+    "alg": "EdDSA",
+    "kid": "2026-11",
+    "jws": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<detached-signature>"
+  }
+}

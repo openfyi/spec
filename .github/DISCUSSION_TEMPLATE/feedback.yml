@@ -1,0 +1,23 @@
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reading the draft. Concrete problems are better as issues; this is for questions, impressions and ideas.
+  - type: dropdown
+    id: role
+    attributes:
+      label: Where you are coming from
+      options:
+        - I run systems that depend on vendors (a receiver)
+        - I work at a vendor (a publisher)
+        - I build tools in this space
+        - Just curious
+    validations:
+      required: true
+  - type: textarea
+    id: body
+    attributes:
+      label: What is on your mind
+    validations:
+      required: true

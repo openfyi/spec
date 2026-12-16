@@ -1,0 +1,54 @@
+{
+  "_warning": "TEST ONLY. These private keys are published on purpose so signatures are reproducible. Never use them for anything real.",
+  "keys": [
+    {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "k-c9kCBBhbKmHv26IYYX9VTuRSeLaFzqG0aXJ590BNQ",
+      "d": "oh2g770zO8M3tcxpds2zdBKVDwJNJIsEyyd33W6QXnU",
+      "kid": "2026-10"
+    },
+    {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "jeqMX2aHICVM1qgxpBtC1mLHjRmWG_YjXej5oiSkn1A",
+      "d": "OsqTrRvTuPSAjMQKNCKZVAtcM0j0xpGursD8IBinpwU",
+      "kid": "2026-11"
+    },
+    {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "MmhyH2DaP629CXnqE9lsG210j7ELNJayUSHB0WjWZsI",
+      "d": "CFnxjf3_7dGz7dHCTxEo6_EAb0WEZMXmVH2SSgn6mKw",
+      "kid": "2026-12"
+    },
+    {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "SK6SDds2M0H4dNdH4r3Y8RVtyfNPUgiY8tdrfiADo6M",
+      "d": "eLvNHjX44UUU5vuPn8mUeeAsGOWS-sCojNjE0B3ouKo",
+      "kid": "bk-2027-01"
+    },
+    {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "MY2AtKH1ck3zDYT5as8Bldo1AJOpN8IrcBE1duLpapk",
+      "d": "DGEewgDO4hs-iLCAknMHlAGjCPk1S1XKipCfQZR4MN0",
+      "kid": "gw-2026-11"
+    },
+    {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "Rq4XMBQKac1Vcx7fhp09NbAloDdlptvy3XGQiVEJ5ls",
+      "d": "IxVUYf0enoQsJ4G78NLF8G-7a4eswOKQ7OfDgUXHJIU",
+      "kid": "hc-2026-12"
+    },
+    {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "tqjJlhpXuKXuBx2vXBnKA4jWgipw7MWJwsZ2ljCylOQ",
+      "d": "9ZIRklG6dzi7wM9rv37kVXGFsiZvxOae3v_zIhMgrFA",
+      "kid": "mc-2026-12"
+    }
+  ]
+}

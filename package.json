@@ -1,0 +1,21 @@
+{
+  "name": "openfyi-spec",
+  "version": "0.6.0",
+  "private": true,
+  "description": "FYI (For Your Integrations): an open standard for vendor notices. Spec, schemas, examples and reference tools.",
+  "license": "Apache-2.0 AND CC-BY-4.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "tools/validate",
+    "tools/from-feed"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "validate:examples": "node tools/validate/bin/fyi-validate.mjs examples/*.json examples/derived",
+    "build:spec": "node tools/build-spec.mjs",
+    "check:spec": "node tools/build-spec.mjs --check"
+  }
+}

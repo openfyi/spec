@@ -1,0 +1,26 @@
+title: "[Implementation] "
+body:
+  - type: markdown
+    attributes:
+      value: Built something that publishes or reads FYI notices? Tell us. A pull request adding a row to IMPLEMENTATIONS.md makes it official.
+  - type: input
+    id: link
+    attributes:
+      label: Link
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Role
+      options:
+        - Publisher (vendor)
+        - Publisher (relay or aggregator)
+        - Receiver
+        - Tooling (generator, validator, SDK)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What works, what does not, what the spec got wrong for you

@@ -1,0 +1,148 @@
+{
+  "vocabulary": "Suggested actions",
+  "field": "suggested_actions[].action",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "review, or base when the action gives one",
+  "accepts_extensions": true,
+  "source": "spec table",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "review",
+      "definition": "Have a person or agent read it. The default for anything unmatched.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "none"
+    },
+    {
+      "value": "evaluate",
+      "definition": "Test a new model, version or feature against one or more things in use.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "subject, compare_with (a list)"
+    },
+    {
+      "value": "audit_usage",
+      "definition": "Read only. Find where the receiver uses the subject (code, configuration, logs, calls), for example every call that sends a deprecated field. New in v0.5. Safe to automate.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "subject, signal"
+    },
+    {
+      "value": "update_cost_model",
+      "definition": "Apply new prices from a pricing_change payload.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "from_payload"
+    },
+    {
+      "value": "rotate_credentials",
+      "definition": "Create new credentials and move to them.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "from, to"
+    },
+    {
+      "value": "migrate",
+      "definition": "Move off something deprecated or removed to its replacement.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "from, to"
+    },
+    {
+      "value": "upgrade_dependency",
+      "definition": "Upgrade an SDK or library.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "package, min_version"
+    },
+    {
+      "value": "update_configuration",
+      "definition": "Change a setting the vendor names. Values are typed, never free text.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "setting, value"
+    },
+    {
+      "value": "pause_changes",
+      "definition": "Freeze deploys or changes during a window. from and to are RFC 3339 timestamps; expressions such as event_window.start are not allowed in a notice.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "components, from, to"
+    },
+    {
+      "value": "pause_usage",
+      "definition": "Stop starting new metered work on the named components, for example while a balance is exhausted. until is an optional timestamp. Separate from pause_changes, which is about deploys. New in v0.5.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "components, until"
+    },
+    {
+      "value": "notify_end_users",
+      "definition": "Pass something on to the receiver's own customers.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "audience"
+    },
+    {
+      "value": "renew",
+      "definition": "Renew an expiring credential, certificate or contract.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "subject"
+    },
+    {
+      "value": "update_payment_method",
+      "definition": "Human only.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "none"
+    },
+    {
+      "value": "complete_verification",
+      "definition": "Human only. Identity, business or registration checks.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "requirement"
+    },
+    {
+      "value": "accept_terms",
+      "definition": "Human only. Receivers MUST NOT automate it.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "document"
+    },
+    {
+      "value": "contact_vendor",
+      "definition": "Human only.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "channel"
+    },
+    {
+      "value": "none",
+      "definition": "Explicitly nothing to do.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "review",
+      "typical_params": "none"
+    }
+  ]
+}

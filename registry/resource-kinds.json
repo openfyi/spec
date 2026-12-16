@@ -1,0 +1,89 @@
+{
+  "vocabulary": "Resource kinds",
+  "field": "scope.resources[].kind",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "keep the id; match nothing",
+  "accepts_extensions": true,
+  "source": "values from the notice schema; the spec gives no per-value definitions",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "api_key",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "keep the id; match nothing"
+    },
+    {
+      "value": "credential",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "keep the id; match nothing"
+    },
+    {
+      "value": "project",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "keep the id; match nothing"
+    },
+    {
+      "value": "environment",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "keep the id; match nothing"
+    },
+    {
+      "value": "phone_number",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "keep the id; match nothing"
+    },
+    {
+      "value": "deployment",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "keep the id; match nothing"
+    },
+    {
+      "value": "model_endpoint",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "keep the id; match nothing"
+    },
+    {
+      "value": "domain",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "keep the id; match nothing"
+    },
+    {
+      "value": "certificate",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "keep the id; match nothing"
+    },
+    {
+      "value": "oauth_client",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "keep the id; match nothing"
+    },
+    {
+      "value": "repository",
+      "definition": null,
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "keep the id; match nothing"
+    }
+  ]
+}

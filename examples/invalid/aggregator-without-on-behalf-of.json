@@ -1,0 +1,89 @@
+{
+  "fyi": "0.6",
+  "id": "model-acme-pro-2",
+  "revision": 1,
+  "vendor": {
+    "id": "models.example",
+    "name": "Example Model Gateway"
+  },
+  "origin": {
+    "kind": "aggregator",
+    "publisher": "models.example",
+    "derived_from": "https://acme-ai.example/news/acme-pro-2"
+  },
+  "type": "release",
+  "subject": {
+    "kind": "model",
+    "id": "acme/acme-pro-2"
+  },
+  "severity": "info",
+  "status": "active",
+  "scope": {
+    "visibility": "public"
+  },
+  "title": "acme-pro-2 is available",
+  "summary": "A general-purpose text, image and audio model from the Acme family is available through the gateway.",
+  "lang": "en",
+  "effective_at": "2026-12-14T15:00:00Z",
+  "requirement": {
+    "level": "none"
+  },
+  "suggested_actions": [
+    {
+      "action": "evaluate",
+      "params": {
+        "subject": "acme/acme-pro-2",
+        "compare_with": [
+          "acme/acme-pro-1",
+          "acme/acme-lite-1"
+        ]
+      }
+    }
+  ],
+  "ack_request": {
+    "mode": "none"
+  },
+  "published_at": "2026-12-14T15:00:00Z",
+  "updated_at": "2026-12-14T15:00:00Z",
+  "links": [
+    {
+      "rel": "docs",
+      "href": "https://models.example/models/acme-pro-2"
+    }
+  ],
+  "payload": {
+    "family": "acme-pro",
+    "predecessor": "acme/acme-pro-1",
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "audio"
+      ],
+      "output": [
+        "text",
+        "audio"
+      ]
+    },
+    "realtime": true,
+    "context_window": 200000,
+    "pricing": {
+      "currency": "USD",
+      "input_per_mtok": "2.50",
+      "output_per_mtok": "10.00",
+      "per_audio_mtok": "40.00",
+      "audio_input_per_minute": "0.0060",
+      "audio_output_per_minute": "0.0240"
+    },
+    "data_handling": {
+      "training": false,
+      "retention_days": 30,
+      "zero_retention_available": true
+    }
+  },
+  "signature": {
+    "alg": "EdDSA",
+    "kid": "gw-2026-11",
+    "jws": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<aggregator-signature>"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "vocabulary": "Ack statuses",
+  "field": "ack status",
+  "fyi": "0.6",
+  "registry_version": "2026-12-15",
+  "fallback_for_unknown_value": "Vendor records it as acknowledged",
+  "accepts_extensions": true,
+  "source": "spec table",
+  "note": "Snapshot extracted from the v0.6 spec (spec/vocabularies.md, spec/core.md and the profiles; combined text in spec/fyi-v0.6.md) and the v0.6 notice schema. Every entry is provisional: promotion to active needs two independent implementations and a spec release (spec/vocabularies.md, Registry process).",
+  "entries": [
+    {
+      "value": "received",
+      "definition": "The notice arrived and verified. Can be sent automatically.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "acknowledged"
+    },
+    {
+      "value": "acknowledged",
+      "definition": "Someone or some policy has looked at it.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "acknowledged"
+    },
+    {
+      "value": "standing_down",
+      "definition": "For maintenance: the receiver will avoid the affected components during the event_window.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "acknowledged"
+    },
+    {
+      "value": "in_progress",
+      "definition": "Work has started.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "acknowledged"
+    },
+    {
+      "value": "superseded",
+      "definition": "The receiver acted on a later revision or on a notice that supersedes this one. New in v0.5.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "acknowledged"
+    },
+    {
+      "value": "applied",
+      "definition": "The receiver says the change is done. With proof when the notice asks for it.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "acknowledged"
+    },
+    {
+      "value": "deferred",
+      "definition": "Will act later; carries until.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "acknowledged"
+    },
+    {
+      "value": "not_applicable",
+      "definition": "Does not apply to this receiver.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "acknowledged"
+    },
+    {
+      "value": "declined",
+      "definition": "The receiver chooses not to act. Allowed: it is the receiver's decision.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "acknowledged"
+    },
+    {
+      "value": "needs_help",
+      "definition": "Blocked; wants the vendor to get in touch.",
+      "status": "provisional",
+      "added_in": "0.5",
+      "fallback": "acknowledged"
+    }
+  ]
+}

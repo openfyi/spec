@@ -1,0 +1,53 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "FYI (For Your Integrations) notices",
+  "home_page_url": "https://openfyi.org/",
+  "feed_url": "https://openfyi.org/.well-known/openfyi",
+  "_openfyi": {
+    "fyi": "0.6",
+    "vendor": {
+      "id": "openfyi.org",
+      "name": "FYI (For Your Integrations)"
+    }
+  },
+  "items": [
+    {
+      "id": "2026-12-15-spec-v0.6-draft",
+      "url": "https://github.com/openfyi/spec/blob/main/spec/core.md",
+      "title": "FYI v0.6 draft is published for comment",
+      "content_text": "The v0.6 draft splits FYI into a short core and optional profiles. The feed is one JSON Feed per vendor at /.well-known/openfyi, with one typed notice in each item, and the smallest notice has ten required fields. Comments are open in GitHub Discussions until 1.0.",
+      "date_published": "2026-12-15T21:00:00Z",
+      "_openfyi": {
+        "fyi": "0.6",
+        "id": "2026-12-15-spec-v0.6-draft",
+        "revision": 1,
+        "vendor": {
+          "id": "openfyi.org",
+          "name": "FYI (For Your Integrations)"
+        },
+        "type": "release",
+        "subject": {
+          "kind": "product",
+          "id": "fyi-spec-v0.6"
+        },
+        "severity": "info",
+        "status": "active",
+        "title": "FYI v0.6 draft is published for comment",
+        "summary": "The v0.6 draft splits FYI into a short core and optional profiles. The feed is one JSON Feed per vendor at /.well-known/openfyi, with one typed notice in each item, and the smallest notice has ten required fields. Comments are open in GitHub Discussions until 1.0.",
+        "published_at": "2026-12-15T21:00:00Z",
+        "links": [
+          {
+            "rel": "docs",
+            "href": "https://github.com/openfyi/spec/blob/main/spec/core.md",
+            "title": "FYI Core"
+          },
+          {
+            "rel": "changelog",
+            "href": "https://github.com/openfyi/spec/blob/main/docs/CHANGELOG.md",
+            "title": "Changelog"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@openfyi/from-feed",
+  "version": "0.2.0",
+  "description": "Best-effort converter from an RSS or Atom changelog to an unsigned FYI feed (JSON Feed) of draft notices that need review, and from an FYI feed back to RSS or Atom for people.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "fyi-from-feed": "bin/fyi-from-feed.mjs",
+    "fyi-to-rss": "bin/fyi-to-rss.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "sample": "node bin/fyi-from-feed.mjs samples/telephony-changelog.rss --vendor telephony.example --name \"Example Telephony Co\" --now 2026-12-14T20:00:00Z --out samples/telephony-changelog.fyi.json && node bin/fyi-from-feed.mjs samples/models-changelog.atom --vendor models.example --name \"Example Model Gateway\" --now 2026-12-14T20:00:00Z --out samples/models-changelog.fyi.json"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.2.0",
+    "@openfyi/validate": "*"
+  }
+}

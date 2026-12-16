@@ -1,0 +1,19 @@
+{
+  "fyi": "0.6",
+  "id": "2026-12-15-december-platform-update",
+  "revision": 1,
+  "vendor": {
+    "id": "telephony.example",
+    "name": "Example Telephony Co"
+  },
+  "type": "release",
+  "subject": {
+    "kind": "product",
+    "id": "platform"
+  },
+  "severity": "info",
+  "status": "active",
+  "title": "December platform update: 9 changes",
+  "summary": "This release includes: • SIP trunk failover in two more regions • webhook retries with exponential backoff • and 7 other changes.",
+  "published_at": "2026-12-15T17:00:00Z"
+}

@@ -1,0 +1,115 @@
+{
+  "fyi": "0.6",
+  "id": "2026-12-14-voice-rates-us",
+  "revision": 1,
+  "vendor": {
+    "id": "telephony.example",
+    "name": "Example Telephony Co"
+  },
+  "origin": {
+    "kind": "vendor"
+  },
+  "type": "pricing_change",
+  "subject": {
+    "kind": "product",
+    "id": "voice"
+  },
+  "severity": "high",
+  "status": "planned",
+  "scope": {
+    "visibility": "segment",
+    "segment_id": "payg-us",
+    "id_source": "billing",
+    "segments": [
+      {
+        "dimension": "plan",
+        "value": "pay-as-you-go"
+      },
+      {
+        "dimension": "region",
+        "value": "us"
+      }
+    ],
+    "roles": [
+      "billing",
+      "technical"
+    ]
+  },
+  "title": "Outbound US voice rates increase on Feb 1, 2027",
+  "summary": "Per-minute rates for outbound calls to US numbers on the pay-as-you-go plan increase. Inbound rates and number rental are unchanged.",
+  "lang": "en",
+  "affects": [
+    {
+      "product": "voice",
+      "api": "voice-api",
+      "regions": [
+        "us"
+      ],
+      "plans": [
+        "pay-as-you-go"
+      ]
+    }
+  ],
+  "effective_at": "2027-02-01T00:00:00Z",
+  "action_window": {
+    "closes_at": "2027-02-01T00:00:00Z",
+    "kind": "soft"
+  },
+  "requirement": {
+    "level": "none"
+  },
+  "suggested_actions": [
+    {
+      "action": "update_cost_model",
+      "params": {
+        "from_payload": "items"
+      }
+    }
+  ],
+  "suggested_consideration": "Accounts with per-minute cost models for outbound US calls may want to update unit costs before the effective date.",
+  "ack_request": {
+    "mode": "none"
+  },
+  "published_at": "2026-12-14T17:30:00Z",
+  "updated_at": "2026-12-14T17:30:00Z",
+  "expires_at": "2027-03-01T00:00:00Z",
+  "related": [
+    {
+      "rel": "same_source",
+      "id": "2026-12-14-auth-scoped-keys"
+    }
+  ],
+  "source": {
+    "system": "billing"
+  },
+  "links": [
+    {
+      "rel": "pricing",
+      "href": "https://telephony.example/pricing/voice"
+    }
+  ],
+  "payload": {
+    "direction": "increase",
+    "items": [
+      {
+        "sku": "voice.outbound.us.mobile",
+        "unit": "minute",
+        "currency": "USD",
+        "old": "0.0140",
+        "new": "0.0165"
+      },
+      {
+        "sku": "voice.outbound.us.landline",
+        "unit": "minute",
+        "currency": "USD",
+        "old": "0.0130",
+        "new": "0.0150"
+      }
+    ]
+  },
+  "signature": {
+    "alg": "EdDSA",
+    "kid": "2026-12",
+    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTIiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..lwKVPa1VckJQlh_r4rsjW8WF5j0axTYzF2sAcj-dqhpIgZc3h9TkjyhY7FZr8Nz7UiT293fbpOdp6kn3c6XpBw"
+  }
+}
