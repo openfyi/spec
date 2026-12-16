@@ -172,6 +172,7 @@ Still v0.6 (unreleased). Found while planning a first publisher from the spec. N
 - **Retention (Core, Delivery, implementation brief).** One rule everywhere: keep a notice until its expires_at or 30 days after it reaches a terminal status, whichever is later, and keep listing one that has neither.
 - **Browsers and credentials (Scoped Access).** Cross-origin browser access is for the public view; vendors SHOULD NOT allow the credential header cross-origin unless they mean to.
 - **Doorbell signing (Delivery, Signing and Trust).** A vendor that rings the doorbell through a webhook it already signs another way MAY use that signature.
+- **Bare domain to www (Delivery, Receiver Safety).** A receiver MAY follow the redirect from the vendor's bare domain to its www host when fetching /.well-known/openfyi, without a credential. Redirects to any other host stay forbidden. Core already accepted a feed served from www, but the redirect to it was not allowed.
 
 ## v0.5 (December 14, 2026)
 

@@ -32,7 +32,7 @@ Receivers SHOULD report each vendor's coverage to a person: none (no feed), publ
 8. Validate params against your own inventory, never the notice alone. An upgrade_dependency package must be one you already depend on and that the notice's affects or subject names; a migrate target must be on your own allowlist; an update_configuration setting must be one you manage. Reject anything else for a person.
 9. Treat ids, segment names, link targets and params as untrusted too: injection fits in any string, not just title and summary.
 10. Ignore a revision that is lower than or equal to the one you hold, and treat a validly signed but old notice (a replay) as history: act only on the highest revision, and only while it is not expired.
-11. Fetch URLs only from the vendor's own domain, without following cross-host redirects, from a service that cannot reach internal networks.
+11. Fetch URLs only from the vendor's own domain, without following cross-host redirects (except from the bare domain to its www host, as the [Delivery profile](delivery.md#hosting-primary-mirror-and-hosted-feed) allows), from a service that cannot reach internal networks.
 
 ## Turning severity into priority
 
