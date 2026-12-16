@@ -50,7 +50,7 @@ gh repo edit openfyi/spec --enable-issues --enable-discussions --enable-projects
 gh api graphql -f query='query { repository(owner: "openfyi", name: "spec") { discussionCategories(first: 25) { nodes { name slug } } } }' --jq '.data.repository.discussionCategories.nodes[] | .slug'
 ```
 
-The discussion templates in .github/DISCUSSION_TEMPLATE/ attach to categories with the slugs `feedback` and `implementations`. GitHub has no API for creating discussion categories. If either slug is missing from the list above, add it to the hand steps you report at the end: at https://github.com/openfyi/spec/discussions/categories, create **Feedback** (format: Open-ended discussion) and **Implementations** (format: Open-ended discussion). Their slugs come from the names. Then continue.
+The discussion templates in .github/DISCUSSION_TEMPLATE/ attach to categories with the slugs `feedback` and `implementation`. GitHub has no API for creating discussion categories. If either slug is missing from the list above, add it to the hand steps you report at the end: at https://github.com/openfyi/spec/discussions/categories, create **Feedback** (format: Open-ended discussion) and **Implementation** (format: Open-ended discussion). Their slugs come from the names. Then continue.
 
 ### A3. Labels used by the issue templates and open questions
 
