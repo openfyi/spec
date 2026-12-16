@@ -163,6 +163,16 @@ Still v0.6 (unreleased). One person looks after the project for now, so the proc
 - **Draft changes.** Before 1.0 the steward may change the draft directly; changes of meaning are recorded in this changelog.
 - **Security reports.** The steward aims to acknowledge a report within 14 days, without a guarantee.
 
+### Clarifications from a publisher's implementation plan (December 16, 2026)
+
+Still v0.6 (unreleased). Found while planning a first publisher from the spec. No new fields.
+
+- **Opening paragraph (Core).** Repaired the phrase about a feed at another URL.
+- **Empty feeds (Core, The feed; Delivery, Hosting).** A feed with no items is valid. It is a pointer only when it names primary, mirror or feed.
+- **Retention (Core, Delivery, implementation brief).** One rule everywhere: keep a notice until its expires_at or 30 days after it reaches a terminal status, whichever is later, and keep listing one that has neither.
+- **Browsers and credentials (Scoped Access).** Cross-origin browser access is for the public view; vendors SHOULD NOT allow the credential header cross-origin unless they mean to.
+- **Doorbell signing (Delivery, Signing and Trust).** A vendor that rings the doorbell through a webhook it already signs another way MAY use that signature.
+
 ## v0.5 (December 14, 2026)
 
 v0.5 applies the operator review from the first implementation, which tested v0.4 against 22 real vendor events, plus 25 inconsistencies logged while building the reference repository. The schema now matches the extension rules (every extensible vocabulary accepts x- values), types its dates and expresses its conditional MUSTs; status and every field the spec uses are defined on this page; signing input, digests and relay embedding (the upstream field) are exact; and the feed document has a schema. Prepaid balances get a clean shape: low, exhausted and recovered are revisions of one usage_threshold notice, with auto-reload results, plus suspended and new reason codes on account_status. New vocabulary: audit_usage and pause_usage actions, rate_limited, setting, config_format and limit subjects, breaking-change surfaces, a registered limit list, audio and data-handling fields on releases, new resource kinds and creation-date segments, a superseded ack status and two new proof signals. The ack request on a notice is now ack_request. Also new: a Scope and coverage section, recommended timing by kind of notice, an implementation brief for coding agents, and examples for a public auth change, balance exhaustion and a relay. Spending actions stay out of core; add_funds is listed as an open question.

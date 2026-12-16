@@ -44,6 +44,7 @@ The two views are served by the case 1 primary, at /.well-known/openfyi or at th
 | Every response to a request carrying the credential header carries Cache-Control: private (or no-store) and Vary naming that header (Vary: Authorization, or Vary: X-Api-Key). Public responses carry the same Vary. | A shared cache or CDN must never serve one caller's view, or the public copy, to another. A static host that cannot do this serves only the public feed. |
 | ETags are per view: a caller's ETag is never valid for another caller or for the public view. | An If-None-Match or 304 must not reveal that two views are the same. |
 | next_url carries no credential and no account id, and each page is authorized again when fetched. | A copied or logged URL grants nothing. |
+| Cross-origin browser access is for the public view. A vendor SHOULD NOT list the credential header in Access-Control-Allow-Headers unless it means browser pages to send that credential. | An API credential in a web page is easily exposed. Servers and agents are not affected by CORS. |
 | Credentials are never accepted in the query string, and are rate limited per credential. | URLs end up in logs. |
 | Notice ids in scoped notices reveal nothing about the customer: no account id, resource id or name. Validators warn when an id contains scope.account or a resource id. | Ids appear in doorbells and logs. |
 

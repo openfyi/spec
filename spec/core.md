@@ -6,7 +6,7 @@ Initiated by Lincoln Murphy. Stewarded by Sixteen Ventures LLC (dba [Streta](htt
 
 FYI (For Your Integrations) is a small JSON format for vendor change notices. A vendor publishes one typed notice per change (a deprecation, a price change, a maintenance window, a new model, an expiring credential) for the integrations and agents that depend on it, and for the people who run them. Each notice says what changed, how much it matters and by when, in fields a program can read without parsing prose.
 
-FYI has one pipe: a feed per vendor at a predictable URL, which your agents subscribe to. It is a JSON Feed 1.1 document at https://VENDOR-DOMAIN/.well-known/openfyi, or at a URL that The feed names, pulled by the receiver over HTTPS, with one full notice in each item. Customer-specific notices come from the same primary when the receiver sends its API credential. Email, webhooks and RSS copies only point to the feed or repeat it for people.
+FYI has one pipe: a feed per vendor at a predictable URL, which your agents subscribe to. It is a JSON Feed 1.1 document at https://VENDOR-DOMAIN/.well-known/openfyi, or at another URL that the vendor's domain names (see [The feed](#the-feed)), pulled by the receiver over HTTPS, with one full notice in each item. Customer-specific notices come from the same primary when the receiver sends its API credential. Email, webhooks and RSS copies only point to the feed or repeat it for people.
 
 FYI is a starting point, not the final word: a v0.6 draft for the community to build the standard from. What it becomes depends on the people who publish and read vendor notices. Comments and objections are welcome in [Discussions](https://github.com/openfyi/spec/discussions).
 
@@ -130,10 +130,11 @@ Every feed is JSON Feed 1.1 ([jsonfeed.org/version/1.1](https://www.jsonfeed.org
 | Item | _openfyi | The full notice. This is the record. |
 | Item | content_text | The notice summary, for feed readers (plain text; receivers ignore content_html). SHOULD also copy title, dates and url. |
 
+- A feed with no items is valid: the vendor has nothing to announce yet. It is a pointer only when its _openfyi names primary, mirror or feed ([Delivery profile](profiles/delivery.md#hosting-primary-mirror-and-hosted-feed)).
 - Items are newest first by updated_at (published_at when absent), one item per notice, holding its latest revision.
 - Receivers use the notice in _openfyi and ignore item keys that differ. The notice is signed, not the item.
 - A receiver follows next_url, on the feed's own host and no other, until it reaches a page with nothing new: every item's id is already held at that revision or higher.
-- A notice leaving the feed means nothing. Publishers SHOULD keep each notice until its expires_at, or for at least 30 days after it reaches a terminal status (resolved, completed or cancelled). Receivers MUST NOT read a notice's absence as a cancellation.
+- A notice leaving the feed means nothing. Publishers SHOULD keep each notice until its expires_at or 30 days after it reaches a terminal status (resolved, completed or cancelled), whichever is later, and keep listing a notice that has neither. Receivers MUST NOT read a notice's absence as a cancellation.
 
 Serve it as application/feed+json, with ETag and Cache-Control; receivers parse the body as JSON whatever the Content-Type, send If-None-Match, and poll no more often than Cache-Control allows (15 minutes if absent), and never more than once every 5 minutes except when a doorbell rings. Schema: [schema/feed.schema.json](../schema/feed.schema.json).
 
