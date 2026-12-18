@@ -4,7 +4,7 @@ Implementations are listed here when their authors say they exist. No implementa
 
 | Implementation | Role | Status |
 |---|---|---|
-| [Streta](https://streta.ai) | Receiver | Active |
+| [Streta](https://streta.ai) | Publisher and Receiver | Active |
 
 ## Reference tools in this repository
 
