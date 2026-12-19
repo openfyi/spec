@@ -33,6 +33,7 @@ Receivers SHOULD report each vendor's coverage to a person: none (no feed), publ
 9. Treat ids, segment names, link targets and params as untrusted too: injection fits in any string, not just title and summary.
 10. Ignore a revision that is lower than or equal to the one you hold, and treat a validly signed but old notice (a replay) as history: act only on the highest revision, and only while it is not expired.
 11. Fetch URLs only from the vendor's own domain, without following cross-host redirects (except from the bare domain to its www host, as the [Delivery profile](delivery.md#hosting-primary-mirror-and-hosted-feed) allows), from a service that cannot reach internal networks.
+12. Run the receiver apart from the publisher and from production. The two face opposite ways: a publisher serves what you wrote to anyone, so its endpoint is public, while a receiver takes in what others wrote, which is untrusted input. Built as one service in production, the receiver fetches and parses that input next to production credentials, data and internal networks. A receiver needs no public endpoint (a doorbell is optional, and polling covers a missed one), so it can be a scheduled job in a development or operations environment that holds only read-only, notices-only credentials. A Policy receiver that changes production does so through narrow handlers with their own credentials and approvals (rule 5), not by running inside production.
 
 ## Turning severity into priority
 
