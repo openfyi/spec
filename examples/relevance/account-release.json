@@ -1,0 +1,63 @@
+{
+  "fyi": "0.6",
+  "id": "2027-01-10-company-profile-r7f2",
+  "revision": 1,
+  "vendor": {
+    "id": "data.example"
+  },
+  "type": "announcement",
+  "subject": {
+    "kind": "endpoint",
+    "id": "company-profile"
+  },
+  "severity": "info",
+  "status": "active",
+  "scope": {
+    "visibility": "account",
+    "account": "acct_7Q2X9",
+    "id_source": "billing",
+    "roles": [
+      "technical"
+    ]
+  },
+  "title": "Where company profile lookup could fit account acct_7Q2X9",
+  "summary": "The account is building a sales research product. Company profile lookup returns in one request what that work usually gathers from several.",
+  "links": [
+    {
+      "rel": "docs",
+      "href": "https://data.example/docs/company-profile",
+      "title": "Company profile: how it works, with examples"
+    }
+  ],
+  "published_at": "2027-01-10T17:05:00Z",
+  "expires_at": "2027-07-10T00:00:00Z",
+  "related": [
+    {
+      "rel": "refines",
+      "id": "2027-01-10-company-profile"
+    }
+  ],
+  "relevance": {
+    "use_cases": [
+      {
+        "id": "sales-research-product",
+        "description": "The account's stated goal is a product that researches companies before a sales call. Each researched company needs a full company record.",
+        "basis": "stated_goal",
+        "stated_at": "2026-12-02T16:00:00Z"
+      },
+      {
+        "id": "one-source-instead-of-several",
+        "description": "The account may be combining several sources to build each company record. If so, one lookup could replace them.",
+        "basis": "inferred",
+        "signals": [
+          {
+            "kind": "x-data.example/company_data_sources",
+            "condition": "at_least",
+            "value": 2,
+            "definition": "https://data.example/docs/fyi-signals"
+          }
+        ]
+      }
+    ]
+  }
+}

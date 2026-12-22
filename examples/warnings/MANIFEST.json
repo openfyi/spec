@@ -53,5 +53,15 @@
     "kind": "notice",
     "reason": "one notice per change: this release notice bundles nine",
     "expect": "warn/bundle"
+  },
+  "relevance-promotional.json": {
+    "kind": "notice",
+    "reason": "relevance is context, not promotion: no offers, scarcity or hype",
+    "expect": "warn/relevance-promotional"
+  },
+  "matching-x-kind-without-definition.json": {
+    "kind": "notice",
+    "reason": "an x- kind MUST link its definition; the notice itself stays valid",
+    "expect": "warn/matching-shape"
   }
 }

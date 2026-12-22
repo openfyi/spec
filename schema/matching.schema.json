@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfyi.org/schema/0.6/matching.json",
+  "title": "FYI matching: a list of uses, v0.6 draft (incubating)",
+  "description": "The optional uses member of an affects entry: incubating/matching.md. Relevance signals have the same shape. Incubating, not part of v0.6 conformance. notice.schema.json does not refer to it, so a malformed list never makes a notice invalid.",
+  "type": "array",
+  "minItems": 1,
+  "maxItems": 20,
+  "items": {
+    "$ref": "#/$defs/use"
+  },
+  "$defs": {
+    "use": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "parameter",
+                "response_field",
+                "webhook_event"
+              ]
+            },
+            {
+              "$ref": "https://openfyi.org/schema/0.6/notice.json#/properties/subject/properties/kind"
+            }
+          ],
+          "description": "parameter, response_field, webhook_event, any subject.kind value, or x-DOMAIN/NAME."
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 50,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          ],
+          "description": "As the vendor's own API documentation spells it. A list means any of the names. An endpoint ending in * stands for every path that starts with what comes before it."
+        },
+        "condition": {
+          "enum": [
+            "present",
+            "absent",
+            "at_least",
+            "at_most",
+            "equals"
+          ],
+          "default": "present"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lookback": {
+          "type": "string",
+          "format": "duration",
+          "description": "ISO 8601 duration, such as P30D."
+        },
+        "definition": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "What an x- kind measures. Required for x- kinds."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "condition"
+            ],
+            "properties": {
+              "condition": {
+                "enum": [
+                  "at_least",
+                  "at_most",
+                  "equals"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "type": "string",
+                "pattern": "^x-"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "definition"
+            ]
+          },
+          "else": {
+            "required": [
+              "name"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

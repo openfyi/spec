@@ -101,7 +101,7 @@ npx fyi-validate examples/warnings/                   # PASS with warnings: thes
 | [Vocabularies and registry](spec/vocabularies.md) | | Every field, every vocabulary and its fallback, payloads by type, the registry process, versioning |
 | [Implementation brief](spec/implementation-brief.md) | | A build brief for coding agents |
 
-Incubating, not part of v0.6 conformance: [Ack and Proof](incubating/ack-and-proof.md), [Relays, Aggregators and Observers](incubating/relays-and-aggregators.md) and [Commerce](incubating/commerce.md), in [incubating/](incubating/).
+Incubating, not part of v0.6 conformance: [Ack and Proof](incubating/ack-and-proof.md), [Relays, Aggregators and Observers](incubating/relays-and-aggregators.md), [Commerce](incubating/commerce.md), [Matching](incubating/matching.md) and [Relevance](incubating/relevance.md), in [incubating/](incubating/).
 
 The same text on one page: [spec/fyi-v0.6.md](spec/fyi-v0.6.md). Earlier drafts: [spec/archive/](spec/archive/) (v0.4, v0.5).
 

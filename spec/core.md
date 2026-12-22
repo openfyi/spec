@@ -264,6 +264,6 @@ Core is all a vendor needs to publish. Each profile stands alone: Stable (not ex
 | [Vocabularies and Registry](vocabularies.md) | Stable | Every field and vocabulary, with fallbacks; the registry. |
 | [Implementation brief](implementation-brief.md) | Informative | A build brief for coding agents. |
 
-Incubating, in [incubating/](../incubating/), and not part of v0.6 conformance: [Ack and Proof](../incubating/ack-and-proof.md) (acknowledgements, proof of fix, misdirected reports), [Relays, Aggregators and Observers](../incubating/relays-and-aggregators.md) (notices passed on by resellers and aggregators, and monitors' reports on services they watch) and [Commerce](../incubating/commerce.md) (reserved for actions that spend money).
+Incubating, in [incubating/](../incubating/), and not part of v0.6 conformance: [Ack and Proof](../incubating/ack-and-proof.md) (acknowledgements, proof of fix, misdirected reports), [Relays, Aggregators and Observers](../incubating/relays-and-aggregators.md) (notices passed on by resellers and aggregators, and monitors' reports on services they watch), [Commerce](../incubating/commerce.md) (reserved for actions that spend money), [Matching](../incubating/matching.md) (naming what a change affects, so a receiver can check whether it uses it) and [Relevance](../incubating/relevance.md) (what a change is for and when it is useful).
 
 Schemas, examples, the changelog and the rationale are in [schema/](../schema/), [examples/](../examples/) and [docs/](../docs/) of the spec repository.

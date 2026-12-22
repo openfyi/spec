@@ -41,6 +41,9 @@ export function lintText(text, opts = {}) {
   return RULES.filter((r) => (english || !r.english) && r.re.test(text)).map((r) => ({ id: r.id, message: r.message, level: r.level || 'error' }));
 }
 
+// Incubating Relevance: context, not promotion. Obvious offers, scarcity and hype only; a tripwire, and always a warning.
+export const PROMO_RE = /\b(first \d+ (users?|customers?|accounts?|teams?|sign-?ups?)|limited[- ]time|act now|act fast|hurry|last chance|today only|(don['\u2019]t|do not) miss|while (supplies|it|they) lasts?|only \d+ (left|spots?|seats?)|promo(tional)? code|special offer|game[- ]chang(er|ing)|revolutionary|world[- ]class|best[- ]in[- ]class|industry[- ]leading|unmatched|unrivall?ed)\b|\d+\s?% off\b/i;
+
 const isEnglish = (tag) => !tag || /^en(-|$)/i.test(tag);
 
 // Plain-text fields of a notice, as [jsonPointer, string, english].
@@ -53,6 +56,12 @@ export function freeTextFields(notice) {
     for (const [lang, v] of Object.entries(notice.localized)) {
       for (const k of ['title', 'summary']) if (v && typeof v[k] === 'string') out.push(['/localized/' + lang + '/' + k, v[k], isEnglish(lang)]);
     }
+  }
+  // incubating Relevance: its text follows the same rules
+  const rel = notice.relevance;
+  if (rel && typeof rel === 'object') {
+    if (Array.isArray(rel.use_cases)) rel.use_cases.forEach((u, i) => { if (u && typeof u.description === 'string') out.push(['/relevance/use_cases/' + i + '/description', u.description, en]); });
+    if (Array.isArray(rel.not_for)) rel.not_for.forEach((s, i) => { if (s && typeof s.description === 'string') out.push(['/relevance/not_for/' + i + '/description', s.description, en]); });
   }
   return out;
 }

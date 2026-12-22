@@ -36,7 +36,11 @@ function load() {
     ajv.addSchema(schema);
     ids[kind] = schema.$id;
   }
-  cache = { ajv, ids };
+  // incubating: these members have their own schemas, which notice.schema.json does not refer to
+  const shape = (file) => { const v = ajv.compile(JSON.parse(fs.readFileSync(path.join(SCHEMA_DIR, file), 'utf8'))); return (x) => (v(x) ? [] : ajvErrors(v.errors, '')); };
+  const matchingShape = shape('matching.schema.json'); // first: relevance refers to it
+  const relevanceShape = shape('relevance.schema.json');
+  cache = { ajv, ids, relevanceShape, matchingShape };
   return cache;
 }
 
@@ -92,7 +96,7 @@ function splitNotes(r) {
 }
 
 function validateRaw(doc, opts = {}) {
-  const { ajv, ids } = load();
+  const { ajv, ids, relevanceShape, matchingShape } = load();
   const errors = []; const warnings = [];
   if (Array.isArray(doc)) {
     // an array of notices
@@ -110,9 +114,9 @@ function validateRaw(doc, opts = {}) {
   if (errors.length === 0 || kind === 'notice') {
     // semantic checks assume the shape is sane enough to read; run them on notices even when schema errors exist
     const lintOn = opts.lint !== false;
-    if (kind === 'notice') { const r = checkNotice(doc, { lint: lintOn }); errors.push(...r.errors); warnings.push(...r.warnings); }
+    if (kind === 'notice') { const r = checkNotice(doc, { lint: lintOn, relevanceShape, matchingShape }); errors.push(...r.errors); warnings.push(...r.warnings); }
     if (kind === 'ack') { const r = checkAck(doc, { lint: lintOn }); errors.push(...r.errors); warnings.push(...r.warnings); }
-    if (kind === 'feed' && Array.isArray(doc.items)) { const r = checkFeed(doc, { lint: lintOn, scoped: !!opts.scoped }); errors.push(...r.errors); warnings.push(...r.warnings); }
+    if (kind === 'feed' && Array.isArray(doc.items)) { const r = checkFeed(doc, { lint: lintOn, scoped: !!opts.scoped, relevanceShape, matchingShape }); errors.push(...r.errors); warnings.push(...r.warnings); }
   }
   return { kind, valid: errors.length === 0, errors, warnings };
 }

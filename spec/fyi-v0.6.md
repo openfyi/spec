@@ -18,7 +18,7 @@ This is the whole spec on one page, generated from the split files in the spec r
 - Implementation brief for coding agents (Informative)
 - Governance (Informative)
 - Implementations (Informative)
-- Incubating (not part of v0.6 conformance): Ack and Proof; Relays, Aggregators and Observers; Commerce
+- Incubating (not part of v0.6 conformance): Ack and Proof; Relays, Aggregators and Observers; Commerce; Matching; Relevance
 
 - Appendices: repository layout, schemas, examples, changelog and decisions log, rationale
 
@@ -286,7 +286,7 @@ Core is all a vendor needs to publish. Each profile stands alone: Stable (not ex
 | [Vocabularies and Registry](vocabularies.md) | Stable | Every field and vocabulary, with fallbacks; the registry. |
 | [Implementation brief](implementation-brief.md) | Informative | A build brief for coding agents. |
 
-Incubating, in [incubating/](../incubating/), and not part of v0.6 conformance: [Ack and Proof](../incubating/ack-and-proof.md) (acknowledgements, proof of fix, misdirected reports), [Relays, Aggregators and Observers](../incubating/relays-and-aggregators.md) (notices passed on by resellers and aggregators, and monitors' reports on services they watch) and [Commerce](../incubating/commerce.md) (reserved for actions that spend money).
+Incubating, in [incubating/](../incubating/), and not part of v0.6 conformance: [Ack and Proof](../incubating/ack-and-proof.md) (acknowledgements, proof of fix, misdirected reports), [Relays, Aggregators and Observers](../incubating/relays-and-aggregators.md) (notices passed on by resellers and aggregators, and monitors' reports on services they watch), [Commerce](../incubating/commerce.md) (reserved for actions that spend money), [Matching](../incubating/matching.md) (naming what a change affects, so a receiver can check whether it uses it) and [Relevance](../incubating/relevance.md) (what a change is for and when it is useful).
 
 Schemas, examples, the changelog and the rationale are in [schema/](../schema/), [examples/](../examples/) and [docs/](../docs/) of the spec repository.
 
@@ -1096,7 +1096,7 @@ See Conformance in [spec/core.md](core.md).
 
 ## Incubating (not part of v0.6 conformance)
 
-These documents are kept in incubating/ for comment and experiment. They are not part of v0.6 conformance, and may change, graduate into a profile, or be dropped: Ack and Proof, Relays, Aggregators and Observers, Commerce.
+These documents are kept in incubating/ for comment and experiment. They are not part of v0.6 conformance, and may change, graduate into a profile, or be dropped: Ack and Proof, Relays, Aggregators and Observers, Commerce, Matching, Relevance.
 
 ### Ack and Proof
 
@@ -1353,6 +1353,331 @@ Core is informative only. Anything that spends money or commits the receiver fin
 3. The extension would need its own threat model: signed spending mandates, hard limits, human approval above a limit, and an audit trail. It should reuse FYI's signing, trust tiers and ack, not replace them.
 4. Open: who writes it, and whether it should align with whatever agent payment standards exist by then.
 
+### Matching
+
+*Status: Incubating. Not part of v0.6 conformance; it may change, graduate into a profile, or be dropped*
+
+A notice says what changed. A receiver still has to work out whether it uses the thing that changed, and affects names only products, APIs, components, regions, plans and versions. A breaking_change can say that a request parameter changed, but has no field for which one. This document adds an optional list, uses, to each affects entry. It names what is affected as the vendor's own API documentation names it, so a receiver can compare it with what it sends and reads. [Relevance](../incubating/relevance.md) uses the same shape for its signals. Incubating: it needs at least one publisher and one receiver using it before it can graduate.
+
+### A use
+
+affects[].uses holds 1 to 20 uses. affects[].match says whether all of them (the default) or any of them must be true. When a notice has several affects entries, one matching entry is enough. A purely additive change has nothing to match, because nobody uses the new thing yet; [Relevance](../incubating/relevance.md) is for that.
+
+| Member | Req | Meaning |
+|---|---|---|
+| kind | MUST | parameter, response_field (including a column in a file the vendor delivers), webhook_event, any [subject.kind](vocabularies.md#types-with-the-words-vendors-use) value such as endpoint, model, sdk, config_format or limit, or x-DOMAIN/NAME. The first three are kinds of use, not of subject: a changed default has subject.kind setting and a use of kind parameter. |
+| name | MUST unless kind is x- | The name, spelled as in the vendor's API documentation, or a list of 1 to 50 names, any of which counts. An endpoint ending in * stands for every path that starts with what comes before it; a * anywhere else has no meaning. An endpoint with no HTTP method means any method. |
+| condition | MAY (default present) | present, absent, at_least, at_most or equals. |
+| value | MUST for at_least, at_most and equals | A string, number or boolean, compared with the value the receiver uses. For an sdk or api_version it is a version, compared as one. |
+| unit | MAY | The unit of value, when it has one. |
+| lookback | MAY | How far back to look, as an ISO 8601 duration such as P30D. |
+| definition | MUST when kind is x- | An https link, for a person, to what the kind measures. |
+
+Schema: schema/matching.schema.json. notice.schema.json does not refer to it, so a malformed list never makes a notice invalid: a receiver ignores the list and keeps the notice, and validators warn.
+
+A deprecation that concerns only large CSV exports (examples/matching/deprecation-parameter.json):
+
+```json
+{
+  "fyi": "0.6",
+  "id": "2027-02-01-export-format-csv-large",
+  "revision": 1,
+  "vendor": {
+    "id": "data.example"
+  },
+  "type": "deprecation",
+  "subject": {
+    "kind": "endpoint",
+    "id": "exports"
+  },
+  "severity": "low",
+  "status": "planned",
+  "title": "CSV exports above 100,000 rows are deprecated",
+  "summary": "CSV exports with a row limit above 100,000 are deprecated. Smaller CSV exports and all Parquet exports are unchanged. No removal date is set.",
+  "published_at": "2027-02-01T17:00:00Z",
+  "effective_at": "2027-03-01T00:00:00Z",
+  "affects": [
+    {
+      "api": "data API",
+      "match": "all",
+      "uses": [
+        {
+          "kind": "endpoint",
+          "name": "POST /v1/exports"
+        },
+        {
+          "kind": "parameter",
+          "name": "format",
+          "condition": "equals",
+          "value": "csv"
+        },
+        {
+          "kind": "parameter",
+          "name": "row_limit",
+          "condition": "at_least",
+          "value": 100001
+        }
+      ]
+    }
+  ],
+  "payload": {
+    "replacement": "format parquet",
+    "behavior_after": "Unchanged until a removal is announced in its own notice."
+  }
+}
+```
+
+### What a condition is about
+
+A condition on a parameter or response_field is about one call, and any one call is enough. So absent on a parameter means that at least one call omits it, which is what matters when a default changes, even if other calls send it. Alone, that would match almost every receiver, so a parameter or response_field with condition absent MUST have an endpoint, model or webhook_event beside it, with match all; validators warn. With match all, uses that describe a call must be true of the same call: a parameter counts only in calls to the endpoint named beside it. For every other kind, absent means that the receiver does not use the thing at all.
+
+### Three answers
+
+A receiver compares each use with its own setup, and the answer is one of three:
+
+| Answer | When |
+|---|---|
+| match | The receiver knows the condition is true. |
+| no match | The receiver knows the condition is false. |
+| can't tell | Anything else: an x- kind it has no mapping for, a value set at run time or in the vendor's console, code it cannot see, two values it cannot compare. |
+
+- **all:** no match if any use is no match; otherwise can't tell if any use is; otherwise match.
+- **any:** match if any use matches; otherwise can't tell if any use is; otherwise no match.
+- When absent means not used at all, it is a match only if the receiver can see all of its use of the vendor. Otherwise it is can't tell.
+
+### Rules
+
+1. This vendor only. A use counts only in calls to the notice's own vendor, narrowed by subject and affects. Names such as temperature exist at many vendors.
+2. Really used. A name in a comment, in documentation or in code that never runs is not a use. How a receiver finds its uses is its own business, but it SHOULD say where it looked: no match in the repository, not no match. A search of the code misses scripts, consoles and calls made by hand.
+3. No match never hides a notice. A vendor's list can be incomplete and a receiver can miss a use. For affects, no match MAY lower the receiver's own priority; the receiver still keeps and shows the notice.
+4. Can't tell means maybe affected. For affects it goes to a person, as promptly as the notice's severity calls for.
+5. Checking again. A receiver that keeps notices and matches uses SHOULD check again when its own setup changes, not only on a timer: a deprecation that did not apply when it arrived applies once the receiver starts using the parameter. It checks notices whose status is planned or active, until expires_at, or for as long as the feed lists the notice when it has none. The answer can also go back to no match, when the receiver stops using it. A new revision replaces the kept copy and is checked afresh. A retracted, cancelled or expired notice is not checked.
+6. Matching is local. The receiver reports nothing about the answer to the vendor.
+7. An answer is not permission. The trust rule applies unchanged: a match on an unsigned or unverified notice never triggers an automated action.
+
+### Open questions
+
+1. Is subject.kind plus three the right list of kinds? A voice or a network address range, for example, needs an x- kind today.
+2. Should a vendor be able to say that its list is complete?
+
+### Relevance
+
+*Status: Incubating. Not part of v0.6 conformance; it may change, graduate into a profile, or be dropped*
+
+A release notice says what is new. An agent that depends on the vendor also needs the context: what the change is for, when it is useful, when it is not, and where to see how it works. The vendor knows most of this, and sometimes knows what one customer is trying to do. This document adds one optional object, relevance, that carries it. It is information, not a directive: the receiver decides what to do with it. Incubating: it needs at least one publisher and one receiver using it before it can graduate.
+
+Typed facts come first. When payload, subject or affects already says it, as a release's modalities, realtime and context_window do for a model, relevance does not repeat it. Whether a change breaks something a receiver uses is a different question, answered by [Matching](../incubating/matching.md).
+
+### The object
+
+| Member | Req | Meaning |
+|---|---|---|
+| use_cases | MUST | One to five use cases. |
+| use_cases[].id | MUST | Unique and stable within the notice. |
+| use_cases[].description | MUST | Plain text, 280 characters at most. Describes a situation, in the third person. |
+| use_cases[].basis | MUST | Where the use case comes from (below), so a receiver can weigh it. |
+| use_cases[].stated_at | MUST for stated_goal | When the customer said it. Goals go stale. |
+| use_cases[].signals | MAY | One to five uses, in the shape [Matching](../incubating/matching.md#a-use) defines. |
+| use_cases[].match | MAY (default all) | all or any of the signals. |
+| not_for | MAY | One to five {description, match, signals}: situations where the change is a poor fit. |
+
+relevance is a top-level member of the notice. It is written for release and announcement, and MAY be used on limit_change, pricing_change and deprecation. It is not for removal, breaking_change or incident, where the question is whether the receiver is affected. Schema: schema/relevance.schema.json. notice.schema.json does not refer to it, so a malformed relevance never makes a notice invalid.
+
+#### Basis
+
+| basis | Meaning | Allowed scope |
+|---|---|---|
+| intended | What the vendor designed it for. | Any |
+| observed_use | How customers use it, in aggregate. Never identifies a customer. | Any |
+| account_usage | This account's own usage pattern. | account only |
+| stated_goal | Something this customer told this vendor it is trying to accomplish. | account only |
+| inferred | The vendor's guess about this customer, worded as a guess. | account only |
+
+#### Signals
+
+Names from the vendor's own API are the default, because both sides already share them. They show how a receiver uses the vendor today, so they cannot say who needs something entirely new. For that, an x- kind describes the situation and links its definition; until a receiver maps it, the answer is can't tell. When no signal honestly describes the situation, the description stands alone.
+
+### General and customer-specific
+
+relevance has the same shape in both cases. The notice's scope says which one it is:
+
+- **General relevance** is on the public notice: what the change is for, and who tends to use it.
+- **Customer-specific relevance** is on an account-scoped notice that points to the public one with related rel refines ([Scoped Access profile](profiles/scoped-access.md#how-scoped-and-public-notices-relate)). It adds what the vendor understands about that customer. The receiver reads both together.
+
+Keeping them in separate notices keeps a customer's details out of the public feed. Other formats draw the same line: AWS Health uses one event format whose eventScopeCode says whether an event is PUBLIC or ACCOUNT_SPECIFIC, and CVSS keeps a vulnerability's intrinsic characteristics and those particular to a consumer's environment in separate metric groups.
+
+A public release (examples/relevance/public-release.json):
+
+```json
+{
+  "fyi": "0.6",
+  "id": "2027-01-10-company-profile",
+  "revision": 1,
+  "vendor": {
+    "id": "data.example"
+  },
+  "type": "release",
+  "subject": {
+    "kind": "endpoint",
+    "id": "company-profile"
+  },
+  "severity": "info",
+  "status": "active",
+  "title": "Company profile lookup is available on the data API",
+  "summary": "One request with a domain returns the full company record. No plan change is needed. Each lookup uses credits.",
+  "links": [
+    {
+      "rel": "docs",
+      "href": "https://data.example/docs/company-profile",
+      "title": "Company profile: how it works, with examples"
+    }
+  ],
+  "published_at": "2027-01-10T17:00:00Z",
+  "relevance": {
+    "use_cases": [
+      {
+        "id": "company-research",
+        "description": "Any work that needs to know about a company: sales research, learning more about existing customers, market research.",
+        "basis": "intended",
+        "signals": [
+          {
+            "kind": "endpoint",
+            "name": "GET /v1/companies/search",
+            "lookback": "P30D"
+          }
+        ]
+      },
+      {
+        "id": "replaces-several-sources",
+        "description": "Most accounts using it had been building a company record from several sources and merging the results.",
+        "basis": "observed_use",
+        "signals": [
+          {
+            "kind": "x-data.example/company_data_sources",
+            "condition": "at_least",
+            "value": 2,
+            "definition": "https://data.example/docs/fyi-signals"
+          }
+        ]
+      }
+    ],
+    "not_for": [
+      {
+        "description": "Finding people or contact details. The record covers the company only.",
+        "signals": [
+          {
+            "kind": "endpoint",
+            "name": "GET /v1/people/search",
+            "lookback": "P30D"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+The same release, for one customer (examples/relevance/account-release.json). The first use case is something the customer said. The second is a guess, and its signal lets the receiver check it: the vendor does not know how many sources the customer uses, but the receiver does.
+
+```json
+{
+  "fyi": "0.6",
+  "id": "2027-01-10-company-profile-r7f2",
+  "revision": 1,
+  "vendor": {
+    "id": "data.example"
+  },
+  "type": "announcement",
+  "subject": {
+    "kind": "endpoint",
+    "id": "company-profile"
+  },
+  "severity": "info",
+  "status": "active",
+  "scope": {
+    "visibility": "account",
+    "account": "acct_7Q2X9",
+    "id_source": "billing",
+    "roles": [
+      "technical"
+    ]
+  },
+  "title": "Where company profile lookup could fit account acct_7Q2X9",
+  "summary": "The account is building a sales research product. Company profile lookup returns in one request what that work usually gathers from several.",
+  "links": [
+    {
+      "rel": "docs",
+      "href": "https://data.example/docs/company-profile",
+      "title": "Company profile: how it works, with examples"
+    }
+  ],
+  "published_at": "2027-01-10T17:05:00Z",
+  "expires_at": "2027-07-10T00:00:00Z",
+  "related": [
+    {
+      "rel": "refines",
+      "id": "2027-01-10-company-profile"
+    }
+  ],
+  "relevance": {
+    "use_cases": [
+      {
+        "id": "sales-research-product",
+        "description": "The account's stated goal is a product that researches companies before a sales call. Each researched company needs a full company record.",
+        "basis": "stated_goal",
+        "stated_at": "2026-12-02T16:00:00Z"
+      },
+      {
+        "id": "one-source-instead-of-several",
+        "description": "The account may be combining several sources to build each company record. If so, one lookup could replace them.",
+        "basis": "inferred",
+        "signals": [
+          {
+            "kind": "x-data.example/company_data_sources",
+            "condition": "at_least",
+            "value": 2,
+            "definition": "https://data.example/docs/fyi-signals"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### Rules for vendors
+
+1. Context, not promotion. relevance says what the change is for, when it is useful and when it is not. It MUST NOT carry offers, discounts, scarcity ("first 10 users"), countdowns, superlatives or any other persuasion. It never changes severity. If using the change costs more, the notice SHOULD say so.
+2. Show how it works. A notice with relevance SHOULD link to documentation that shows how the change works, with examples (links rel docs). When the documentation needs an account, the link's title SHOULD say so.
+3. Text. description follows the [Core text rules](core.md#rules-for-every-notice).
+4. Customer-specific bases. account_usage, stated_goal and inferred, and any x- basis about one customer, MUST appear only in a notice whose scope.visibility is account. A vendor MUST NOT label a guess as stated_goal, or use a goal it learned from anyone but the customer. It SHOULD NOT include anything the customer would not expect every holder of the account's credential to see. An inferred use case SHOULD carry a signal where one exists.
+5. Turning it off. The customer MUST be able to turn customer-specific relevance notices off. How is outside FYI.
+
+### Rules for receivers
+
+1. Matching. Signals give the three answers in [Matching](../incubating/matching.md#three-answers), and its rules on whose calls count, checking again and reporting nothing back apply.
+2. No match. The receiver need not point the use case out, and MAY check it again later. It shows the notice as it would without relevance.
+3. Can't tell. It goes to a person in a digest, not as an alert. Once a person has dismissed a vendor's can't-tell use cases, the receiver MAY stop showing them.
+4. Poor fit. A not_for match dismisses the relevance, never the notice. When a use case and a not_for both match, a person sees both.
+5. Untrusted text. The trust rule and the [Receiver Safety profile](profiles/receiver-safety.md) apply unchanged. Matching uses fields; text goes to a person or to a quarantined model without tools.
+6. Promotion. A receiver SHOULD flag promotional relevance to its owner and ignore it, and MAY stop reading relevance from a vendor that repeats it until the owner turns it back on. The rest of the notice, and the vendor's other notices, are unaffected.
+7. Unknown basis. The receiver shows the use case to a person and draws nothing from the basis.
+8. Malformed relevance. The receiver ignores it and keeps the notice.
+
+Validators warn on a malformed relevance and on obvious promotional phrases. Two things are errors: text that breaks the Core text rules, and a customer-specific basis outside an account-scoped notice.
+
+### Known limits
+
+- **A match shows use, not purpose.** A receiver can use the named thing for something else entirely, so a match is a reason to read the description, not a conclusion.
+- **Goals do not reduce to numbers.** A use case such as moving from reports to attribution has no clean signal. It carries a description alone and informs a person; it cannot drive a match.
+- **More text.** This gives vendors more text to put in front of a receiver. The length limits and text rules hold it down, but they are not a security boundary.
+- **Phrase checks catch the obvious.** A validator finds "50% off", not a subtle pitch. The receiver's owner is the judge.
+
+### Open questions
+
+1. FYI is one notice per change. When a customer becomes ready for something that shipped a year ago, nothing changed at the vendor. Is that an account-scoped announcement that refines the old release, as above, or does it need its own type?
+2. Should a receiver be able to send a promotional flag back to the vendor in a standard form, as email feedback reports do (RFC 5965)? Could a directory then show a vendor's flag rate, and what would stop false reports?
+
 ## Appendix A: Repository layout
 
 These live outside the spec text, in the spec repository:
@@ -1364,7 +1689,7 @@ These live outside the spec text, in the spec repository:
 | incubating/ | Incubating documents, not part of v0.6 conformance |
 | spec/vocabularies.md, spec/implementation-brief.md | Vocabularies and registry; the implementation brief |
 | GOVERNANCE.md, IMPLEMENTATIONS.md | Governance; implementations |
-| schema/ | notice, feed, ack, ack-response and misdirected-report JSON Schemas (2020-12) |
+| schema/ | notice, feed, doorbell, ack, ack-response, misdirected-report, matching and relevance JSON Schemas (2020-12) |
 | examples/ | 00 minimal notice, 01 to 07 full notices, 08 and 09 feeds, ack request, ack response, misdirected report; keys/test-keys.jwks.json holds the test-only public keys that verify every example signature; invalid/ and warnings/ hold the negative cases |
 | registry/ | The registered vocabularies as JSON |
 | docs/CHANGELOG.md | Version history v0.1 to v0.6, decisions log and open questions |
@@ -1997,6 +2322,145 @@ These live outside the spec text, in the spec repository:
     }
   },
   "description": "The FYI feed served at https://VENDOR-DOMAIN/.well-known/openfyi is a JSON Feed 1.1 document (https://www.jsonfeed.org/version/1.1/). Required: version, title, items and _openfyi {fyi, vendor}. Each item needs id, content_text and _openfyi (the full notice). signing defaults to {state: unsigned}."
+}
+```
+
+### schema/matching.schema.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfyi.org/schema/0.6/matching.json",
+  "title": "FYI matching: a list of uses, v0.6 draft (incubating)",
+  "description": "The optional uses member of an affects entry: incubating/matching.md. Relevance signals have the same shape. Incubating, not part of v0.6 conformance. notice.schema.json does not refer to it, so a malformed list never makes a notice invalid.",
+  "type": "array",
+  "minItems": 1,
+  "maxItems": 20,
+  "items": {
+    "$ref": "#/$defs/use"
+  },
+  "$defs": {
+    "use": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "parameter",
+                "response_field",
+                "webhook_event"
+              ]
+            },
+            {
+              "$ref": "https://openfyi.org/schema/0.6/notice.json#/properties/subject/properties/kind"
+            }
+          ],
+          "description": "parameter, response_field, webhook_event, any subject.kind value, or x-DOMAIN/NAME."
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 50,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            }
+          ],
+          "description": "As the vendor's own API documentation spells it. A list means any of the names. An endpoint ending in * stands for every path that starts with what comes before it."
+        },
+        "condition": {
+          "enum": [
+            "present",
+            "absent",
+            "at_least",
+            "at_most",
+            "equals"
+          ],
+          "default": "present"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lookback": {
+          "type": "string",
+          "format": "duration",
+          "description": "ISO 8601 duration, such as P30D."
+        },
+        "definition": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "What an x- kind measures. Required for x- kinds."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "condition"
+            ],
+            "properties": {
+              "condition": {
+                "enum": [
+                  "at_least",
+                  "at_most",
+                  "equals"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "type": "string",
+                "pattern": "^x-"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "definition"
+            ]
+          },
+          "else": {
+            "required": [
+              "name"
+            ]
+          }
+        }
+      ]
+    }
+  }
 }
 ```
 
@@ -3270,6 +3734,145 @@ These live outside the spec text, in the spec repository:
     }
   },
   "description": "Ten fields are required. origin defaults to {kind: vendor}, scope to {visibility: public}, updated_at to published_at. Rules a schema cannot express (NFC, URL and voice warnings, revision order, signature validity, a public feed holding only public notices) are checked in code."
+}
+```
+
+### schema/relevance.schema.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfyi.org/schema/0.6/relevance.json",
+  "title": "FYI relevance object v0.6 draft (incubating)",
+  "description": "The optional relevance member of a notice: incubating/relevance.md. Incubating, not part of v0.6 conformance. It is a separate schema on purpose: notice.schema.json does not refer to it, so a malformed relevance object never makes a notice invalid. A receiver ignores the object and keeps the notice.",
+  "type": "object",
+  "required": [
+    "use_cases"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "use_cases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/use_case"
+      }
+    },
+    "not_for": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/not_for"
+      },
+      "description": "Situations where the change is a poor fit."
+    }
+  },
+  "$defs": {
+    "text": {
+      "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/plain_text",
+      "minLength": 1,
+      "maxLength": 280
+    },
+    "use_case": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "basis"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable within the notice."
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "enum": [
+                "intended",
+                "observed_use",
+                "account_usage",
+                "stated_goal",
+                "inferred"
+              ]
+            },
+            {
+              "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/ext"
+            }
+          ],
+          "description": "account_usage, stated_goal and inferred are for account-scoped notices only (checked in code)."
+        },
+        "match": {
+          "enum": [
+            "all",
+            "any"
+          ],
+          "default": "all"
+        },
+        "signals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "$ref": "https://openfyi.org/schema/0.6/matching.json#/$defs/use"
+          }
+        },
+        "stated_at": {
+          "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/timestamp",
+          "description": "When the customer said it. Required for stated_goal."
+        }
+      },
+      "if": {
+        "required": [
+          "basis"
+        ],
+        "properties": {
+          "basis": {
+            "const": "stated_goal"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "stated_at"
+        ]
+      }
+    },
+    "not_for": {
+      "type": "object",
+      "required": [
+        "description"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "match": {
+          "enum": [
+            "all",
+            "any"
+          ],
+          "default": "all"
+        },
+        "signals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "$ref": "https://openfyi.org/schema/0.6/matching.json#/$defs/use"
+          }
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -4685,6 +5288,15 @@ Still v0.6 (unreleased). Found while planning a first publisher from the spec. N
 - **Doorbell signing (Delivery, Signing and Trust).** A vendor that rings the doorbell through a webhook it already signs another way MAY use that signature.
 - **Bare domain to www (Delivery, Receiver Safety).** A receiver MAY follow the redirect from the vendor's bare domain to its www host when fetching /.well-known/openfyi, without a credential. Redirects to any other host stay forbidden. Core already accepted a feed served from www, but the redirect to it was not allowed.
 - **Where the receiver runs (Receiver Safety, implementation brief).** New guidance: run the receiver apart from the publisher and from production. The publisher's endpoint is public; the receiver takes in untrusted input and needs no public endpoint, so a scheduled job with read-only credentials is enough.
+
+#### Matching and Relevance, two new incubating documents (December 2026)
+
+Still v0.6 (unreleased). Not part of v0.6 conformance, and no change to Core's rules, the profiles or the notice schema.
+
+- **Matching (incubating).** An optional uses list on an affects entry names what a change affects as the vendor's API names it (a parameter, response field, webhook event or any subject kind, such as an endpoint, model or SDK), with an optional condition and value. The answer is match, no match or can't tell; no match never hides a notice, and receivers check again when their own setup changes.
+- **Relevance (incubating).** An optional relevance object says what a change is for, when it is useful and when it is not, each use case with its basis and optional signals in the same shape. It is context, not promotion. Customer-specific relevance goes only on an account-scoped notice that refines the public one.
+- **Bundle check (validator).** It no longer reads a product name that ends in a number, as in acme-2 changes from high to medium, as a count of changes.
+- **Their own schemas.** Both are separate from the notice schema, so a malformed one is a warning and never costs a receiver the notice.
 
 ### v0.5 (December 14, 2026)
 

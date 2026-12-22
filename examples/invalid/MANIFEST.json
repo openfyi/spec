@@ -338,5 +338,15 @@
     "kind": "notice",
     "reason": "plain text has no zero-width characters",
     "expect": "/title"
+  },
+  "relevance-customer-goal-in-public-notice.json": {
+    "kind": "notice",
+    "reason": "account_usage, stated_goal and inferred MUST appear only in an account-scoped notice",
+    "expect": "semantic/relevance-private-basis"
+  },
+  "relevance-text-addresses-agent.json": {
+    "kind": "notice",
+    "reason": "relevance text follows the Core text rules: it never addresses an agent",
+    "expect": "/relevance/use_cases/0/description"
   }
 }

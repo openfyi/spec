@@ -31,6 +31,9 @@ Every JSON file in this folder is a test vector: `npm test` validates all of the
 | `delivery/pointer-hosted.json` | Case 2: a pointer naming the hosted feed, for a vendor that cannot run a primary. |
 | `delivery/dns-txt-hosted.txt` | The case 2 DNS TXT record of a DNS-only vendor (`feed=`), pinning the key. |
 | `delivery/dns-only-hosted-feed.json` | Case 2: the hosted feed on the status platform (`role: "hosted"`), public notices only, whose key set is there too (`keys`) and trusted only through the `keys=` pin. |
+| `matching/deprecation-parameter.json` | Incubating: a deprecation whose `affects[].uses` names the endpoint, parameter and values it concerns. |
+| `relevance/public-release.json` | Incubating: a public release with general `relevance`: use cases and `not_for`, with signals. |
+| `relevance/account-release.json` | Incubating: the same release for one customer, an account-scoped announcement that `refines` it, with a stated goal and an inferred use case. |
 | `receiver/` | The receiver policy and criticality map (YAML), verbatim from the spec. Not validated. |
 | `invalid/` | Documents a validator must **reject** (errors), each with its reason in `MANIFEST.json`. |
 | `warnings/` | Documents that are **valid** but must produce one specific warning (v0.6 SHOULDs), each in its own `MANIFEST.json`. They exit 0, and fail under `--strict`. |

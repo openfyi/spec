@@ -1,0 +1,66 @@
+{
+  "fyi": "0.6",
+  "id": "2027-01-10-company-profile",
+  "revision": 1,
+  "vendor": {
+    "id": "data.example"
+  },
+  "type": "release",
+  "subject": {
+    "kind": "endpoint",
+    "id": "company-profile"
+  },
+  "severity": "info",
+  "status": "active",
+  "title": "Company profile lookup is available on the data API",
+  "summary": "One request with a domain returns the full company record. No plan change is needed. Each lookup uses credits.",
+  "links": [
+    {
+      "rel": "docs",
+      "href": "https://data.example/docs/company-profile",
+      "title": "Company profile: how it works, with examples"
+    }
+  ],
+  "published_at": "2027-01-10T17:00:00Z",
+  "relevance": {
+    "use_cases": [
+      {
+        "id": "company-research",
+        "description": "Any work that needs to know about a company: sales research, learning more about existing customers, market research.",
+        "basis": "intended",
+        "signals": [
+          {
+            "kind": "endpoint",
+            "name": "GET /v1/companies/search",
+            "lookback": "P30D"
+          }
+        ]
+      },
+      {
+        "id": "replaces-several-sources",
+        "description": "Most accounts using it had been building a company record from several sources and merging the results.",
+        "basis": "observed_use",
+        "signals": [
+          {
+            "kind": "x-data.example/company_data_sources",
+            "condition": "at_least",
+            "value": 2,
+            "definition": "https://data.example/docs/fyi-signals"
+          }
+        ]
+      }
+    ],
+    "not_for": [
+      {
+        "description": "Finding people or contact details. The record covers the company only.",
+        "signals": [
+          {
+            "kind": "endpoint",
+            "name": "GET /v1/people/search",
+            "lookback": "P30D"
+          }
+        ]
+      }
+    ]
+  }
+}

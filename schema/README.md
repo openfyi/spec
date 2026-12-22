@@ -1,6 +1,6 @@
 # Schemas
 
-JSON Schema (draft 2020-12) for the FYI v0.6 draft. Ids are under `https://openfyi.org/schema/0.6/`. All six files are copied **verbatim** from the v0.6 release; nothing here is derived or patched.
+JSON Schema (draft 2020-12) for the FYI v0.6 draft. Ids are under `https://openfyi.org/schema/0.6/`. The first six files are copied **verbatim** from the v0.6 release; nothing in them is derived or patched. `matching.schema.json` and `relevance.schema.json` were added later, for incubating documents.
 
 | File | `$id` | Validates |
 |---|---|---|
@@ -10,6 +10,8 @@ JSON Schema (draft 2020-12) for the FYI v0.6 draft. Ids are under `https://openf
 | `ack.schema.json` | `…/ack.json` | An ack message POSTed to a notice's `ack_request.endpoint` (closed; `deferred` needs `until`). [incubating Ack and Proof](../incubating/ack-and-proof.md). |
 | `ack-response.schema.json` | `…/ack-response.json` | The vendor's reply: observations and a receipt signed in the `receipt` member (open). |
 | `misdirected-report.schema.json` | `…/misdirected-report.json` | The one shape for reporting a misdirected notice (closed; no `status`). |
+| `matching.schema.json` | `…/matching.json` | The optional `uses` list of an `affects` entry (open), and the shape of a relevance signal. Kept apart from the notice schema for the same reason. [incubating Matching](../incubating/matching.md). |
+| `relevance.schema.json` | `…/relevance.json` | The optional `relevance` member of a notice (open). Kept apart from the notice schema, so a malformed one never makes a notice invalid. [incubating Relevance](../incubating/relevance.md). |
 
 ## What the schemas cannot say
 

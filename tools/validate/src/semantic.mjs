@@ -1,5 +1,5 @@
 // Checks that JSON Schema cannot express. Errors make a document invalid; warnings do not (unless --strict).
-import { lintText, freeTextFields, hasUrl } from './lint.mjs';
+import { lintText, freeTextFields, hasUrl, PROMO_RE } from './lint.mjs';
 
 const DAY = 86400000;
 const t = (s) => (typeof s === 'string' ? Date.parse(s) : NaN);
@@ -23,7 +23,45 @@ function* dateOnly(o, p) {
   else if (typeof o === 'string' && DATE_ONLY.test(o)) yield p;
 }
 
-export function checkNotice(n, { lint = true, base = '', depth = 0 } = {}) {
+// Incubating Matching (incubating/matching.md): what the schema cannot say about a list of uses. Always warnings.
+function checkUses(uses, match, p) {
+  const out = [];
+  if (!Array.isArray(uses)) return out;
+  const beside = (u) => u && ['endpoint', 'model', 'webhook_event'].includes(u.kind) && u.condition !== 'absent';
+  uses.forEach((u, i) => {
+    if (!u || typeof u !== 'object') return;
+    if (['parameter', 'response_field'].includes(u.kind) && u.condition === 'absent' && (match === 'any' || !uses.some(beside)))
+      out.push(err(p + '/' + i, 'warn/matching-absent', 'absent on a ' + u.kind + ' matches almost every receiver on its own: it MUST have an endpoint, model or webhook_event beside it, with match all'));
+    if (u.kind === 'endpoint') for (const name of [u.name].flat()) if (typeof name === 'string' && name.slice(0, -1).includes('*'))
+      out.push(err(p + '/' + i + '/name', 'warn/matching-shape', 'only a * at the end of an endpoint has a meaning (every path that starts with what comes before it)'));
+  });
+  return out;
+}
+
+// Incubating Relevance (incubating/relevance.md). shape(relevance) returns schema problems. They are warnings: relevance is
+// outside v0.6 conformance, so a malformed one is ignored and the notice stands. Showing one customer's details to others is an error.
+const PRIVATE_BASIS = ['account_usage', 'stated_goal', 'inferred'];
+function checkRelevance(n, base, shape, lint) {
+  const errors = []; const warnings = [];
+  const p = base + '/relevance';
+  if (shape) for (const e of shape(n.relevance)) warnings.push(err(p + e.path, 'warn/relevance-shape', e.message + ' (relevance is incubating: the notice itself is still valid)'));
+  const cases = n.relevance && Array.isArray(n.relevance.use_cases) ? n.relevance.use_cases : [];
+  if (lint) for (const [ptr, text] of freeTextFields(n)) if (ptr.startsWith('/relevance/') && PROMO_RE.test(text)) warnings.push(err(base + ptr, 'warn/relevance-promotional', 'relevance is context, not promotion: this reads like an offer, scarcity or hype'));
+  for (const k of ['use_cases', 'not_for']) (n.relevance && Array.isArray(n.relevance[k]) ? n.relevance[k] : []).forEach((u, i) => { if (u) warnings.push(...checkUses(u.signals, u.match, p + '/' + k + '/' + i + '/signals')); });
+  const ids = new Set();
+  cases.forEach((u, i) => {
+    if (!u || typeof u !== 'object') return;
+    if (PRIVATE_BASIS.includes(u.basis) && !(n.scope && n.scope.visibility === 'account'))
+      errors.push(err(p + '/use_cases/' + i + '/basis', 'semantic/relevance-private-basis', 'basis ' + u.basis + ' is about one customer: it MUST appear only in a notice with scope.visibility account'));
+    if (typeof u.id === 'string') {
+      if (ids.has(u.id)) warnings.push(err(p + '/use_cases/' + i + '/id', 'warn/relevance-duplicate-id', 'use case id ' + u.id + ' is repeated; ids are unique within the notice'));
+      ids.add(u.id);
+    }
+  });
+  return { errors, warnings };
+}
+
+export function checkNotice(n, { lint = true, base = '', depth = 0, relevanceShape, matchingShape } = {}) {
   const errors = [];
   const warnings = [];
   if (!n || typeof n !== 'object') return { errors, warnings };
@@ -71,10 +109,20 @@ export function checkNotice(n, { lint = true, base = '', depth = 0 } = {}) {
   if (n.upstream && typeof n.upstream === 'object') {
     if (!n.upstream.signature) warnings.push(err(base + '/upstream', 'warn/upstream-unsigned', 'the embedded upstream notice carries no signature, so it cannot be verified on its own'));
     if (depth < 3) {
-      const r = checkNotice(n.upstream, { lint, base: base + '/upstream', depth: depth + 1 });
+      const r = checkNotice(n.upstream, { lint, base: base + '/upstream', depth: depth + 1, relevanceShape, matchingShape });
       errors.push(...r.errors); warnings.push(...r.warnings.filter((w) => w.rule !== 'warn/unsigned'));
     }
   }
+
+  if (n.relevance !== undefined) { const r = checkRelevance(n, base, relevanceShape, lint); errors.push(...r.errors); warnings.push(...r.warnings); }
+
+  // incubating Matching (incubating/matching.md): affects[].uses, also outside v0.6 conformance, so also warnings
+  if (matchingShape && Array.isArray(n.affects)) n.affects.forEach((a, i) => {
+    if (!a || a.uses === undefined) return;
+    for (const e of matchingShape(a.uses)) warnings.push(err(base + '/affects/' + i + '/uses' + e.path, 'warn/matching-shape', e.message + ' (matching is incubating: the notice itself is still valid)'));
+    warnings.push(...checkUses(a.uses, a.match, base + '/affects/' + i + '/uses'));
+    if (a.match !== undefined && !['all', 'any'].includes(a.match)) warnings.push(err(base + '/affects/' + i + '/match', 'warn/matching-shape', 'match is all or any'));
+  });
 
   // ---- warnings: SHOULDs and discipline
   if (!n.signature) warnings.push(err(base, 'warn/unsigned', 'notice is unsigned (valid at L0); receivers will label it with a trust warning'));
@@ -123,8 +171,8 @@ export function checkNotice(n, { lint = true, base = '', depth = 0 } = {}) {
     const v = n[k]; if (typeof v !== 'string') continue;
     const bullets = (v.match(/[\u2022\u25AA\u25E6\u2023\u2043]/g) || []).length;
     const numbered = (v.match(/(?:^|\s)\(?([1-9])[.)]\s+\S/g) || []).length;
-    const N = '(?:[2-9]|[1-9][0-9]+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|several|multiple|various|many|a few)';
-    const phrase = new RegExp('\\b(?:and|plus) ' + N + ' (?:other|more|further|additional)\\b|\\b' + N + ' (?:changes|updates|fixes|improvements|new features|announcements|items)\\b|\\b(?:release notes|this (?:release|update|email|newsletter|digest) (?:includes|contains|covers|brings))\\b', 'i');
+    const N = '(?<![\\w.-])(?:[2-9]|[1-9][0-9]+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|several|multiple|various|many|a few)';
+    const phrase = new RegExp('\\b(?:and|plus) ' + N + ' (?:other|more|further|additional)\\b|\\b' + N + ' (?:changes(?! (?:from|how|its)\\b)|updates|fixes|improvements|new features|announcements|items)\\b|\\b(?:release notes|this (?:release|update|email|newsletter|digest) (?:includes|contains|covers|brings))\\b', 'i');
     if (bullets >= 2 || numbered >= 2 || phrase.test(v))
       warnings.push(err(base + '/' + k, 'warn/bundle', k + ' reads like several changes in one notice; publish one notice per change and link siblings with related rel same_source'));
   }

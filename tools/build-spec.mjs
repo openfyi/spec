@@ -36,6 +36,8 @@ export const INCUBATING = [
   ['incubating/ack-and-proof.md'],
   ['incubating/relays-and-aggregators.md'],
   ['incubating/commerce.md'],
+  ['incubating/matching.md'],
+  ['incubating/relevance.md'],
 ];
 
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -78,7 +80,7 @@ export function relink(text, fromRel, toRel, map = (p) => p) {
 }
 
 const shift = (body) => { let inCode = false; return body.map((l) => { if (l.startsWith(FENCE)) inCode = !inCode; return !inCode && /^#{1,5} /.test(l) ? '#' + l : l; }); };
-const listJson = (dir) => { const out = []; const walk = (d) => { for (const n of fs.readdirSync(path.join(ROOT, d)).sort()) { const p = d + '/' + n; if (fs.statSync(path.join(ROOT, p)).isDirectory()) { if (n !== 'invalid' && n !== 'warnings' && n !== 'derived' && n !== 'delivery' && n !== 'receiver') walk(p); } else if (n.endsWith('.json') && n !== 'MANIFEST.json') out.push(p); } }; walk(dir); return out; };
+const listJson = (dir) => { const out = []; const walk = (d) => { for (const n of fs.readdirSync(path.join(ROOT, d)).sort()) { const p = d + '/' + n; if (fs.statSync(path.join(ROOT, p)).isDirectory()) { if (n !== 'invalid' && n !== 'warnings' && n !== 'derived' && n !== 'delivery' && n !== 'receiver' && n !== 'relevance' && n !== 'matching') walk(p); } else if (n.endsWith('.json') && n !== 'MANIFEST.json') out.push(p); } }; walk(dir); return out; };
 
 export function buildCombined() {
   const OUT = 'spec/fyi-v' + VERSION + '.md';
@@ -91,7 +93,7 @@ export function buildCombined() {
     'This is the whole spec on one page, generated from the split files in the spec repository by tools/build-spec.mjs; edit those, not this page. FYI (For Your Integrations) is a small, typed JSON format for vendor change notices, written for the integrations and agents that depend on a vendor and for the people who run them. Core comes first and is all a vendor needs to publish; everything else is an optional profile with a status label.', '',
     '## Contents', '',
     ...docs.map((d) => '- ' + d.title + ' (' + label(d) + ')'),
-    '- Incubating (not part of v0.6 conformance): Ack and Proof; Relays, Aggregators and Observers; Commerce', '',
+    '- Incubating (not part of v0.6 conformance): Ack and Proof; Relays, Aggregators and Observers; Commerce; Matching; Relevance', '',
     '- Appendices: repository layout, schemas, examples, changelog and decisions log, rationale', '');
   for (const d of docs) {
     parts.push('## ' + d.title, '', '*Status: ' + d.status + '*', '', relink(shift(d.body).join('\n'), d.rel, OUT), '');
@@ -109,7 +111,7 @@ export function buildCombined() {
     '| incubating/ | Incubating documents, not part of v0.6 conformance |',
     '| spec/vocabularies.md, spec/implementation-brief.md | Vocabularies and registry; the implementation brief |',
     '| GOVERNANCE.md, IMPLEMENTATIONS.md | Governance; implementations |',
-    '| schema/ | notice, feed, ack, ack-response and misdirected-report JSON Schemas (2020-12) |',
+    '| schema/ | notice, feed, doorbell, ack, ack-response, misdirected-report, matching and relevance JSON Schemas (2020-12) |',
     '| examples/ | 00 minimal notice, 01 to 07 full notices, 08 and 09 feeds, ack request, ack response, misdirected report; keys/test-keys.jwks.json holds the test-only public keys that verify every example signature; invalid/ and warnings/ hold the negative cases |',
     '| registry/ | The registered vocabularies as JSON |',
     '| docs/CHANGELOG.md | Version history v0.1 to v' + VERSION + ', decisions log and open questions |',

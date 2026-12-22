@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfyi.org/schema/0.6/relevance.json",
+  "title": "FYI relevance object v0.6 draft (incubating)",
+  "description": "The optional relevance member of a notice: incubating/relevance.md. Incubating, not part of v0.6 conformance. It is a separate schema on purpose: notice.schema.json does not refer to it, so a malformed relevance object never makes a notice invalid. A receiver ignores the object and keeps the notice.",
+  "type": "object",
+  "required": [
+    "use_cases"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "use_cases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/use_case"
+      }
+    },
+    "not_for": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/not_for"
+      },
+      "description": "Situations where the change is a poor fit."
+    }
+  },
+  "$defs": {
+    "text": {
+      "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/plain_text",
+      "minLength": 1,
+      "maxLength": 280
+    },
+    "use_case": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "basis"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable within the notice."
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "enum": [
+                "intended",
+                "observed_use",
+                "account_usage",
+                "stated_goal",
+                "inferred"
+              ]
+            },
+            {
+              "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/ext"
+            }
+          ],
+          "description": "account_usage, stated_goal and inferred are for account-scoped notices only (checked in code)."
+        },
+        "match": {
+          "enum": [
+            "all",
+            "any"
+          ],
+          "default": "all"
+        },
+        "signals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "$ref": "https://openfyi.org/schema/0.6/matching.json#/$defs/use"
+          }
+        },
+        "stated_at": {
+          "$ref": "https://openfyi.org/schema/0.6/notice.json#/$defs/timestamp",
+          "description": "When the customer said it. Required for stated_goal."
+        }
+      },
+      "if": {
+        "required": [
+          "basis"
+        ],
+        "properties": {
+          "basis": {
+            "const": "stated_goal"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "stated_at"
+        ]
+      }
+    },
+    "not_for": {
+      "type": "object",
+      "required": [
+        "description"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "match": {
+          "enum": [
+            "all",
+            "any"
+          ],
+          "default": "all"
+        },
+        "signals": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "$ref": "https://openfyi.org/schema/0.6/matching.json#/$defs/use"
+          }
+        }
+      }
+    }
+  }
+}

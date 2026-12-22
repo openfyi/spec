@@ -1,0 +1,47 @@
+{
+  "fyi": "0.6",
+  "id": "2027-02-01-export-format-csv-large",
+  "revision": 1,
+  "vendor": {
+    "id": "data.example"
+  },
+  "type": "deprecation",
+  "subject": {
+    "kind": "endpoint",
+    "id": "exports"
+  },
+  "severity": "low",
+  "status": "planned",
+  "title": "CSV exports above 100,000 rows are deprecated",
+  "summary": "CSV exports with a row limit above 100,000 are deprecated. Smaller CSV exports and all Parquet exports are unchanged. No removal date is set.",
+  "published_at": "2027-02-01T17:00:00Z",
+  "effective_at": "2027-03-01T00:00:00Z",
+  "affects": [
+    {
+      "api": "data API",
+      "match": "all",
+      "uses": [
+        {
+          "kind": "endpoint",
+          "name": "POST /v1/exports"
+        },
+        {
+          "kind": "parameter",
+          "name": "format",
+          "condition": "equals",
+          "value": "csv"
+        },
+        {
+          "kind": "parameter",
+          "name": "row_limit",
+          "condition": "at_least",
+          "value": 100001
+        }
+      ]
+    }
+  ],
+  "payload": {
+    "replacement": "format parquet",
+    "behavior_after": "Unchanged until a removal is announced in its own notice."
+  }
+}
