@@ -114,10 +114,12 @@ test('bundle check: a product name ending in a number is not a count of changes'
 
 test('promotional phrases in relevance are a warning; plain context is not, and other notice text is not checked', () => {
   const say = (s) => { const d = pub(); d.relevance.use_cases[0].description = s; return validateDocument(d); };
-  for (const s of ['The first 10 users get it free.', 'A limited-time upgrade.', 'Companies can save 20% off the list price.', 'Act now.', 'The best-in-class lookup.', 'Only 3 spots remain.']) {
+  for (const s of ['The first 10 users get it free.', 'A limited-time upgrade.', 'Companies can save 20% off the list price.', 'Act now.', 'The best-in-class lookup.', 'Only 3 spots remain.',
+    'Upgrade to batch processing by Friday and save 30%.', 'The most powerful company data API on the market.', 'This account is falling behind companies like it that already switched.', 'Perfect for every team that wants to grow faster.', 'Turned on, it helps an account get the most out of its plan.']) {
     const r = say(s); assert.deepEqual(r.errors, [], s); assert.ok(rules(r.warnings).includes('warn/relevance-promotional'), s);
   }
-  for (const s of ['Work that calculates discounts for volume orders.', 'Useful when the first 10 rows of a file are enough.', 'Jobs with a time limit under a minute.', 'Accounts whose traffic is 20% official records.']) assert.deepEqual(say(s).warnings, [], s);
+  for (const s of ['Work that calculates discounts for volume orders.', 'Useful when the first 10 rows of a file are enough.', 'Jobs with a time limit under a minute.', 'Accounts whose traffic is 20% official records.', 'Workloads that send long documents and do not need an answer the same day, such as overnight contract review.',
+    'Jobs that save 30 rows at a time.', 'Accounts that upgrade SDKs by hand.', 'Most accounts using it had been building a company record from several sources and merging the results.']) assert.deepEqual(say(s).warnings, [], s);
   const d = pub(); d.relevance.not_for[0].description = 'Hurry.'; assert.ok(rules(validateDocument(d).warnings).includes('warn/relevance-promotional'));
   const e = pub(); e.summary = 'The first 10 users get it free.'; assert.deepEqual(validateDocument(e).warnings, []);
 });

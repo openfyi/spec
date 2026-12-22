@@ -42,7 +42,7 @@ export function lintText(text, opts = {}) {
 }
 
 // Incubating Relevance: context, not promotion. Obvious offers, scarcity and hype only; a tripwire, and always a warning.
-export const PROMO_RE = /\b(first \d+ (users?|customers?|accounts?|teams?|sign-?ups?)|limited[- ]time|act now|act fast|hurry|last chance|today only|(don['\u2019]t|do not) miss|while (supplies|it|they) lasts?|only \d+ (left|spots?|seats?)|promo(tional)? code|special offer|game[- ]chang(er|ing)|revolutionary|world[- ]class|best[- ]in[- ]class|industry[- ]leading|unmatched|unrivall?ed)\b|\d+\s?% off\b/i;
+export const PROMO_RE = /\b(first \d+ (users?|customers?|accounts?|teams?|sign-?ups?)|limited[- ]time|act now|act fast|hurry|last chance|today only|(don['\u2019]t|do not) miss|while (supplies|it|they) lasts?|only \d+ (left|spots?|seats?)|promo(tional)? code|special offer|game[- ]chang(er|ing)|revolutionary|world[- ]class|best[- ]in[- ]class|industry[- ]leading|unmatched|unrivall?ed|most (powerful|advanced)|on the market|falling behind|get the most (out of|from)|perfect for every(one)?|upgrade (now|today|by))\b|\d+\s?% off\b|\bsave (up to )?\d+\s?%/i;
 
 const isEnglish = (tag) => !tag || /^en(-|$)/i.test(tag);
 

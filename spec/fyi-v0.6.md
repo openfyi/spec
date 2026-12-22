@@ -1466,7 +1466,7 @@ A receiver compares each use with its own setup, and the answer is one of three:
 
 A release notice says what is new. An agent that depends on the vendor also needs the context: what the change is for, when it is useful, when it is not, and where to see how it works. The vendor knows most of this, and sometimes knows what one customer is trying to do. This document adds one optional object, relevance, that carries it. It is information, not a directive: the receiver decides what to do with it. Incubating: it needs at least one publisher and one receiver using it before it can graduate.
 
-relevance is optional: a notice without it is complete, and publishing plain release notes is a full use of FYI. It also carries what release notes often leave out: when a change is useful, when it is not, and how a receiver can tell. Vendors should understand what it makes possible before deciding to leave it out.
+relevance is optional: a notice without it is complete, and publishing plain release notes is a full use of FYI. It also carries what release notes often leave out: when a change is useful, when it is not, and how a receiver can tell. Vendors should understand what it makes possible before deciding to leave it out. [Writing relevance](../docs/WRITING_RELEVANCE.md) shows how, with examples of what to say and what not to.
 
 Typed facts come first. When payload, subject or affects already says it, as a release's modalities, realtime and context_window do for a model, relevance does not repeat it. Whether a change breaks something a receiver uses is a different question, answered by [Matching](../incubating/matching.md).
 
@@ -5297,6 +5297,7 @@ Still v0.6 (unreleased). Not part of v0.6 conformance, and no change to Core's r
 
 - **Matching (incubating).** An optional uses list on an affects entry names what a change affects as the vendor's API names it (a parameter, response field, webhook event or any subject kind, such as an endpoint, model or SDK), with an optional condition and value. The answer is match, no match or can't tell; no match never hides a notice, and receivers check again when their own setup changes.
 - **Relevance (incubating).** An optional relevance object says what a change is for, when it is useful and when it is not, each use case with its basis and optional signals in the same shape. It is context, not promotion. Customer-specific relevance goes only on an account-scoped notice that refines the public one.
+- **Writing guide.** docs/WRITING_RELEVANCE.md shows what to say in relevance and what not to. The validator warns on more promotional phrases, such as save 30% and most powerful.
 - **Bundle check (validator).** It no longer reads a product name that ends in a number, as in acme-2 changes from high to medium, as a count of changes.
 - **Their own schemas.** Both are separate from the notice schema, so a malformed one is a warning and never costs a receiver the notice.
 
