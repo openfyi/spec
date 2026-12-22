@@ -1466,6 +1466,8 @@ A receiver compares each use with its own setup, and the answer is one of three:
 
 A release notice says what is new. An agent that depends on the vendor also needs the context: what the change is for, when it is useful, when it is not, and where to see how it works. The vendor knows most of this, and sometimes knows what one customer is trying to do. This document adds one optional object, relevance, that carries it. It is information, not a directive: the receiver decides what to do with it. Incubating: it needs at least one publisher and one receiver using it before it can graduate.
 
+relevance is optional: a notice without it is complete, and publishing plain release notes is a full use of FYI. It also carries what release notes often leave out: when a change is useful, when it is not, and how a receiver can tell. Vendors should understand what it makes possible before deciding to leave it out.
+
 Typed facts come first. When payload, subject or affects already says it, as a release's modalities, realtime and context_window do for a model, relevance does not repeat it. Whether a change breaks something a receiver uses is a different question, answered by [Matching](../incubating/matching.md).
 
 ### The object
