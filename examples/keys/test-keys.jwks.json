@@ -6,7 +6,7 @@
       "crv": "Ed25519",
       "x": "k-c9kCBBhbKmHv26IYYX9VTuRSeLaFzqG0aXJ590BNQ",
       "kid": "2026-10",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     },
     {
@@ -14,7 +14,7 @@
       "crv": "Ed25519",
       "x": "jeqMX2aHICVM1qgxpBtC1mLHjRmWG_YjXej5oiSkn1A",
       "kid": "2026-11",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     },
     {
@@ -22,7 +22,7 @@
       "crv": "Ed25519",
       "x": "MmhyH2DaP629CXnqE9lsG210j7ELNJayUSHB0WjWZsI",
       "kid": "2026-12",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     },
     {
@@ -30,7 +30,7 @@
       "crv": "Ed25519",
       "x": "SK6SDds2M0H4dNdH4r3Y8RVtyfNPUgiY8tdrfiADo6M",
       "kid": "bk-2027-01",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     },
     {
@@ -38,7 +38,7 @@
       "crv": "Ed25519",
       "x": "MY2AtKH1ck3zDYT5as8Bldo1AJOpN8IrcBE1duLpapk",
       "kid": "gw-2026-11",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     },
     {
@@ -46,7 +46,7 @@
       "crv": "Ed25519",
       "x": "Rq4XMBQKac1Vcx7fhp09NbAloDdlptvy3XGQiVEJ5ls",
       "kid": "hc-2026-12",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     },
     {
@@ -54,7 +54,7 @@
       "crv": "Ed25519",
       "x": "tqjJlhpXuKXuBx2vXBnKA4jWgipw7MWJwsZ2ljCylOQ",
       "kid": "mc-2026-12",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     }
   ]

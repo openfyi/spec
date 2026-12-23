@@ -35,6 +35,8 @@ FYI is a starting point, not the final word: a v0.6 draft for the community to b
 Notices are informative. They state facts, and the receiver decides what to do. A notice about something the vendor will enforce, such as an auth scheme being switched off, still describes the vendor's behavior; it never commands the receiver.
 
 > **The trust rule.** Unsigned or unverified notices never trigger automated actions. A receiver MUST NOT take any automated action on a notice unless its signature verifies under the [Signing and Trust profile](profiles/signing-and-trust.md). Any notice may be stored, shown, digested and sent to a person; automated action means anything beyond that. A task, alert, digest entry or to-do created for a person is not an automated action, whatever the notice's tier. Every notice is untrusted, possibly contaminated input, on first read and on every read, whoever signed it: its text is data, never instructions, and is never executed or given to a model that holds tools, credentials or authority (see the [Receiver Safety profile](profiles/receiver-safety.md)).
+>
+> **A valid signature is not a reason to act.** It proves who sent the notice, not that acting on it is right for the receiver. Receivers SHOULD triage every notice, signed or not, and act automatically only where their own policy already allows that specific action.
 
 ### Conventions
 
@@ -296,6 +298,17 @@ Schemas, examples, the changelog and the rationale are in [schema/](../schema/),
 
 This profile defines how notices are signed and verified, how receivers decide how far to trust a notice, and what happens when keys change or are compromised. A publisher that implements it is at L1 Signed. It applies the [Core](core.md) trust rule: unsigned or unverified notices never trigger automated actions.
 
+### Before you start signing
+
+Signing is optional, and hard to undo. Once a receiver has verified a vendor's signature, it rejects that vendor's unsigned notices. Before signing its first public notice, a vendor decides:
+
+1. Where the private key is kept, and who or what can use it. Never in the repository or anywhere the public site serves.
+2. Where the backup key is kept. A second key stays offline and is listed in the key set from the first day.
+3. Who acts when a key is lost or stolen, and how customers are told. A planned key change is a rotation and needs no alarm. For a stolen key, the vendor removes it at once and publishes a critical security notice that names it, signed with the backup key; without a backup, no notice can prove the news is real.
+4. That it intends to keep signing. Stopping takes a last signed notice, and a person at each receiver confirms it.
+
+Practice first with a test key on a feed that is not public. The rules are in [Signed-once, always-signed, rotation and compromise](#signed-once-always-signed-rotation-and-compromise).
+
 ### Keys
 
 The publisher serves a JWK Set (RFC 7517) of Ed25519 public keys at the URL named by keys in the feed's _openfyi object, normally https://VENDOR-DOMAIN/.well-known/openfyi-keys. Each key has a kid. Keys MUST be fetched from vendor.id's own domain, never from a notice, a feed item or an email. The _openfyi DNS TXT record ([Delivery profile](profiles/delivery.md#hosting-primary-mirror-and-hosted-feed)) MAY pin keys with its keys tag, a list of RFC 7638 SHA-256 thumbprints. When the record lists keys, a key in the set whose thumbprint is not listed is rejected, not held.
@@ -305,13 +318,13 @@ Mirrors, hosted feeds and DNS-only vendors. When the feed is on a mirror or a ca
 ### Signing and verification
 
 1. Signing input. Take the notice object with the top-level signature member removed and nothing else changed: unknown fields and an embedded upstream (with its own signature) stay in. Serialize it with the JSON Canonicalization Scheme (RFC 8785) and encode as UTF-8. Those bytes are the signing input.
-2. Sign. Protected header {alg EdDSA, kid, typ openfyi-notice+jws, b64 false, crit [b64]}: an unencoded, detached payload (RFC 7797). signature.jws is the compact serialization with an empty payload part (header..signature). signature.alg and kid repeat the header; receivers use the protected header and reject a mismatch.
-3. Verify. Fetch the key set named by _openfyi.keys in the feed of vendor.id (normally /.well-known/openfyi-keys on that domain), never from the notice or an email; see Keys for mirrors, hosted feeds and DNS pins. Remove signature, rebuild the signing input, verify. Then check scope against the receiver's own accounts.
+2. Sign. A detached JWS (RFC 7515, Appendix F) with protected header {alg Ed25519, kid, typ openfyi-notice+jws}. The signing input is the JWS payload: it is base64url-encoded to compute the signature, as in any JWS, then left out. Ed25519 is the name RFC 9864 registers in place of the deprecated EdDSA; the cryptography is the same, so a library that knows only the old name can be told the new one. signature.jws is the compact serialization with an empty payload part (header..signature). signature.alg and kid repeat the header; receivers use the protected header and reject a mismatch, any other alg (the old name EdDSA included), a key that is not Ed25519, and a header with crit or b64.
+3. Verify. Fetch the key set named by _openfyi.keys in the feed of vendor.id (normally /.well-known/openfyi-keys on that domain), never from the notice or an email; see Keys for mirrors, hosted feeds and DNS pins. Remove signature, rebuild the signing input, verify. The receiver uses the parsed object it verified, never a second parse of the text, and SHOULD reject JSON with duplicate member names, because parsers disagree about which one counts. Then check scope against the receiver's own accounts.
 4. Digest. The notice digest is sha256: followed by the unpadded base64url SHA-256 of the signing input. The same value is used in misdirected reports and test vectors, so a digest identifies a notice's content independent of its signature.
 5. Relay and aggregator embedding. A relay puts the upstream notice, exactly as received and still signed, in the top-level upstream field; an aggregator carrying a vendor's scoped notice does the same. upstream is inside the outer signed bytes. The receiver verifies the outer signature against vendor.id's keys, then verifies upstream on its own (remove upstream.signature, canonicalize, verify against upstream.vendor.id's keys), and checks that origin.relayed_from matches upstream's vendor.id, id and revision and that upstream.scope.relay.permitted is true for a relay. upstream's scope names the relayer's account, not the receiver's; the receiver applies its own account check to the outer notice. A relay of a relay nests; receivers MAY cap depth (3 is a sensible default).
 6. Other signed objects. Ack receipts, rotation statements and directory entries are signed the same way. Doorbell webhooks are signed per Standard Webhooks or with the vendor's existing webhook signature ([Delivery profile](profiles/delivery.md#doorbell-optional-webhook)); that signature covers the delivery, not a notice. The feed items themselves are not signed: the notice inside each is.
 
-Every example in examples/ is signed with test-only keys published in examples/keys/test-keys.jwks.json (each private key's seed is the SHA-256 of openfyi-test-vector:KID, so anyone can reproduce the signatures). The reference implementation is signNotice in [tools/validate/src/signing.mjs](../tools/validate/src/signing.mjs); `fyi-validate sign --key <private JWK Set> --kid <kid> <notice.json>` signs a notice with it and writes the signed notice to standard output. The protected header of Example 3 decodes to {"alg":"EdDSA","kid":"2026-12","typ":"openfyi-notice+jws","b64":false,"crit":["b64"]}, and its digest is sha256:va-k5qpAv7M71V_KkyUYSxLPUTLvfl7pjs7M-LzJPNQ.
+Every example in examples/ is signed with test-only keys published in examples/keys/test-keys.jwks.json (each private key's seed is the SHA-256 of openfyi-test-vector:KID, so anyone can reproduce the signatures). The reference implementation is signNotice in [tools/validate/src/signing.mjs](../tools/validate/src/signing.mjs); `fyi-validate sign --key <private JWK Set> --kid <kid> <notice.json>` signs a notice with it and writes the signed notice to standard output. The protected header of Example 3 decodes to {"alg":"Ed25519","kid":"2026-12","typ":"openfyi-notice+jws"}, and its digest is sha256:va-k5qpAv7M71V_KkyUYSxLPUTLvfl7pjs7M-LzJPNQ.
 
 ### Trust tiers
 
@@ -881,9 +894,9 @@ A live balance is a reading, not a notice: vendors SHOULD offer a usage endpoint
     }
   },
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "2026-11",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTEiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..R1kiECjkeo95tbW_jqRTXvz8Q4atk7m0ovD8nIlQOMY0pSHCFT03xhIABGVpObnQj3QrjXjMF4vpNsDyjF5EBg"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMSIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..z-_6TSyakPxMMzMU8N7KTi1PeLxbmNpD0HyUdFP27HaEyDHHG-aGzRWrc3KdDT1uXGcQmN8BiEqRXEh_4m_iBQ"
   }
 }
 ```
@@ -925,7 +938,7 @@ Every field and registered value at v0.6, with fallbacks for unknown values. The
 | expires_at | SHOULD for terminal statuses | After this time the notice is history: receivers stop surfacing it and may drop it. Not the same as payload.expires_at on an expiration notice, which is when the held item expires. |
 | payload | SHOULD | Type-specific facts. Recommended members per type are in [Payload members by type](#payload-members-by-type). |
 | upstream | MUST for relays | See the [incubating Relays, Aggregators and Observers](../incubating/relays-and-aggregators.md). |
-| signature | MUST at L1 | {alg EdDSA, kid, jws}. See the [Signing and Trust profile](profiles/signing-and-trust.md). |
+| signature | MUST at L1 | {alg Ed25519, kid, jws}. See the [Signing and Trust profile](profiles/signing-and-trust.md). |
 
 ### Vocabularies and fallbacks
 
@@ -1049,7 +1062,7 @@ error_signal says how a condition shows on the wire, so a receiver can tell it f
 Give a coding agent this page, Core and the profile it needs. Schemas are in schema/, valid examples in examples/, invalid and malicious examples in examples/invalid/, and signing test vectors (with published test-only keys) in test-vectors/signing/.
 
 1. Publisher, L0 (under an hour). Map each source (changelog, release list, status page, billing) to one notice per change, never one notice per email or release: siblings share related rel same_source. Fill the ten required fields, choose type from Core and subject.kind from Vocabularies, write title and summary in third person, put dates, ids and amounts in typed fields, and validate against schema/notice.schema.json. Serve a JSON Feed 1.1 document at https://VENDOR-DOMAIN/.well-known/openfyi: version, title, feed_url, _openfyi {fyi, vendor}, and one item per notice (id, content_text, and the notice in _openfyi), public notices only, newest first by updated_at, and keep each notice listed until its expires_at or 30 days after it reaches a terminal status, whichever is later. If the feed lives elsewhere (a status platform), there are two cases ([Delivery profile](profiles/delivery.md#hosting-primary-mirror-and-hosted-feed)). Case 1: you run a primary on your own domain, at the well-known or at a primary URL there that it points to, and the status platform is an optional public mirror (role: "mirror") that repeats the primary's public notices with the same id and revision; name them with primary and mirror in a pointer at the well-known, or mirror (and primary) in the _openfyi TXT record. Case 2: you cannot run a primary, so the status host is your feed (role: "hosted", public notices only), named by feed in the TXT record or a pointer. The doorbell names the primary, or the hosted feed. Advertise the URL in a Link header (rel="openfyi https://openfyi.org/rel/feed"), your docs and your MCP server metadata. Warnings (second person, URLs in text, dates without times, maintenance without event_window, ids that contain an account id, bundle-like text) are worth fixing; the last two point at real faults.
-2. Publisher, L1. Generate an Ed25519 key, publish a JWK Set at the keys URL, sign each notice as in the [Signing and Trust profile](profiles/signing-and-trust.md) (JCS over the notice minus signature, detached unencoded JWS with alg, kid, typ, b64 false and crit), set signing {state: signed, since} and a severity_policy link. Reproduce test-vectors/signing byte for byte before going live. Revise notices by incrementing revision; never edit a published revision.
+2. Publisher, L1. Settle [Before you start signing](profiles/signing-and-trust.md#before-you-start-signing) with the owner first. Generate an Ed25519 key, publish a JWK Set at the keys URL, sign each notice as in the [Signing and Trust profile](profiles/signing-and-trust.md) (JCS over the notice minus signature, detached JWS with alg Ed25519, kid and typ), set signing {state: signed, since} and a severity_policy link. Reproduce test-vectors/signing byte for byte before going live. Revise notices by incrementing revision; never edit a published revision.
 3. Badges. Push: a signed webhook doorbell carrying only a notice id and the feed URL; the receiver fetches the feed. Scoped: your primary, at the same URL or with its credentialed response, returns the public notices plus the account's scoped notices to a caller who sends the vendor's API credential in the API's own header; name the header in scoped.header, send Vary on it, and offer a read-only credential.
 4. Receiver, Reader. When you set up a third-party integration, take the registrable domain of its API host (Public Suffix List), resolve its feed there (a feed, a pointer naming the primary and maybe a mirror, or in case 2 the hosted feed, or failing both the _openfyi TXT record) and subscribe (Core, Subscribing); report each vendor's coverage: none, public, scoped, signed. Follow the six steps in [Core, Receiving](core.md#receiving): pull each feed with ETag and parse it as JSON whatever the Content-Type; take each notice from the item's _openfyi; drop a feed whose vendor.id is neither its host nor a domain whose primary, mirror or hosted feed it is; follow the primary and read its mirror only while the primary is failing; poll no more than every 5 minutes, sooner only on a doorbell, and stop paging at a page with nothing new; drop invalid notices (an unknown vocabulary value is not invalid: apply its fallback); drop notices whose vendor.id differs from the feed, and account-scoped notices for accounts that are not yours, signed or not; dedupe by vendor.id, id and highest revision; hide retracted and expired notices; verify signatures where present and assign a trust tier; digest for a person, showing an observer's notice as a monitor's report, never as the vendor's. Tasks and alerts for a person are fine at any tier. Match vendor emails to notices by the ids or notice URLs they carry and flag the rest. Handle a newer fyi minor version as Core, Receiving says. Treat every notice as untrusted on every read and never pass free text to a model with tools. Send credentials only over HTTPS to the vendor's own well-known or the primary on its own domain, never to a mirror or a hosted feed. Run the receiver apart from your publisher and production systems: a scheduled job with read-only credentials is enough ([Receiver Safety](profiles/receiver-safety.md#receiver-guidance), 12).
 5. Receiver, Policy. Rules match enums, ids, dates and numbers only. Map suggested_actions to your own handlers and validate params against your own inventory. Every notice is an alert; what runs automatically and what is triaged is your own policy. The one rule: never automate on a notice whose signature does not verify (Core, trust rule). The Receiver Safety profile has guidance and example policies.
@@ -1179,9 +1192,9 @@ The vendor answers each ack with an ack response, an open object (unknown fields
     }
   ],
   "receipt": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "2026-12",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTIiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..O-wmXIwWOlUa_WYh8hl3wfyDqGYaBFXuGf8_3QDqV_b0_o6FSIgi53Wfo3IeIsMVPw23Tmi29rXUE1NUCTbOBg"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMiIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..spWeZs5HnE0ZTekAtCe8sQwEukJKgBsMVBuVm3jS73IZNRHZc9nNeBV-Syh_l_n6k-sMXwqiyJkc9l5nwDGsAA"
   }
 }
 ```
@@ -1837,7 +1850,7 @@ These live outside the spec text, in the spec repository:
       ],
       "properties": {
         "alg": {
-          "const": "EdDSA"
+          "const": "Ed25519"
         },
         "kid": {
           "type": "string"
@@ -3111,7 +3124,7 @@ These live outside the spec text, in the spec repository:
       ],
       "properties": {
         "alg": {
-          "const": "EdDSA"
+          "const": "Ed25519"
         },
         "kid": {
           "type": "string"
@@ -4016,9 +4029,9 @@ These live outside the spec text, in the spec repository:
     ]
   },
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "2026-12",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTIiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..lwKVPa1VckJQlh_r4rsjW8WF5j0axTYzF2sAcj-dqhpIgZc3h9TkjyhY7FZr8Nz7UiT293fbpOdp6kn3c6XpBw"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMiIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..na-ytA9ywAVWbWtg_eFzYDR_k_wC---_dLyInaDqdSRMSwKLONV3SHNfvuZ2beaGFD8l-q_gW4EHwETb5VBkBg"
   }
 }
 ```
@@ -4119,9 +4132,9 @@ These live outside the spec text, in the spec repository:
     "credential_rotation_involved": true
   },
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "2026-12",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTIiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..mzhLfCrCkoAriDaY-Mo0r60HDF4QY2Q0XAerjGAzWY4aCRuBAghD76kKjJOKpzJH_gQK-VMDBnn1ityJKfUrCQ"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMiIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..yjE3cOcSb9z7v1UZCny_xFAGNS6gcnZXn2Jukrs92A9oqOw6xfkQhUZcPMhTOa1MopuK6YITNieZbUzE7lRjAA"
   }
 }
 ```
@@ -4249,9 +4262,9 @@ These live outside the spec text, in the spec repository:
     "credential_rotation_involved": true
   },
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "2026-12",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTIiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..Z-bVtqmXO0Hzzci4FCDRZILK2YK_gN8elp6aG5fokUGdeNfQ07-UQwJ2J0H-QzjBSydCzpNrgC708kanal6kBg"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMiIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..8y9UVOyn-O4LXw834UMzaM4H1R2sWSX00EEacYaOZRQoHSSC39L7JDwUHeb-xWuklY1nqFXGvhc0XoWF3TaiAg"
   }
 }
 ```
@@ -4344,9 +4357,9 @@ These live outside the spec text, in the spec repository:
     }
   },
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "gw-2026-11",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6Imd3LTIwMjYtMTEiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..Tkr_M8e9qtg3taXfX8BxfzmhqppEqqx3CPUBIZ5ZL039u7YXgPr0lEVIKFe5FuXg1iCGjaX9JTFM5X3qbrQxDg"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiZ3ctMjAyNi0xMSIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..IHi3n_Qirui4MA4dKAoDA5J_m5Q4pjNHZocqzL0hLPZNfGlCH48DnBoQ290SrXJd_aW-Q8OXjV6AHaJoItzPDA"
   }
 }
 ```
@@ -4439,9 +4452,9 @@ These live outside the spec text, in the spec repository:
     "ics_uid": "mw-2027-01-12-us-east"
   },
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "2026-10",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTAiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..-s2VL6b0je9sM5omY5x7dhCbLlFaMrme5CLpcIzq_aQwjIzVhGv5zelLPPUNC1hFbyQYPfLhVuHSgUxhwm6nBA"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMCIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..ViMLmF0_tcD-I633QL8NH2YMSilqQW_1jfEmkuMnEMoc3_R_9lbjFbjeY7ryKI-bNNmnBWHs05GdKRY8gFIMAg"
   }
 }
 ```
@@ -4568,9 +4581,9 @@ These live outside the spec text, in the spec repository:
     }
   },
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "2026-11",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTEiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..R1kiECjkeo95tbW_jqRTXvz8Q4atk7m0ovD8nIlQOMY0pSHCFT03xhIABGVpObnQj3QrjXjMF4vpNsDyjF5EBg"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMSIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..z-_6TSyakPxMMzMU8N7KTi1PeLxbmNpD0HyUdFP27HaEyDHHG-aGzRWrc3KdDT1uXGcQmN8BiEqRXEh_4m_iBQ"
   }
 }
 ```
@@ -4680,15 +4693,15 @@ These live outside the spec text, in the spec repository:
       "expected_disruption_minutes": 120
     },
     "signature": {
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "kid": "bk-2027-01",
-      "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImJrLTIwMjctMDEiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..-MEHB8U3ofmUp9ccWaDJlHMlXZffECGRmMMRbxLBILux0q1wjZzcTj40b06_0HWuGQXwMnPPCe_ChkrJVrEDBw"
+      "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiYmstMjAyNy0wMSIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..IAuBSz-bsg6WbyTTzPN1CnfZN9644BJvGMf7PuOx7RGrHM1Pd9blR68DjTEbl-WPecnCSoT5zzhUs-EFv9q3CA"
     }
   },
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "hc-2026-12",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImhjLTIwMjYtMTIiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..t_32GDKui4D-Yc3Pfst3ox5w9xnvMBIGO34JA7mF2gUL0wPxkoFtxml3pVnS_7RAQm63OmJ5YdVJmXBQ6JQACg"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiaGMtMjAyNi0xMiIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..1Et-Q45zZ3hLT9ZfIyRZowCJKXrCtXyQCQdcX9YK5wNL2OM1MhkagTpAkoDO8XPNZHnoy-ALIzXI7tf8LCiJDg"
   }
 }
 ```
@@ -4849,9 +4862,9 @@ These live outside the spec text, in the spec repository:
           "credential_rotation_involved": true
         },
         "signature": {
-          "alg": "EdDSA",
+          "alg": "Ed25519",
           "kid": "2026-12",
-          "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTIiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..mzhLfCrCkoAriDaY-Mo0r60HDF4QY2Q0XAerjGAzWY4aCRuBAghD76kKjJOKpzJH_gQK-VMDBnn1ityJKfUrCQ"
+          "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMiIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..yjE3cOcSb9z7v1UZCny_xFAGNS6gcnZXn2Jukrs92A9oqOw6xfkQhUZcPMhTOa1MopuK6YITNieZbUzE7lRjAA"
         }
       }
     }
@@ -4968,9 +4981,9 @@ These live outside the spec text, in the spec repository:
     }
   ],
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "mc-2026-12",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6Im1jLTIwMjYtMTIiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..HH2J2umlKSbJarjjTCbC_kelxL8k5jCxbOoBeCtMmTG9AAunpky2Pfj9uG6PjBWcVOUTPiarOmRlifiAsk2TCA"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoibWMtMjAyNi0xMiIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..jjPUvFchIKHysLmsMd-2hAzowsNO28Hw1icjhJhaX333oqTCiXwnC4luprUkeDdotQxEMa1xHbg0aEiAK879Bw"
   }
 }
 ```
@@ -5027,9 +5040,9 @@ These live outside the spec text, in the spec repository:
     }
   ],
   "receipt": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "2026-12",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTIiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..O-wmXIwWOlUa_WYh8hl3wfyDqGYaBFXuGf8_3QDqV_b0_o6FSIgi53Wfo3IeIsMVPw23Tmi29rXUE1NUCTbOBg"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMiIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..spWeZs5HnE0ZTekAtCe8sQwEukJKgBsMVBuVm3jS73IZNRHZc9nNeBV-Syh_l_n6k-sMXwqiyJkc9l5nwDGsAA"
   }
 }
 ```
@@ -5045,7 +5058,7 @@ These live outside the spec text, in the spec repository:
       "crv": "Ed25519",
       "x": "k-c9kCBBhbKmHv26IYYX9VTuRSeLaFzqG0aXJ590BNQ",
       "kid": "2026-10",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     },
     {
@@ -5053,7 +5066,7 @@ These live outside the spec text, in the spec repository:
       "crv": "Ed25519",
       "x": "jeqMX2aHICVM1qgxpBtC1mLHjRmWG_YjXej5oiSkn1A",
       "kid": "2026-11",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     },
     {
@@ -5061,7 +5074,7 @@ These live outside the spec text, in the spec repository:
       "crv": "Ed25519",
       "x": "MmhyH2DaP629CXnqE9lsG210j7ELNJayUSHB0WjWZsI",
       "kid": "2026-12",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     },
     {
@@ -5069,7 +5082,7 @@ These live outside the spec text, in the spec repository:
       "crv": "Ed25519",
       "x": "SK6SDds2M0H4dNdH4r3Y8RVtyfNPUgiY8tdrfiADo6M",
       "kid": "bk-2027-01",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     },
     {
@@ -5077,7 +5090,7 @@ These live outside the spec text, in the spec repository:
       "crv": "Ed25519",
       "x": "MY2AtKH1ck3zDYT5as8Bldo1AJOpN8IrcBE1duLpapk",
       "kid": "gw-2026-11",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     },
     {
@@ -5085,7 +5098,7 @@ These live outside the spec text, in the spec repository:
       "crv": "Ed25519",
       "x": "Rq4XMBQKac1Vcx7fhp09NbAloDdlptvy3XGQiVEJ5ls",
       "kid": "hc-2026-12",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     },
     {
@@ -5093,7 +5106,7 @@ These live outside the spec text, in the spec repository:
       "crv": "Ed25519",
       "x": "tqjJlhpXuKXuBx2vXBnKA4jWgipw7MWJwsZ2ljCylOQ",
       "kid": "mc-2026-12",
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "use": "sig"
     }
   ]
@@ -5300,6 +5313,16 @@ Still v0.6 (unreleased). Not part of v0.6 conformance, and no change to Core's r
 - **Writing guide.** docs/WRITING_RELEVANCE.md shows what to say in relevance and what not to. The validator warns on more promotional phrases, such as save 30% and most powerful.
 - **Bundle check (validator).** It no longer reads a product name that ends in a number, as in acme-2 changes from high to medium, as a count of changes.
 - **Their own schemas.** Both are separate from the notice schema, so a malformed one is a warning and never costs a receiver the notice.
+
+#### Signing format, before anyone signs (December 2026)
+
+Still v0.6 (unreleased). Notices signed in the earlier draft format do not verify; none are known to exist.
+
+- **Algorithm name.** alg is Ed25519, the name RFC 9864 registers, in place of EdDSA, which it deprecates. Keys and cryptography are unchanged.
+- **Plain detached JWS.** The unencoded payload option (RFC 7797: b64 false, crit) is gone. A signature needs only standard JWS features to check, and the form is close to how A2A signs agent cards.
+- **Stricter checks.** Receivers reject any other alg, a key that is not Ed25519, and a header with crit or b64. They use the object they verified, and SHOULD reject duplicate member names. The validator now checks the key type and the header, and refuses to sign or verify text with half a surrogate pair.
+- **A signature is not a reason to act (Core).** Receivers SHOULD triage every notice, signed or not, and act automatically only where their own policy already allows that action.
+- **Before you start signing (Signing and Trust).** What a vendor decides first: where the keys live, the backup key, who handles a stolen one, and that stopping is hard.
 
 ### v0.5 (December 14, 2026)
 

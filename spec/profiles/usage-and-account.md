@@ -161,9 +161,9 @@ A live balance is a reading, not a notice: vendors SHOULD offer a usage endpoint
     }
   },
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "2026-11",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTEiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..R1kiECjkeo95tbW_jqRTXvz8Q4atk7m0ovD8nIlQOMY0pSHCFT03xhIABGVpObnQj3QrjXjMF4vpNsDyjF5EBg"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMSIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..z-_6TSyakPxMMzMU8N7KTi1PeLxbmNpD0HyUdFP27HaEyDHHG-aGzRWrc3KdDT1uXGcQmN8BiEqRXEh_4m_iBQ"
   }
 }
 ```

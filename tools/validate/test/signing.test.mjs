@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { jcs, signingInput, digest, signNotice, verifyNotice, validateText } from '../src/index.mjs';
@@ -114,4 +115,42 @@ test('cli: --verify reports an unsigned notice as a warning, and --strict fails 
   assert.equal(r.status, 0, r.stdout);
   assert.ok(JSON.parse(r.stdout)[0].warnings.some((w) => w.rule === 'signature/absent'));
   assert.equal(spawnSync('node', [bin, '--strict', '--verify', keys, f], { encoding: 'utf8' }).status, 1);
+});
+
+// A notice signed with any header and key, for headers signNotice never writes.
+function forge(header, key) {
+  const n = { ...rj('notice-account-auth.json') }; delete n.signature;
+  const h = Buffer.from(JSON.stringify(header)).toString('base64url');
+  const sig = crypto.sign(null, Buffer.from(h + '.' + signingInput(n).toString('base64url')), key).toString('base64url');
+  return { ...n, signature: { alg: header.alg, kid: header.kid, jws: h + '..' + sig } };
+}
+const okHeader = { alg: 'Ed25519', kid: '2026-12', typ: 'openfyi-notice+jws' };
+const testKey = crypto.createPrivateKey({ key: rj('test-keys.private.jwks.json').keys.find((k) => k.kid === '2026-12'), format: 'jwk' });
+
+test('verify: another alg, the old alg name, crit and b64 are rejected even when the signature is good', () => {
+  assert.equal(verifyNotice(forge(okHeader, testKey), jwks).ok, true, 'the control verifies');
+  for (const extra of [{ alg: 'EdDSA' }, { alg: 'none' }, { crit: ['x-new'], 'x-new': 1 }, { b64: false, crit: ['b64'] }, { b64: true }, { typ: 'JOSE' }]) {
+    assert.equal(verifyNotice(forge({ ...okHeader, ...extra }, testKey), jwks).ok, false, JSON.stringify(extra));
+  }
+});
+
+test('verify: a key that is not Ed25519 is rejected', () => {
+  const e = crypto.generateKeyPairSync('ed448');
+  const r = verifyNotice(forge({ ...okHeader, kid: 'e4' }, e.privateKey), { keys: [{ ...e.publicKey.export({ format: 'jwk' }), kid: 'e4' }] });
+  assert.equal(r.ok, false); assert.match(r.errors.join(), /not an Ed25519 key/);
+});
+
+test('verify: a header that is JSON but not an object fails cleanly', () => {
+  const n = rj('notice-account-auth.json');
+  for (const h of ['null', '1', '"x"']) assert.equal(verifyNotice({ ...n, signature: { ...n.signature, jws: Buffer.from(h).toString('base64url') + '..AA' } }, jwks).ok, false, h);
+});
+
+test('jcs: half a surrogate pair is refused, a whole pair is not', () => {
+  assert.throws(() => jcs({ a: '\ud800' })); assert.throws(() => jcs({ '\udc00': 1 })); assert.throws(() => jcs(['x\udc00']));
+  assert.equal(jcs({ a: '\ud83d\ude00' }), '{"a":"\ud83d\ude00"}');
+});
+
+test('verify: text that cannot be canonicalized fails instead of throwing', () => {
+  const n = rj('notice-account-auth.json');
+  assert.equal(verifyNotice({ ...n, x: '\ud800' }, jwks).ok, false);
 });

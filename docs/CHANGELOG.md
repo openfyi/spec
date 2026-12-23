@@ -185,6 +185,16 @@ Still v0.6 (unreleased). Not part of v0.6 conformance, and no change to Core's r
 - **Bundle check (validator).** It no longer reads a product name that ends in a number, as in acme-2 changes from high to medium, as a count of changes.
 - **Their own schemas.** Both are separate from the notice schema, so a malformed one is a warning and never costs a receiver the notice.
 
+### Signing format, before anyone signs (December 2026)
+
+Still v0.6 (unreleased). Notices signed in the earlier draft format do not verify; none are known to exist.
+
+- **Algorithm name.** alg is Ed25519, the name RFC 9864 registers, in place of EdDSA, which it deprecates. Keys and cryptography are unchanged.
+- **Plain detached JWS.** The unencoded payload option (RFC 7797: b64 false, crit) is gone. A signature needs only standard JWS features to check, and the form is close to how A2A signs agent cards.
+- **Stricter checks.** Receivers reject any other alg, a key that is not Ed25519, and a header with crit or b64. They use the object they verified, and SHOULD reject duplicate member names. The validator now checks the key type and the header, and refuses to sign or verify text with half a surrogate pair.
+- **A signature is not a reason to act (Core).** Receivers SHOULD triage every notice, signed or not, and act automatically only where their own policy already allows that action.
+- **Before you start signing (Signing and Trust).** What a vendor decides first: where the keys live, the backup key, who handles a stolen one, and that stopping is hard.
+
 ## v0.5 (December 14, 2026)
 
 v0.5 applies the operator review from the first implementation, which tested v0.4 against 22 real vendor events, plus 25 inconsistencies logged while building the reference repository. The schema now matches the extension rules (every extensible vocabulary accepts x- values), types its dates and expresses its conditional MUSTs; status and every field the spec uses are defined on this page; signing input, digests and relay embedding (the upstream field) are exact; and the feed document has a schema. Prepaid balances get a clean shape: low, exhausted and recovered are revisions of one usage_threshold notice, with auto-reload results, plus suspended and new reason codes on account_status. New vocabulary: audit_usage and pause_usage actions, rate_limited, setting, config_format and limit subjects, breaking-change surfaces, a registered limit list, audio and data-handling fields on releases, new resource kinds and creation-date segments, a superseded ack status and two new proof signals. The ack request on a notice is now ack_request. Also new: a Scope and coverage section, recommended timing by kind of notice, an implementation brief for coding agents, and examples for a public auth change, balance exhaustion and a relay. Spending actions stay out of core; add_funds is listed as an open question.

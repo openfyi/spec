@@ -79,9 +79,9 @@ The vendor answers each ack with an ack response, an open object (unknown fields
     }
   ],
   "receipt": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "2026-12",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTIiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..O-wmXIwWOlUa_WYh8hl3wfyDqGYaBFXuGf8_3QDqV_b0_o6FSIgi53Wfo3IeIsMVPw23Tmi29rXUE1NUCTbOBg"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMiIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..spWeZs5HnE0ZTekAtCe8sQwEukJKgBsMVBuVm3jS73IZNRHZc9nNeBV-Syh_l_n6k-sMXwqiyJkc9l5nwDGsAA"
   }
 }
 ```

@@ -109,8 +109,8 @@
     }
   },
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "2026-11",
-    "jws": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<detached-signature>"
+    "jws": "eyJhbGciOiJFZDI1NTE5In0..<detached-signature>"
   }
 }

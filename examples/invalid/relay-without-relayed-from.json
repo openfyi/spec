@@ -95,14 +95,14 @@
       "expected_disruption_minutes": 120
     },
     "signature": {
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "kid": "bk-2027-01",
-      "jws": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<backupco-signature>"
+      "jws": "eyJhbGciOiJFZDI1NTE5In0..<backupco-signature>"
     }
   },
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "hc-2026-12",
-    "jws": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<hostco-signature-over-all-of-the-above-including-upstream>"
+    "jws": "eyJhbGciOiJFZDI1NTE5In0..<hostco-signature-over-all-of-the-above-including-upstream>"
   }
 }

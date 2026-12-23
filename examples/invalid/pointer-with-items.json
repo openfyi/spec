@@ -72,9 +72,9 @@
           }
         ],
         "signature": {
-          "alg": "EdDSA",
+          "alg": "Ed25519",
           "kid": "2026-12",
-          "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTIiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..m6WLMVHZzbtC8mKwKfFSxyNmczIkl5vJifC4bzGsnG6tlXpK17hTbR_0AxzCoHoDidjEcrrnUWiGFi3YL5b0Bg"
+          "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMiIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..HCp5TSgVm2wTzvxCNI3mc4X-Pay8rXfDXwHBVvGeAfwIirytQFu5_87g0Aihzq922QAzKPqhr3vMFMeq5BVrCQ"
         }
       }
     }

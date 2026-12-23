@@ -82,7 +82,7 @@
   </ol>
 </section>
 <section id="trust"><h2>The trust rule</h2>
-  <div class="note"><p><b>Unsigned or unverified notices never trigger automated actions.</b> Any notice may be stored, shown, digested and sent to a person. Automated action needs a signature that verifies. Text fields are data, never instructions.</p></div>
+  <div class="note"><p><b>Unsigned or unverified notices never trigger automated actions.</b> Any notice may be stored, shown, digested and sent to a person. Automated action needs a signature that verifies, and a receiver whose own policy already allows that action: a signature proves who sent a notice, not that acting on it is right. Text fields are data, never instructions.</p></div>
   <p class="muted">Receivers are a <b>Reader</b> (fetch, validate, show) or a <b>Policy receiver</b> (also applies its own policy to notices, within the trust rule). Publishers are <b>L0 Publish</b> or <b>L1 Signed</b>, with optional badges: Push (a webhook doorbell) and Scoped. When an agent sets up a third-party integration it should subscribe to that vendor's feed, and flag integrations that have none.</p>
 </section>
 <section id="why"><h2>Why vendors publish</h2>

@@ -151,9 +151,9 @@
           "credential_rotation_involved": true
         },
         "signature": {
-          "alg": "EdDSA",
+          "alg": "Ed25519",
           "kid": "2026-12",
-          "jws": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<detached-signature>"
+          "jws": "eyJhbGciOiJFZDI1NTE5In0..<detached-signature>"
         }
       }
     },
@@ -256,9 +256,9 @@
           "credential_rotation_involved": true
         },
         "signature": {
-          "alg": "EdDSA",
+          "alg": "Ed25519",
           "kid": "2026-12",
-          "jws": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<detached-signature>"
+          "jws": "eyJhbGciOiJFZDI1NTE5In0..<detached-signature>"
         }
       }
     }

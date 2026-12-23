@@ -132,7 +132,7 @@
       ],
       "properties": {
         "alg": {
-          "const": "EdDSA"
+          "const": "Ed25519"
         },
         "kid": {
           "type": "string"

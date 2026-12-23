@@ -83,8 +83,8 @@
     "ics_uid": "mw-2027-01-12-us-east"
   },
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "2026-10",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6IjIwMjYtMTAiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..-s2VL6b0je9sM5omY5x7dhCbLlFaMrme5CLpcIzq_aQwjIzVhGv5zelLPPUNC1hFbyQYPfLhVuHSgUxhwm6nBA"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMCIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..ViMLmF0_tcD-I633QL8NH2YMSilqQW_1jfEmkuMnEMoc3_R_9lbjFbjeY7ryKI-bNNmnBWHs05GdKRY8gFIMAg"
   }
 }

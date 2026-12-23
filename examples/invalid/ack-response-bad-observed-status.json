@@ -27,8 +27,8 @@
     }
   ],
   "receipt": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "2026-12",
-    "jws": "eyJhbGciOiJFZERTQSIsImI2NCI6ZmFsc2UsImNyaXQiOlsiYjY0Il19..<vendor-signed-receipt>"
+    "jws": "eyJhbGciOiJFZDI1NTE5In0..<vendor-signed-receipt>"
   }
 }

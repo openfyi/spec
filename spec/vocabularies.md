@@ -35,7 +35,7 @@ Every field and registered value at v0.6, with fallbacks for unknown values. The
 | expires_at | SHOULD for terminal statuses | After this time the notice is history: receivers stop surfacing it and may drop it. Not the same as payload.expires_at on an expiration notice, which is when the held item expires. |
 | payload | SHOULD | Type-specific facts. Recommended members per type are in [Payload members by type](#payload-members-by-type). |
 | upstream | MUST for relays | See the [incubating Relays, Aggregators and Observers](../incubating/relays-and-aggregators.md). |
-| signature | MUST at L1 | {alg EdDSA, kid, jws}. See the [Signing and Trust profile](profiles/signing-and-trust.md). |
+| signature | MUST at L1 | {alg Ed25519, kid, jws}. See the [Signing and Trust profile](profiles/signing-and-trust.md). |
 
 ## Vocabularies and fallbacks
 

@@ -100,14 +100,14 @@
       "expected_disruption_minutes": 120
     },
     "signature": {
-      "alg": "EdDSA",
+      "alg": "Ed25519",
       "kid": "bk-2027-01",
-      "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImJrLTIwMjctMDEiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..-MEHB8U3ofmUp9ccWaDJlHMlXZffECGRmMMRbxLBILux0q1wjZzcTj40b06_0HWuGQXwMnPPCe_ChkrJVrEDBw"
+      "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiYmstMjAyNy0wMSIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..IAuBSz-bsg6WbyTTzPN1CnfZN9644BJvGMf7PuOx7RGrHM1Pd9blR68DjTEbl-WPecnCSoT5zzhUs-EFv9q3CA"
     }
   },
   "signature": {
-    "alg": "EdDSA",
+    "alg": "Ed25519",
     "kid": "hc-2026-12",
-    "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImhjLTIwMjYtMTIiLCJ0eXAiOiJvcGVuZnlpLW5vdGljZStqd3MiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..Wgxx-V3E99VsOSxj2UflGJp80A3bK87o2FRmqn__G0pdC4A4RgH4cRJLMiNmWprbLf24b5NSS4d0i19a1ychAA"
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiaGMtMjAyNi0xMiIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..XEI3Ynf_Gyg3__19zsouhOe3t9GPhei4OCNZeLatf35Unlka8zN97kTFsoF2NXx2kjxeOFXUYXFhF2KmaYI1AQ"
   }
 }

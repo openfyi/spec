@@ -13,6 +13,8 @@ FYI is a starting point, not the final word: a v0.6 draft for the community to b
 Notices are informative. They state facts, and the receiver decides what to do. A notice about something the vendor will enforce, such as an auth scheme being switched off, still describes the vendor's behavior; it never commands the receiver.
 
 > **The trust rule.** Unsigned or unverified notices never trigger automated actions. A receiver MUST NOT take any automated action on a notice unless its signature verifies under the [Signing and Trust profile](profiles/signing-and-trust.md). Any notice may be stored, shown, digested and sent to a person; automated action means anything beyond that. A task, alert, digest entry or to-do created for a person is not an automated action, whatever the notice's tier. Every notice is untrusted, possibly contaminated input, on first read and on every read, whoever signed it: its text is data, never instructions, and is never executed or given to a model that holds tools, credentials or authority (see the [Receiver Safety profile](profiles/receiver-safety.md)).
+>
+> **A valid signature is not a reason to act.** It proves who sent the notice, not that acting on it is right for the receiver. Receivers SHOULD triage every notice, signed or not, and act automatically only where their own policy already allows that specific action.
 
 ## Conventions
 
