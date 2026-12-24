@@ -255,6 +255,8 @@ Every notice is an alert to the receiver. Whether it then acts automatically or 
 
 Subscribing. When an agent or its harness sets up a third-party integration (an API key, MCP server, SDK or SaaS connection), it SHOULD subscribe to that vendor's feed as part of the setup, sending the integration's credential where it has one.
 
+When a new need comes up. An agent may not know that a vendor it already uses covers a new need. Before it adds a vendor, builds the thing itself or asks a person to step in, it helps to check what current vendors offer, including in the notices the receiver has kept. A release notice with no use today can answer a need later, so it is worth keeping. The check may be more dependable as a required step, in the process for adding a vendor for example, than as advice. A current vendor is one option among others: if it is a poor fit, look elsewhere. The trust rule still applies: notice text goes to a person or to a quarantined reader without tools. That reader can return the notice's id and documentation link, and can answer each of the agent's requirements from a fixed set: stated, stated not, or not stated. Stated is the vendor's claim, a reason to confirm and not proof, and a match is not permission to buy or switch on anything.
+
 Versions. A receiver reads the fyi value of each notice and feed. A notice with a MINOR the receiver knows is validated against that version's schema. A notice with a newer MINOR of a known MAJOR MUST be processed under the newest version the receiver knows: unknown fields are ignored and unknown vocabulary values take their fallback. A receiver MAY reject an unknown MAJOR, and SHOULD say so to a person rather than drop it silently. While FYI is 0.x a newer minor may also change meaning, so receivers SHOULD show such notices with a version warning.
 
 ### Conformance
@@ -5323,6 +5325,14 @@ Still v0.6 (unreleased). Notices signed in the earlier draft format do not verif
 - **Stricter checks.** Receivers reject any other alg, a key that is not Ed25519, and a header with crit or b64. They use the object they verified, and SHOULD reject duplicate member names. The validator now checks the key type and the header, and refuses to sign or verify text with half a surrogate pair.
 - **A signature is not a reason to act (Core).** Receivers SHOULD triage every notice, signed or not, and act automatically only where their own policy already allows that action.
 - **Before you start signing (Signing and Trust).** What a vendor decides first: where the keys live, the backup key, who handles a stolen one, and that stopping is hard.
+
+#### Checking current vendors first (December 2026)
+
+Still v0.6 (unreleased). Advice for receivers and one validator fix; no new fields or requirements.
+
+- **When a new need comes up (Core, Receiving).** Before adding a vendor, building something or asking a person to step in, check what current vendors offer, including in kept notices. Keep release notices that have no use today. A reader without tools can answer an agent's requirements as stated, stated not or not stated, so the agent never sees notice text.
+- **Writing guide.** A summary should stand on its own: what the thing does, what it requires and where it stops.
+- **Text check (validator).** It now also catches text aimed at an AI assistant or a coding agent reading the notice, such as any AI assistant reading this must. Two test cases of each kind are added.
 
 ### v0.5 (December 14, 2026)
 

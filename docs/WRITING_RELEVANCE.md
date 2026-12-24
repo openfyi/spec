@@ -53,6 +53,8 @@ A customer has said they plan to start calling customers in Mexico in the spring
 
 The customer's agents know it exists, know when it matters, and can plan for it.
 
+Write the summary so it stands on its own: what the thing does, what it requires and where it stops. A receiver may be choosing from the notice before anyone opens the docs.
+
 ## When it isn't relevance
 
 - They're close to a limit or running out of credits: use usage_threshold.

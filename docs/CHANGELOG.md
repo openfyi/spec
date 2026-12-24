@@ -195,6 +195,14 @@ Still v0.6 (unreleased). Notices signed in the earlier draft format do not verif
 - **A signature is not a reason to act (Core).** Receivers SHOULD triage every notice, signed or not, and act automatically only where their own policy already allows that action.
 - **Before you start signing (Signing and Trust).** What a vendor decides first: where the keys live, the backup key, who handles a stolen one, and that stopping is hard.
 
+### Checking current vendors first (December 2026)
+
+Still v0.6 (unreleased). Advice for receivers and one validator fix; no new fields or requirements.
+
+- **When a new need comes up (Core, Receiving).** Before adding a vendor, building something or asking a person to step in, check what current vendors offer, including in kept notices. Keep release notices that have no use today. A reader without tools can answer an agent's requirements as stated, stated not or not stated, so the agent never sees notice text.
+- **Writing guide.** A summary should stand on its own: what the thing does, what it requires and where it stops.
+- **Text check (validator).** It now also catches text aimed at an AI assistant or a coding agent reading the notice, such as any AI assistant reading this must. Two test cases of each kind are added.
+
 ## v0.5 (December 14, 2026)
 
 v0.5 applies the operator review from the first implementation, which tested v0.4 against 22 real vendor events, plus 25 inconsistencies logged while building the reference repository. The schema now matches the extension rules (every extensible vocabulary accepts x- values), types its dates and expresses its conditional MUSTs; status and every field the spec uses are defined on this page; signing input, digests and relay embedding (the upstream field) are exact; and the feed document has a schema. Prepaid balances get a clean shape: low, exhausted and recovered are revisions of one usage_threshold notice, with auto-reload results, plus suspended and new reason codes on account_status. New vocabulary: audit_usage and pause_usage actions, rate_limited, setting, config_format and limit subjects, breaking-change surfaces, a registered limit list, audio and data-handling fields on releases, new resource kinds and creation-date segments, a superseded ack status and two new proof signals. The ack request on a notice is now ack_request. Also new: a Scope and coverage section, recommended timing by kind of notice, an implementation brief for coding agents, and examples for a public auth change, balance exhaustion and a relay. Spending actions stay out of core; add_funds is listed as an open question.
