@@ -63,6 +63,7 @@ test('the worker answers a request for markdown with markdown, and a browser wit
   assert.equal(await md.text(), read('index.md'));
   const html = await get(ORIGIN + '/', { headers: { accept: 'text/html,application/xhtml+xml,*/*;q=0.8' } });
   assert.equal(await html.text(), read('index.html'));
+  assert.equal(html.headers.get('content-type'), 'text/html; charset=utf-8');
   assert.match(html.headers.get('link'), /rel="openfyi https:\/\/openfyi\.org\/rel\/feed"/);
   for (const r of [md, html]) assert.match(r.headers.get('vary'), /Accept/);
   assert.equal(wantsMarkdown('text/html, text/markdown;q=0.5'), false);

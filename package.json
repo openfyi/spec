@@ -17,6 +17,7 @@
     "validate:examples": "node tools/validate/bin/fyi-validate.mjs examples/*.json examples/derived",
     "build:spec": "node tools/build-spec.mjs",
     "check:spec": "node tools/build-spec.mjs --check",
-    "build:site": "node tools/site/build.mjs"
+    "build:site": "node tools/site/build.mjs",
+    "deploy:site": "node tools/site/build.mjs && cd tools/site && npx --yes wrangler@4.177.0 deploy"
   }
 }

@@ -49,6 +49,7 @@ export default {
       const of = Object.keys(MARKDOWN).find((p) => MARKDOWN[p] === path);
       if (of) h.set('link', `<https://${HOST}${of}>; rel="canonical"`);
     } else if (page) {
+      h.set('content-type', 'text/html; charset=utf-8');
       h.set('link', [FEED_LINK, `<${MARKDOWN[path]}>; rel="alternate"; type="text/markdown"`, '</llms.txt>; rel="describedby"; type="text/plain"'].join(', '));
     } else if (path.endsWith('.txt')) {
       h.set('content-type', 'text/plain; charset=utf-8');

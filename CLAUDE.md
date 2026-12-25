@@ -12,6 +12,8 @@ Instructions for Claude Code working in this repository. Part A takes the reposi
 
 ## Part A: go live (once)
 
+Done in December 2026, and kept as a record. The site has since moved to Cloudflare: for hosting and DNS, [site/README.md](site/README.md) replaces A5 to A7. Do not set the records back to "DNS only" except to fall back to GitHub Pages.
+
 ### A0. Preconditions
 
 ```bash
@@ -175,5 +177,5 @@ Report to Lincoln: the repository URL, the site URL, the run results, any links 
 2. Rebuild the one-page spec: `npm run build:spec`.
 3. Test: `npm test`. Everything must pass. The tests also check that `spec/fyi-v0.6.md` is current, that `site/.well-known/openfyi` is a valid feed, and that the site's example matches `examples/00-minimal-notice.json`.
 4. When a spec release changes, add a notice to `site/.well-known/openfyi`: a new `id` with `revision` 1, newest first, or a higher `revision` and a new `updated_at` to correct an existing one. Never change a published revision in place.
-5. Commit with a clear message as Lincoln Murphy, then `git push origin main`. Watch both workflows: `gh run list --repo openfyi/spec --limit 4` and `gh run watch <id> --repo openfyi/spec --exit-status`. Pages deploys only when `site/`, `schema/`, `registry/`, `spec/`, `incubating/`, `tools/site/` or the Pages workflow changes; run `gh workflow run pages.yml --repo openfyi/spec` to redeploy by hand.
+5. Commit with a clear message as Lincoln Murphy, then `git push origin main`. Watch both workflows: `gh run list --repo openfyi/spec --limit 4` and `gh run watch <id> --repo openfyi/spec --exit-status`. When `site/`, `schema/`, `registry/`, `spec/`, `incubating/` or `tools/site/` changes, publish the site too: `npm run deploy:site` with `CLOUDFLARE_API_TOKEN` set, then check that `curl -sI https://openfyi.org/.well-known/openfyi` says `application/feed+json`. The push also updates the fallback copy on GitHub Pages. A new spec document also needs a line in `site/llms.txt`.
 6. Changes from other people come in as pull requests, as CONTRIBUTING.md describes; Lincoln, as steward, decides and merges. Lincoln's own changes may go straight to `main`; record changes of meaning in docs/CHANGELOG.md.

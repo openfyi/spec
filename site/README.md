@@ -14,7 +14,7 @@ The source of openfyi.org: static files, no framework, no JavaScript in the page
 
 A new spec document goes in `llms.txt` too. The addresses under `/spec/0.6/` follow the working draft and change with it until 0.6 is replaced.
 
-`tools/site/worker.mjs` and `wrangler.jsonc` serve the same files from Cloudflare, with the headers GitHub Pages cannot set: the feed's `application/feed+json`, a `Link` to the feed, and markdown for a request that asks for it.
+The site is hosted on Cloudflare: `tools/site/worker.mjs` and `wrangler.jsonc` serve those files with the headers GitHub Pages cannot set: the feed's `application/feed+json`, a `Link` to the feed, and markdown for a request that asks for it.
 
 Preview locally:
 
@@ -22,27 +22,24 @@ Preview locally:
 npm run build:site && cd tools/site/dist && python3 -m http.server 8080    # then open http://localhost:8080
 ```
 
-## Pages setup (summary; full steps in CLAUDE.md, Part A)
+## Hosting
 
-1. Repository Settings, Pages, **Source: GitHub Actions**. The workflow `.github/workflows/pages.yml` builds the site and uploads `tools/site/dist`.
-2. Settings, Pages, **Custom domain: openfyi.org**, then **Enforce HTTPS** once the certificate is issued. (With an Actions deployment GitHub ignores the `CNAME` file here and uses this setting. The file is kept for anyone who deploys this folder from a branch.)
-3. Verify the domain for the organization first (Settings, Pages, Add a domain) to prevent takeover.
+openfyi.org is a Cloudflare Worker with static assets, named `openfyi-site`. To publish, with `CLOUDFLARE_API_TOKEN` set:
 
-## DNS records for openfyi.org
+```bash
+npm run deploy:site
+```
 
-| Type | Host | Value |
+The Worker answers `openfyi.org/*` and `www.openfyi.org/*`. The A, AAAA and CNAME records for `@` and `www` still hold GitHub's addresses, with the proxy on (orange cloud), so turning the proxy off for those records sends visitors back to GitHub Pages. `.github/workflows/pages.yml` keeps that copy current on every push. The MX, SPF, DKIM and DMARC records belong to the domain's email; leave them alone.
+
+Cloudflare settings that matter to a site programs read:
+
+| Setting | Value | Why |
 |---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| AAAA | @ | 2606:50c0:8000::153 |
-| AAAA | @ | 2606:50c0:8001::153 |
-| AAAA | @ | 2606:50c0:8002::153 |
-| AAAA | @ | 2606:50c0:8003::153 |
-| CNAME | www | openfyi.github.io |
-| TXT | _github-pages-challenge-openfyi | the value GitHub shows when you verify the domain |
-
-Remove any default A, AAAA or CNAME records for @ and www that the registrar added, and do not add wildcard records.
-
-DNS is on Cloudflare: set the A, AAAA and CNAME records above to **DNS only** (gray cloud, proxy off). See [CLAUDE.md](../CLAUDE.md), A6.
+| Browser Integrity Check | off | It refuses some plain scripts, Python's urllib among them, with a 403. A feed's readers are scripts. |
+| Bot Fight Mode, AI bot blocking | off | Agents and crawlers are welcome. |
+| Managed robots.txt | off | It would add rules that contradict ours. |
+| Email obfuscation, Rocket Loader, Automatic HTTPS Rewrites, Web Analytics (RUM) | off | They can change the pages, and the site says it has no trackers. |
+| Network Error Logging | off | It asks browsers to report to a third party. |
+| Browser Cache TTL | respect existing headers | The Worker sets `Cache-Control`. |
+| SSL, Always Use HTTPS | Full (strict), on | Every request ends up on HTTPS with a checked certificate. |
