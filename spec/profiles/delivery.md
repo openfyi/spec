@@ -16,6 +16,20 @@ The feed is a JSON Feed 1.1 document, so any feed reader can open it and any JSO
 - **Headers.** Serve application/feed+json. Send Access-Control-Allow-Origin: * on a public feed so browser-based readers work. Receivers parse the body as JSON whatever the Content-Type says.
 - **Size.** Keep a page under about 1 MB. A receiver SHOULD stop reading a response after a size it chose in advance.
 
+### Let programs in
+
+The feed is read by programs, and bot protection exists to stop programs. A CDN or firewall can refuse receivers while the feed opens normally in a browser, and the vendor may see no sign of it. Some of these filters are on by default: Cloudflare's Browser Integrity Check, for example, can refuse Python's built-in HTTP client with a 403 (error 1010).
+
+- **Exempt the feed.** Publishers SHOULD exempt the public feed, the key set, and any pointer, primary or mirror from browser checks, JavaScript or CAPTCHA challenges, and blocking by User-Agent. A receiver cannot solve a challenge. The exemption can cover those URLs only; the rest of the site can keep its protection.
+- **Keep rate limits.** They protect the feed without shutting receivers out. Set them above the polling rate in Caching, remember that many receivers can share one address, and answer 429 with Retry-After.
+- **Test the live URL with a program.** Do it before announcing the feed and after any change to the CDN or firewall. Use more than one client, from outside your own network: a filter that lets curl through can still refuse another library. The validator checks a feed's content, not whether receivers can reach it. For example:
+
+```bash
+python3 -c "import urllib.request as u; r = u.urlopen('https://YOUR-DOMAIN/.well-known/openfyi'); print(r.status, r.headers['content-type'])"
+```
+
+It should print 200 and application/feed+json. A 403, or an HTML page in place of JSON, means something in front of the feed is refusing programs.
+
 ### RSS and Atom copies
 
 A vendor MAY offer an RSS or Atom copy of the feed for people whose tools cannot open JSON Feed. The copy is generated from the JSON feed ([fyi-to-rss](../../tools/from-feed/)) with title, summary, link and date, and type and severity as categories. It carries no signature and none of the typed fields, and says so in its description. The JSON feed is the record, and receivers MUST NOT take notices from a copy. The same tool also goes the other way, drafting unsigned notices from an existing changelog feed (origin consumer_extracted), for a receiver or aggregator to review.

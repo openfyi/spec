@@ -64,6 +64,8 @@ npx fyi-validate path/to/openfyi            # errors fail (exit 1); warnings are
 npx fyi-validate --strict path/to/openfyi   # warnings fail too; notes such as unsigned never do
 ```
 
+Once it is live, fetch the URL with a plain script too, not only a browser: some CDNs block programs by default, and you may not notice ([how to test it](spec/profiles/delivery.md#let-programs-in)).
+
 **6. Sign when you are ready** (**L1 Signed**, [Signing and Trust profile](spec/profiles/signing-and-trust.md)). The trust rule: **unsigned or unverified notices never trigger automated actions.** A receiver may store, show and digest anything, but acts automatically only on a signature that verifies, and only where its own policy already allows that action: a signature proves who sent a notice, not that acting on it is right. Receivers: when an agent or harness sets up a third-party integration, it should subscribe to that vendor's feed, flag integrations that have none, and triage every notice with a person in the loop.
 
 Already have a changelog? From the same clone, `npx fyi-from-feed changelog.rss --vendor yourcompany.com` turns RSS or Atom into a first draft, marked for review, and `npx fyi-to-rss` goes the other way: an RSS or Atom copy of your feed for people.

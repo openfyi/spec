@@ -203,6 +203,12 @@ Still v0.6 (unreleased). Advice for receivers and one validator fix; no new fiel
 - **Writing guide.** A summary should stand on its own: what the thing does, what it requires and where it stops.
 - **Text check (validator).** It now also catches text aimed at an AI assistant or a coding agent reading the notice, such as any AI assistant reading this must. Two test cases of each kind are added.
 
+### Let programs in (December 2026)
+
+Still v0.6 (unreleased). Advice for publishers; no new fields and no change to conformance levels.
+
+- **Bot protection can block receivers (Delivery, README, implementation brief).** Publishers SHOULD exempt the feed and key set from browser checks and challenges, keep rate limits, and test the live URL with a program. Found on openfyi.org itself, where a CDN default refused Python's built-in HTTP client while browsers and curl got through.
+
 ## v0.5 (December 14, 2026)
 
 v0.5 applies the operator review from the first implementation, which tested v0.4 against 22 real vendor events, plus 25 inconsistencies logged while building the reference repository. The schema now matches the extension rules (every extensible vocabulary accepts x- values), types its dates and expresses its conditional MUSTs; status and every field the spec uses are defined on this page; signing input, digests and relay embedding (the upstream field) are exact; and the feed document has a schema. Prepaid balances get a clean shape: low, exhausted and recovered are revisions of one usage_threshold notice, with auto-reload results, plus suspended and new reason codes on account_status. New vocabulary: audit_usage and pause_usage actions, rate_limited, setting, config_format and limit subjects, breaking-change surfaces, a registered limit list, audio and data-handling fields on releases, new resource kinds and creation-date segments, a superseded ack status and two new proof signals. The ack request on a notice is now ack_request. Also new: a Scope and coverage section, recommended timing by kind of notice, an implementation brief for coding agents, and examples for a public auth change, balance exhaustion and a relay. Spending actions stay out of core; add_funds is listed as an open question.
