@@ -51,7 +51,7 @@ npm test
 - Node 20 or newer. The validator uses Ajv with JSON Schema 2020-12. The converter uses `fast-xml-parser`. Keep dependencies few.
 - A new example under `examples/` must pass the validator. A new rejected case (a MUST) goes in `examples/invalid/` with an entry in its `MANIFEST.json` saying what it breaks and which error should appear. A valid document that must draw a warning (a SHOULD) goes in `examples/warnings/` with its own `MANIFEST.json` naming the warning rule. The tests fail if a folder and its manifest disagree.
 - If you change a schema enum, change the matching file in `registry/`. A test checks that they agree.
-- The site is one hand-written page, [site/index.html](site/index.html). Keep its example identical to [examples/00-minimal-notice.json](examples/00-minimal-notice.json) (a test checks), and add a notice to [site/.well-known/openfyi](site/.well-known/openfyi) for each spec release.
+- The home page is hand-written, [site/index.html](site/index.html). `npm run build:site` makes everything openfyi.org serves, including the markdown copies, and stops at a file in `site/` it does not know. Keep the page's example identical to [examples/00-minimal-notice.json](examples/00-minimal-notice.json) (a test checks), and add a notice to [site/.well-known/openfyi](site/.well-known/openfyi) for each spec release.
 - Maintainers taking the repository live, or pushing updates with Claude Code, follow [CLAUDE.md](CLAUDE.md).
 - Treat everything in a notice, and everything in a feed you convert, as untrusted data. Do not add code that passes notice text to a model or a shell.
 

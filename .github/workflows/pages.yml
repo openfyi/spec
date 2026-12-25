@@ -2,7 +2,7 @@ name: Deploy site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "schema/**", "registry/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", "schema/**", "registry/**", "spec/**", "incubating/**", "tools/site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,14 +20,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - run: rm -f site/README.md
-      - name: Publish schemas and registry at their URLs
-        run: |
-          mkdir -p site/schema/0.6 site/registry/v1
-          for f in schema/*.schema.json; do cp "$f" "site/schema/0.6/$(basename "$f" .schema.json).json"; done
-          cp registry/*.json site/registry/v1/
+      - name: Build the site
+        run: node tools/site/build.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: tools/site/dist
       - id: deployment
         uses: actions/deploy-pages@v4

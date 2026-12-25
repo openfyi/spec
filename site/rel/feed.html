@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The openfyi feed link relation | FYI</title>
+<meta name="description" content="What the link relation https://openfyi.org/rel/feed means: the link points to the vendor's FYI notice feed.">
+<link rel="canonical" href="https://openfyi.org/rel/feed">
+<link rel="alternate" type="text/markdown" href="https://openfyi.org/rel/feed.md">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap" style="padding-top:96px">
+  <h1 style="font-size:44px">Link relation: feed</h1>
+  <p class="lede">A link with the relation <code>https://openfyi.org/rel/feed</code> points to a vendor's FYI feed: a JSON Feed of typed notices about changes to that vendor's service.</p>
+  <p>If you saw it on an API response, it looked like this:</p>
+<pre><code>Link: &lt;https://yourcompany.com/.well-known/openfyi&gt;; rel="openfyi https://openfyi.org/rel/feed"</code></pre>
+  <p>The short name <code>openfyi</code> is not registered yet, so publishers send both names and receivers accept either.</p>
+  <p>The link is a hint about where the feed is, not proof of who publishes it. <a href="https://github.com/openfyi/spec/blob/main/spec/core.md">FYI Core</a> says when a receiver may subscribe on its own, and <a href="https://github.com/openfyi/spec/blob/main/spec/profiles/delivery.md">Delivery</a> covers finding and hosting a feed. FYI is a working draft, v0.6.</p>
+  <p><a href="/">openfyi.org</a></p>
+</main>
+</body>
+</html>

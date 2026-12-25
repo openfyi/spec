@@ -116,7 +116,8 @@ The same text on one page: [spec/fyi-v0.6.md](spec/fyi-v0.6.md). Earlier drafts:
 | [registry/](registry/) | Machine-readable snapshot of the vocabularies |
 | [tools/validate](tools/validate/) | `fyi-validate`: errors vs warnings, `--strict`, `--digest`, `--verify` |
 | [tools/from-feed](tools/from-feed/) | `fyi-from-feed`: RSS or Atom changelog to an unsigned L0 feed marked for review; `fyi-to-rss` makes RSS or Atom copies of a feed |
-| [site/](site/) | The one-page site for openfyi.org (static, no build step), with its own FYI feed at [site/.well-known/openfyi](site/.well-known/openfyi) |
+| [site/](site/) | The source of openfyi.org, with its own FYI feed at [site/.well-known/openfyi](site/.well-known/openfyi) |
+| [tools/site/](tools/site/) | Builds what openfyi.org serves (`npm run build:site`): the pages, the schemas and registry, and the spec as markdown at `/spec/0.6/` |
 | [tools/build-spec.mjs](tools/build-spec.mjs) | Builds [spec/fyi-v0.6.md](spec/fyi-v0.6.md) from the split files (`npm run build:spec`) |
 | [docs/](docs/) | [CHANGELOG](docs/CHANGELOG.md), [RATIONALE](docs/RATIONALE.md), [open questions](docs/OPEN_QUESTIONS.md), [notes from this build](docs/SPEC_NOTES_v0.6.md) |
 | [CLAUDE.md](CLAUDE.md) | Exact steps for Claude Code to take the repository live and to push later updates |

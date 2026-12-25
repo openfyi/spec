@@ -1,0 +1,6 @@
+# Everyone may read, search, quote and train on this site.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://openfyi.org/sitemap.xml

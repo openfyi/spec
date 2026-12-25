@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ORIGIN, served } from '../../site/build.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const load = (n) => JSON.parse(fs.readFileSync(path.join(root, 'registry', n + '.json'), 'utf8'));
@@ -46,12 +47,9 @@ test('registry entries are well formed', () => {
   }
 });
 
-test('each schema $id is the URL the Pages workflow publishes it at', () => {
-  const wf = fs.readFileSync(path.join(root, '.github/workflows/pages.yml'), 'utf8');
-  assert.match(wf, /site\/schema\/0\.6/);
-  assert.match(wf, /site\/registry\/v1/);
+test('each schema $id is the URL the site publishes it at', () => {
   for (const f of fs.readdirSync(path.join(root, 'schema')).filter((n) => n.endsWith('.schema.json'))) {
     const s = JSON.parse(fs.readFileSync(path.join(root, 'schema', f), 'utf8'));
-    assert.equal(s.$id, 'https://openfyi.org/schema/0.6/' + f.replace('.schema.json', '.json'), f);
+    assert.equal(s.$id, ORIGIN + '/' + served('schema/' + f), f);
   }
 });

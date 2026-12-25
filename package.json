@@ -16,6 +16,7 @@
     "test": "npm test --workspaces --if-present",
     "validate:examples": "node tools/validate/bin/fyi-validate.mjs examples/*.json examples/derived",
     "build:spec": "node tools/build-spec.mjs",
-    "check:spec": "node tools/build-spec.mjs --check"
+    "check:spec": "node tools/build-spec.mjs --check",
+    "build:site": "node tools/site/build.mjs"
   }
 }
