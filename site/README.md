@@ -39,6 +39,8 @@ Cloudflare settings that matter to a site programs read:
 | Browser Integrity Check | off | It refuses some plain scripts, Python's urllib among them, with a 403. A feed's readers are scripts. |
 | Bot Fight Mode, AI bot blocking | off | Agents and crawlers are welcome. |
 | Managed robots.txt | off | It would add rules that contradict ours. |
+| Custom rule: junk probes | block | WordPress, `.env`, `.git` and similar paths this site never serves. `/.well-known/` stays open, and YAML is left out in case the spec publishes some. |
+| Rate limit: floods | 429 for 10 seconds, with `Retry-After` | Set far above the polling rate in the Delivery profile. Verified crawlers are exempt. |
 | Email obfuscation, Rocket Loader, Automatic HTTPS Rewrites, Web Analytics (RUM) | off | They can change the pages, and the site says it has no trackers. |
 | Network Error Logging | off | It asks browsers to report to a third party. |
 | Browser Cache TTL | respect existing headers | The Worker sets `Cache-Control`. |
