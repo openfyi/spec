@@ -23,7 +23,7 @@ Every field and registered value at v0.6, with fallbacks for unknown values. The
 | affects | SHOULD where relevant | What is affected, independent of who: a list of {product, api, components, regions, plans, versions}. Scope says who; affects says what. |
 | effective_at, event_window, action_window | SHOULD where relevant | When it happens (an exact time only; see [When the date is not exact](core.md#severity-and-deadlines)), how long it lasts ({start, end}), and when to act ({opens_at, closes_at, kind hard or soft}). Maintenance SHOULD carry event_window; without one, receivers treat effective_at as the start and the end as unknown, and validators warn. |
 | requirement | SHOULD | level none, recommended or required; for required, consequence and consequence_at are MUST. An x- consequence carries consequence_base. |
-| milestones | MAY | Planned points at which the vendor revises the notice: a list of {id, at or offset or value, severity, reached}. Declared on the first revision; later revisions set reached and raise severity. Used for expiration reminders and usage thresholds. |
+| milestones | MAY | Planned points at which the vendor revises the notice: a list of {id, at or offset or value, severity, reached}. Declared on the first revision; later revisions set reached and the severity that milestone names. Used for expiration reminders and usage thresholds. |
 | suggested_actions | MAY | Up to 5 actions from a fixed vocabulary with typed params. The safe thing for a naive receiver to act on. |
 | suggested_consideration | MAY | Plain text, 280 characters at most. A hint for people. |
 | ack_request | MAY (default {mode: none}) | See the [incubating Ack and Proof](../incubating/ack-and-proof.md). |
@@ -88,7 +88,7 @@ Subject kinds: model, api, api_version, endpoint, sdk, feature, setting (a defau
 | maintenance | planned, active during event_window, then completed or cancelled. |
 | incident, security | active, then resolved. |
 | deprecation, end_of_support, removal, breaking_change, auth_change, pricing_change, limit_change, terms_change | planned until effective_at, then active, then completed when nothing further will happen; cancelled if withdrawn. |
-| expiration | planned until payload.expires_at, active once expired, resolved when renewed. |
+| expiration | planned until payload.expires_at, active once expired, resolved when renewed, or when the old item is deleted or revoked; completed when it expired and was left to lapse. |
 | usage_threshold, account_status | active while the condition holds, resolved when it clears. |
 | release, announcement, retraction | active, or planned for an announced future release. |
 
@@ -127,7 +127,7 @@ Subject kinds: model, api, api_version, endpoint, sdk, feature, setting (a defau
 | pricing_change | direction, items [sku, unit, currency, old, new]. old null or absent means a new SKU; new null means the SKU is withdrawn. |
 | limit_change | items [limit, unit, window, old, new]. limit is registered: rpm, tpm, concurrency, minutes, storage, size, or x-. |
 | terms_change | document, version, acceptance_required, data_handling when it changes |
-| expiration | expires_at (the vendor's own authoritative date, so receivers stop typing their own), renewable, renew_link_rel. Reminders are milestones (for example offsets P30D, P7D, P1D), not a payload field. |
+| expiration | expires_at (the vendor's own authoritative date, so receivers stop typing their own), renewable, renew_link_rel, last_used_at (when the credential was last used, as known at updated_at), label and masked (the name and shortened form the vendor's console shows). Reminders are milestones (for example offsets P30D, P7D, P1D), not a payload field. |
 | usage_threshold | state (warning, exhausted, recovered), metric, unit, direction (below or above), threshold, current, projected_exhaustion_at, estimate (true or false), exhausted_at, error_signal {protocol, http_status, protocol_status, error_code}, auto_reload {enabled, threshold, amount, last_result (succeeded, failed, none), last_attempt_at, failure_reason}. Informative subscription arguments a receiver may set: metric, threshold, unit, direction and lead_time (an ISO 8601 duration before projected exhaustion), named to match the payload. They only change when a notice is sent; they never trigger an action. |
 | account_status | status (payment_failed, verification_required, on_hold, suspension_pending, suspended, restored), reason_code (balance_exhausted, reload_failed, payment_declined, verification_overdue, policy_violation, other, or x-) |
 | release | version, predecessor, modalities {input, output} with text, image, audio or video, realtime (true or false), context_window, pricing (input_per_mtok, output_per_mtok, per_audio_mtok, audio_input_per_minute, audio_output_per_minute), data_handling {training, retention_days, zero_retention_available}, availability |

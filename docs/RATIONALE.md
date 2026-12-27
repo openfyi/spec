@@ -196,10 +196,10 @@ An API token, a TLS client certificate or the card on file expires on a fixed da
 | Option | Trade-off |
 |---|---|
 | One notice when the item is issued | Easy to forget by the time it matters. |
-| One notice that is revised at milestones | Receivers deduplicate by id and see rising severity. |
+| One notice that is revised at milestones | Receivers deduplicate by id and get a reminder at each one. |
 | Nothing; receivers track expiry themselves | Many don't. |
 
-Recommendation: an expiration notice with milestones, revised at about 30, 7 and 1 days before (severity medium, then high), with renew or update_payment_method as the suggested action and requests_rejected (or service_paused) at expires_at.
+Recommendation: an expiration notice with milestones, revised at about 30, 7 and 1 days before (severity high, then critical in the last day if it meets the critical test), with rotate_credentials, renew or update_payment_method as the suggested action and requests_rejected (or service_paused) at expires_at.
 
 ### 4. Prepaid credits running low
 

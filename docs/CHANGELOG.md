@@ -217,6 +217,16 @@ Still v0.6 (unreleased). Advice within the existing fields; no new fields.
 - **Time to plan (Core).** When a change can break a receiver, the publisher SHOULD commit to an earliest date, and notice periods count to it.
 - **Follow-ups (Core).** One notice, revised as the plan firms up. Severity is impact and dates are urgency; receivers count down for themselves.
 
+### Expiring credentials (December 2026)
+
+Still v0.6 (unreleased). Three new optional payload members; no new requirements.
+
+- **Severity at milestones (Usage and Account, Vocabularies).** An expiring credential is normally high from the first notice, and critical in the last day only if it meets the critical test. The earlier text raised severity at each reminder, which contradicted Core.
+- **How the notice ends.** Resolved when the old credential is extended, deleted or revoked, not when a new one is created. Completed when it was left to lapse.
+- **last_used_at, label and masked (expiration payload).** Optional. They help a receiver that holds the secret, but not the vendor's id for it, work out which credential this is.
+- **The credential that reads the feed.** When it expires, the receiver loses the account view that carried the warning. New advice for vendors and receivers, including what to do when a credential is refused.
+- **Example 11.** An expiring API key.
+
 ## v0.5 (December 14, 2026)
 
 v0.5 applies the operator review from the first implementation, which tested v0.4 against 22 real vendor events, plus 25 inconsistencies logged while building the reference repository. The schema now matches the extension rules (every extensible vocabulary accepts x- values), types its dates and expresses its conditional MUSTs; status and every field the spec uses are defined on this page; signing input, digests and relay embedding (the upstream field) are exact; and the feed document has a schema. Prepaid balances get a clean shape: low, exhausted and recovered are revisions of one usage_threshold notice, with auto-reload results, plus suspended and new reason codes on account_status. New vocabulary: audit_usage and pause_usage actions, rate_limited, setting, config_format and limit subjects, breaking-change surfaces, a registered limit list, audio and data-handling fields on releases, new resource kinds and creation-date segments, a superseded ack status and two new proof signals. The ack request on a notice is now ack_request. Also new: a Scope and coverage section, recommended timing by kind of notice, an implementation brief for coding agents, and examples for a public auth change, balance exhaustion and a relay. Spending actions stay out of core; add_funds is listed as an open question.

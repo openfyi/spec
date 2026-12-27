@@ -15,6 +15,7 @@ Every JSON file in this folder is a test vector: `npm test` validates all of the
 | `08-public-feed.json` | A signed public JSON Feed with `_openfyi.keys`, `signing`, `severity_policy` and `next_url`. |
 | `09-minimal-feed.json` | The minimal feed: JSON Feed `version`, `title` and `items`, plus `_openfyi` with `fyi` and `vendor`, and one notice in an item. |
 | `10-observer-incident.json` | An observer (a monitor) reporting an outage of a service it watches: origin kind `observer`, `observed`, subject kind `service`, `payload.condition` and `observation`. Signed with the observer's own test key. |
+| `11-credential-expiration.json` | An API key about to expire, at its 7-day milestone (revision 2), with `last_used_at`. |
 | `ack-request-applied.json` | An ack message. |
 | `ack-response-receipt.json` | The vendor's reply, with a receipt signed in `receipt`. |
 | `misdirected-report.json` | A misdirected report. |

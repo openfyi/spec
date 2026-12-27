@@ -771,13 +771,33 @@ Account state a receiver cannot see coming: balances running low or out, allowan
 
 | Type | Payload members (recommended) |
 |---|---|
-| expiration | expires_at (the vendor's own authoritative date, so receivers stop typing their own), renewable, renew_link_rel. Reminders are milestones (for example offsets P30D, P7D, P1D), not a payload field. |
+| expiration | expires_at (the vendor's own authoritative date, so receivers stop typing their own), renewable, renew_link_rel, last_used_at (when the credential was last used, as known at updated_at), label and masked (the name and shortened form the vendor's console shows). Reminders are milestones (for example offsets P30D, P7D, P1D), not a payload field. |
 | usage_threshold | state (warning, exhausted, recovered), metric, unit, direction (below or above), threshold, current, projected_exhaustion_at, estimate (true or false), exhausted_at, error_signal {protocol, http_status, protocol_status, error_code}, auto_reload {enabled, threshold, amount, last_result (succeeded, failed, none), last_attempt_at, failure_reason}. Informative subscription arguments a receiver may set: metric, threshold, unit, direction and lead_time (an ISO 8601 duration before projected exhaustion), named to match the payload. They only change when a notice is sent; they never trigger an action. |
 | account_status | status (payment_failed, verification_required, on_hold, suspension_pending, suspended, restored), reason_code (balance_exhausted, reload_failed, payment_declined, verification_overdue, policy_violation, other, or x-) |
 
 ### Milestones
 
-milestones lists the planned points at which the vendor revises a notice: each entry is {id, severity, reached} plus exactly one trigger, at (a timestamp), offset (an ISO 8601 duration before payload.expires_at for expirations, or before projected exhaustion for balances) or value (a decimal threshold in the payload unit). They are declared on the first revision; later revisions set reached and raise severity. Expirations SHOULD use offsets of 30, 7 and 1 days.
+milestones lists the planned points at which the vendor revises a notice: each entry is {id, severity, reached} plus exactly one trigger, at (a timestamp), offset (an ISO 8601 duration before payload.expires_at for expirations, or before projected exhaustion for balances) or value (a decimal threshold in the payload unit). They are declared on the first revision; later revisions set reached and the severity that milestone names. Expirations SHOULD use offsets of 30, 7 and 1 days (see Expiring credentials).
+
+### Expiring credentials
+
+This is advice for credentials that someone has to replace, such as API keys. Tokens that renew themselves need no notice, and a credential that lives for less than 30 days needs milestones that fit its life.
+
+1. **One notice per credential.** Use a stable id and revise it at each milestone. A daily summary of several keys is an email for people, not a notice. scope.resources names the credential by the vendor's own id for it, never the secret. A receiver often holds the secret without that id, so the payload can also carry label and masked, the name and shortened form the vendor's console shows. Leave label out if it may hold personal data.
+2. **Severity follows impact, not the countdown** (Core, [Severity and deadlines](core.md#severity-and-deadlines)). Losing access on a known date is normally high, and stays high: the milestones carry the urgency. The one exception is Core's critical test, serious harm within about a day, which a credential in heavy use may meet at the end. A vendor that has seen no recent use SHOULD NOT raise it.
+3. **last_used_at is a hint.** Give it to the minute where possible: matched against a receiver's own logs, it can show which key this is. It also helps tell a forgotten test key from one in production. It is not proof that nothing uses the credential: a yearly job may be about to. A change to it alone is no reason for a revision.
+4. **Creating a new credential does not end the notice,** because production may still be using the old one. The notice becomes resolved when the old credential is extended, deleted or revoked. If it simply expires, the notice becomes active, then completed no later than 30 days after, so a key that nobody wanted does not stay open forever.
+5. **Actions.** rotate_credentials when a new credential replaces the old one, renew when the same one is extended.
+
+[examples/11-credential-expiration.json](../examples/11-credential-expiration.json) shows an API key at its 7-day milestone.
+
+#### When the expiring credential is the one that reads the feed
+
+Most integrations will read their account notices with the same API key they use for everything else. When that key expires, the integration stops working, and so does the feed that was warning about it: the next fetch with that key gets a 401.
+
+- **Vendors** SHOULD show the notice to every valid credential that is allowed to see account-wide notices, not only to the one that is expiring. A narrow credential SHOULD NOT learn about the others. The vendor SHOULD also email a person, naming the credential as its console does and the exact time it expires, with a link to the notice. The email has to make sense on its own, because the feed may be unreadable by then.
+- **Receivers** SHOULD record a credential's vendor id and expiry date when they store it, and warn a person from their own clock. This matters most for the one that reads the feed. On an account with only one credential, that and the email are the whole protection. Where the vendor offers a notices-only credential, use one that does not expire at the same time as the credentials it warns about, and record its date too.
+- **When a credential that used to work is refused** (a 401, or a 403 or 404 from some vendors), a receiver SHOULD send a person a message that reaches them, not only a line on a dashboard. It says the credential was refused, which can also mean it was revoked. The receiver SHOULD keep fetching the public view without it. Mark the account view as unread, not empty.
 
 ### Prepaid balances, exhaustion and auto-reload
 
@@ -956,7 +976,7 @@ Every field and registered value at v0.6, with fallbacks for unknown values. The
 | affects | SHOULD where relevant | What is affected, independent of who: a list of {product, api, components, regions, plans, versions}. Scope says who; affects says what. |
 | effective_at, event_window, action_window | SHOULD where relevant | When it happens (an exact time only; see [When the date is not exact](core.md#severity-and-deadlines)), how long it lasts ({start, end}), and when to act ({opens_at, closes_at, kind hard or soft}). Maintenance SHOULD carry event_window; without one, receivers treat effective_at as the start and the end as unknown, and validators warn. |
 | requirement | SHOULD | level none, recommended or required; for required, consequence and consequence_at are MUST. An x- consequence carries consequence_base. |
-| milestones | MAY | Planned points at which the vendor revises the notice: a list of {id, at or offset or value, severity, reached}. Declared on the first revision; later revisions set reached and raise severity. Used for expiration reminders and usage thresholds. |
+| milestones | MAY | Planned points at which the vendor revises the notice: a list of {id, at or offset or value, severity, reached}. Declared on the first revision; later revisions set reached and the severity that milestone names. Used for expiration reminders and usage thresholds. |
 | suggested_actions | MAY | Up to 5 actions from a fixed vocabulary with typed params. The safe thing for a naive receiver to act on. |
 | suggested_consideration | MAY | Plain text, 280 characters at most. A hint for people. |
 | ack_request | MAY (default {mode: none}) | See the [incubating Ack and Proof](../incubating/ack-and-proof.md). |
@@ -1021,7 +1041,7 @@ Subject kinds: model, api, api_version, endpoint, sdk, feature, setting (a defau
 | maintenance | planned, active during event_window, then completed or cancelled. |
 | incident, security | active, then resolved. |
 | deprecation, end_of_support, removal, breaking_change, auth_change, pricing_change, limit_change, terms_change | planned until effective_at, then active, then completed when nothing further will happen; cancelled if withdrawn. |
-| expiration | planned until payload.expires_at, active once expired, resolved when renewed. |
+| expiration | planned until payload.expires_at, active once expired, resolved when renewed, or when the old item is deleted or revoked; completed when it expired and was left to lapse. |
 | usage_threshold, account_status | active while the condition holds, resolved when it clears. |
 | release, announcement, retraction | active, or planned for an announced future release. |
 
@@ -1060,7 +1080,7 @@ Subject kinds: model, api, api_version, endpoint, sdk, feature, setting (a defau
 | pricing_change | direction, items [sku, unit, currency, old, new]. old null or absent means a new SKU; new null means the SKU is withdrawn. |
 | limit_change | items [limit, unit, window, old, new]. limit is registered: rpm, tpm, concurrency, minutes, storage, size, or x-. |
 | terms_change | document, version, acceptance_required, data_handling when it changes |
-| expiration | expires_at (the vendor's own authoritative date, so receivers stop typing their own), renewable, renew_link_rel. Reminders are milestones (for example offsets P30D, P7D, P1D), not a payload field. |
+| expiration | expires_at (the vendor's own authoritative date, so receivers stop typing their own), renewable, renew_link_rel, last_used_at (when the credential was last used, as known at updated_at), label and masked (the name and shortened form the vendor's console shows). Reminders are milestones (for example offsets P30D, P7D, P1D), not a payload field. |
 | usage_threshold | state (warning, exhausted, recovered), metric, unit, direction (below or above), threshold, current, projected_exhaustion_at, estimate (true or false), exhausted_at, error_signal {protocol, http_status, protocol_status, error_code}, auto_reload {enabled, threshold, amount, last_result (succeeded, failed, none), last_attempt_at, failure_reason}. Informative subscription arguments a receiver may set: metric, threshold, unit, direction and lead_time (an ISO 8601 duration before projected exhaustion), named to match the payload. They only change when a notice is sent; they never trigger an action. |
 | account_status | status (payment_failed, verification_required, on_hold, suspension_pending, suspended, restored), reason_code (balance_exhausted, reload_failed, payment_declined, verification_overdue, policy_violation, other, or x-) |
 | release | version, predecessor, modalities {input, output} with text, image, audio or video, realtime (true or false), context_window, pricing (input_per_mtok, output_per_mtok, per_audio_mtok, audio_input_per_minute, audio_output_per_minute), data_handling {training, retention_days, zero_retention_available}, availability |
@@ -5018,6 +5038,99 @@ These live outside the spec text, in the spec repository:
 }
 ```
 
+### examples/11-credential-expiration.json
+
+```json
+{
+  "fyi": "0.6",
+  "id": "credential-expiry-t5w9kc",
+  "revision": 2,
+  "vendor": {
+    "id": "voice.example",
+    "name": "Example Voice API"
+  },
+  "type": "expiration",
+  "subject": {
+    "kind": "credential",
+    "id": "api-key"
+  },
+  "severity": "high",
+  "status": "planned",
+  "scope": {
+    "visibility": "account",
+    "account": "acct_4KD1",
+    "id_source": "billing",
+    "resources": [
+      {
+        "kind": "api_key",
+        "id": "key_7Hq2"
+      }
+    ],
+    "roles": [
+      "technical"
+    ]
+  },
+  "title": "API key key_7Hq2 on account acct_4KD1 expires on Feb 3, 2027",
+  "summary": "The API key key_7Hq2 expires at 08:30 UTC on Feb 3, 2027. Requests that use it are rejected with HTTP 401 from then on. Other keys on the account are not affected.",
+  "lang": "en",
+  "published_at": "2027-01-04T08:30:00Z",
+  "updated_at": "2027-01-27T08:30:00Z",
+  "effective_at": "2027-02-03T08:30:00Z",
+  "action_window": {
+    "closes_at": "2027-02-03T08:30:00Z",
+    "kind": "hard"
+  },
+  "requirement": {
+    "level": "required",
+    "consequence": "requests_rejected",
+    "consequence_at": "2027-02-03T08:30:00Z"
+  },
+  "milestones": [
+    {
+      "id": "30-days",
+      "offset": "P30D",
+      "severity": "high",
+      "reached": true
+    },
+    {
+      "id": "7-days",
+      "offset": "P7D",
+      "severity": "high",
+      "reached": true
+    },
+    {
+      "id": "1-day",
+      "offset": "P1D",
+      "severity": "critical",
+      "reached": false
+    }
+  ],
+  "suggested_actions": [
+    {
+      "action": "rotate_credentials"
+    }
+  ],
+  "links": [
+    {
+      "rel": "docs",
+      "href": "https://voice.example/docs/rotate-api-keys"
+    }
+  ],
+  "payload": {
+    "expires_at": "2027-02-03T08:30:00Z",
+    "renewable": false,
+    "last_used_at": "2027-01-15T05:46:00Z",
+    "label": "reporting-job",
+    "masked": "vk_...x8Qd"
+  },
+  "signature": {
+    "alg": "Ed25519",
+    "kid": "2026-11",
+    "jws": "eyJhbGciOiJFZDI1NTE5Iiwia2lkIjoiMjAyNi0xMSIsInR5cCI6Im9wZW5meWktbm90aWNlK2p3cyJ9..jcCO1G3Dd5B6u8h-4r1D8kmLZlwsHIc75bwTGxFan7kvHTbQBtssMpdRoAcVL_8CqSWXCvA5FDUufrSLgRJWBw"
+  }
+}
+```
+
 ### examples/ack-request-applied.json
 
 ```json
@@ -5376,6 +5489,16 @@ Still v0.6 (unreleased). Advice within the existing fields; no new fields.
 - **Time to plan (Core).** When a change can break a receiver, the publisher SHOULD commit to an earliest date, and notice periods count to it.
 - **Follow-ups (Core).** One notice, revised as the plan firms up. Severity is impact and dates are urgency; receivers count down for themselves.
 
+#### Expiring credentials (December 2026)
+
+Still v0.6 (unreleased). Three new optional payload members; no new requirements.
+
+- **Severity at milestones (Usage and Account, Vocabularies).** An expiring credential is normally high from the first notice, and critical in the last day only if it meets the critical test. The earlier text raised severity at each reminder, which contradicted Core.
+- **How the notice ends.** Resolved when the old credential is extended, deleted or revoked, not when a new one is created. Completed when it was left to lapse.
+- **last_used_at, label and masked (expiration payload).** Optional. They help a receiver that holds the secret, but not the vendor's id for it, work out which credential this is.
+- **The credential that reads the feed.** When it expires, the receiver loses the account view that carried the warning. New advice for vendors and receivers, including what to do when a credential is refused.
+- **Example 11.** An expiring API key.
+
 ### v0.5 (December 14, 2026)
 
 v0.5 applies the operator review from the first implementation, which tested v0.4 against 22 real vendor events, plus 25 inconsistencies logged while building the reference repository. The schema now matches the extension rules (every extensible vocabulary accepts x- values), types its dates and expresses its conditional MUSTs; status and every field the spec uses are defined on this page; signing input, digests and relay embedding (the upstream field) are exact; and the feed document has a schema. Prepaid balances get a clean shape: low, exhausted and recovered are revisions of one usage_threshold notice, with auto-reload results, plus suspended and new reason codes on account_status. New vocabulary: audit_usage and pause_usage actions, rate_limited, setting, config_format and limit subjects, breaking-change surfaces, a registered limit list, audio and data-handling fields on releases, new resource kinds and creation-date segments, a superseded ack status and two new proof signals. The ack request on a notice is now ack_request. Also new: a Scope and coverage section, recommended timing by kind of notice, an implementation brief for coding agents, and examples for a public auth change, balance exhaustion and a relay. Spending actions stay out of core; add_funds is listed as an open question.
@@ -5673,10 +5796,10 @@ An API token, a TLS client certificate or the card on file expires on a fixed da
 | Option | Trade-off |
 |---|---|
 | One notice when the item is issued | Easy to forget by the time it matters. |
-| One notice that is revised at milestones | Receivers deduplicate by id and see rising severity. |
+| One notice that is revised at milestones | Receivers deduplicate by id and get a reminder at each one. |
 | Nothing; receivers track expiry themselves | Many don't. |
 
-Recommendation: an expiration notice with milestones, revised at about 30, 7 and 1 days before (severity medium, then high), with renew or update_payment_method as the suggested action and requests_rejected (or service_paused) at expires_at.
+Recommendation: an expiration notice with milestones, revised at about 30, 7 and 1 days before (severity high, then critical in the last day if it meets the critical test), with rotate_credentials, renew or update_payment_method as the suggested action and requests_rejected (or service_paused) at expires_at.
 
 #### 4. Prepaid credits running low
 
