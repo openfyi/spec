@@ -132,6 +132,20 @@ Three questions, three fields. Severity is how much the change matters to an aff
 
 Severity is judged for a receiver inside the notice's scope, is never used for marketing, and is lowered by revision once resolved. Enforced removals, breaking changes and auth changes SHOULD give at least 180 days' notice on a major surface and 90 on a minor one; a security exception allows immediate enforcement for exposed credentials or active exploitation. Contracts and law always win.
 
+**When the date is not exact.** effective_at is one exact time, and a receiver plans around it. A publisher that does not have an exact time SHOULD NOT put a guess there. It leaves effective_at out, says in the summary what it does know, and adds effective_at in a new revision once the time is set.
+
+| The vendor knows | What to publish |
+|---|---|
+| Only the latest date ("before March 15") | Never the latest date as effective_at: the change can land sooner, and the receiver would think it had longer. Name an earliest date too, and say the change can happen any day between them. If receivers have to act, set action_window.closes_at to the earliest date. |
+| A target ("aiming for the first quarter") | Call it a target in the summary. It is not a commitment, so it goes in no date field. |
+| No date yet | status planned, and a summary that says no date is set. |
+
+A required notice still needs consequence_at. When enforcement can begin on any day in a range, use the earliest one. A receiver treats a planned notice with neither effective_at nor event_window as date unknown, not as no hurry.
+
+**Give receivers time to plan.** "Any day before March 15" with no earliest date means it could be tomorrow. That moves the cost of an unsettled schedule from the vendor to every receiver, who must act at once or take the risk. When a change can break an affected receiver, the publisher SHOULD commit to a date before which it will not happen, and the notice periods above count to that date, not to the latest one.
+
+**Follow up on the same notice.** As the plan firms up, the publisher revises the notice instead of publishing a new one: when the range narrows, when the exact date is set, when the affected products or endpoints are known, when the plan slips, and when the change starts and finishes. It SHOULD set the exact date with enough time left to act on it. milestones can say in advance when the next updates will come. Severity says how much the change matters and the dates say how soon, so severity does not rise just because a known date gets closer: a receiver counts down for itself. It changes when the impact does, or when the critical test is met.
+
 ### Suggested actions
 
 suggested_actions lists up to five actions from a fixed vocabulary, each an object {action, params} with the typed params listed in [Vocabularies](vocabularies.md#suggested-actions): review, evaluate, audit_usage, update_cost_model, rotate_credentials, migrate, upgrade_dependency, update_configuration, pause_changes, pause_usage, notify_end_users, renew, update_payment_method, complete_verification, accept_terms, contact_vendor, none. They tell a receiver what the vendor expects to be relevant; the receiver's own policy decides what runs. update_payment_method, complete_verification, accept_terms and contact_vendor are for people only, and core carries no action that spends money.
@@ -940,7 +954,7 @@ Every field and registered value at v0.6, with fallbacks for unknown values. The
 | lang | SHOULD | BCP 47 language tag of title and summary. Default en. |
 | localized | MAY | Map from BCP 47 tag to {title, summary}, with the same text rules. Receivers decide on structured fields, never on translations. |
 | affects | SHOULD where relevant | What is affected, independent of who: a list of {product, api, components, regions, plans, versions}. Scope says who; affects says what. |
-| effective_at, event_window, action_window | SHOULD where relevant | When it happens, how long it lasts ({start, end}), and when to act ({opens_at, closes_at, kind hard or soft}). Maintenance SHOULD carry event_window; without one, receivers treat effective_at as the start and the end as unknown, and validators warn. |
+| effective_at, event_window, action_window | SHOULD where relevant | When it happens (an exact time only; see [When the date is not exact](core.md#severity-and-deadlines)), how long it lasts ({start, end}), and when to act ({opens_at, closes_at, kind hard or soft}). Maintenance SHOULD carry event_window; without one, receivers treat effective_at as the start and the end as unknown, and validators warn. |
 | requirement | SHOULD | level none, recommended or required; for required, consequence and consequence_at are MUST. An x- consequence carries consequence_base. |
 | milestones | MAY | Planned points at which the vendor revises the notice: a list of {id, at or offset or value, severity, reached}. Declared on the first revision; later revisions set reached and raise severity. Used for expiration reminders and usage thresholds. |
 | suggested_actions | MAY | Up to 5 actions from a fixed vocabulary with typed params. The safe thing for a naive receiver to act on. |
@@ -5353,6 +5367,14 @@ Still v0.6 (unreleased). Advice for receivers and one validator fix; no new fiel
 Still v0.6 (unreleased). Advice for publishers; no new fields and no change to conformance levels.
 
 - **Bot protection can block receivers (Delivery, README, implementation brief).** Publishers SHOULD exempt the feed and key set from browser checks and challenges, keep rate limits, and test the live URL with a program. Found on openfyi.org itself, where a CDN default refused Python's built-in HTTP client while browsers and curl got through.
+
+#### When the date is not exact (December 2026)
+
+Still v0.6 (unreleased). Advice within the existing fields; no new fields.
+
+- **Latest dates, targets and no date yet (Core, Severity and deadlines).** effective_at holds an exact time only. A latest-possible date never goes there, a target is called a target, and a change with no date says so. A receiver reads a planned notice with neither effective_at nor event_window as date unknown.
+- **Time to plan (Core).** When a change can break a receiver, the publisher SHOULD commit to an earliest date, and notice periods count to it.
+- **Follow-ups (Core).** One notice, revised as the plan firms up. Severity is impact and dates are urgency; receivers count down for themselves.
 
 ### v0.5 (December 14, 2026)
 
